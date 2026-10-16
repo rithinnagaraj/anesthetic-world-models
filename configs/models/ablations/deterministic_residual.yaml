@@ -1,0 +1,4 @@
+# E5: residual RSSM made deterministic.
+inherit: ../hybrid.yaml
+name: hybrid_deterministic_residual
+model: {stochastic_residual: false}

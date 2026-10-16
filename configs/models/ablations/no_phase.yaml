@@ -1,0 +1,4 @@
+# E5: surgical-phase features removed from the residual.
+inherit: ../hybrid.yaml
+name: hybrid_no_phase
+model: {use_phase: false}

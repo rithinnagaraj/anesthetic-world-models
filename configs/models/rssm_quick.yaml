@@ -1,0 +1,3 @@
+# Tiny CPU smoke-test configuration (applies the 'quick' section of rssm.yaml).
+inherit: rssm.yaml
+apply_quick: true

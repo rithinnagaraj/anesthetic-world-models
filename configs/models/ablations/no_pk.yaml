@@ -1,0 +1,4 @@
+# E5: dose enters the residual RSSM directly; PK and PD blocks removed.
+inherit: ../hybrid.yaml
+name: hybrid_no_pk
+model: {use_pk: false, residual_sees_dose: true}

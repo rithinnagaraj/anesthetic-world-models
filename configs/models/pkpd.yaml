@@ -1,0 +1,8 @@
+# Population PK/PD reference (Schnider, Minto, Bouillon via PAS equations). Not trained.
+name: pkpd
+family: pkpd
+arch: PKPDReference
+model:
+  map_model: pas        # MAP effect from the PAS hemodynamic equations
+train: {}
+quick: {}

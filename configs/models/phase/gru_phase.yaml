@@ -1,0 +1,5 @@
+# E3 phase-input variant: adds time since anestart, post-incision flag and time since opstart.
+inherit: ../gru.yaml
+name: gru_phase
+model:
+  use_phase: true

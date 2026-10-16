@@ -1,0 +1,15 @@
+# Pre-registered hypothesis thresholds (research plan: "Hypotheses"). Agree with the advisor before E2/E4.
+H1:
+  svr_ratio_min: 2.0          # best black-box SVR >= 2x hybrid SVR
+  svr_diff_min: 0.10          # ... and >= 10 percentage points higher, bootstrap CI excluding zero
+H1a:
+  spearman_abs_max: 0.3
+  min_models: 20
+H1b: {}                       # post-incision SVR > pre-incision; remifentanil SVR > propofol
+H2:
+  rmse_margin: 0.10           # hybrid 5-min BIS RMSE within 10% of best black-box
+  svr_margin: 0.02            # hybrid SVR <= PK/PD reference SVR + 2 pp
+H3:
+  gap_ratio_min: 1.5          # median black-box gap >= 1.5x hybrid gap
+  hybrid_le_mopo: true        # hybrid gap <= MOPO baseline gap
+black_box_families: [gru, transformer, rssm, ensemble]

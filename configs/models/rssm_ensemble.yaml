@@ -1,0 +1,10 @@
+# 5 RSSMs trained jointly on the same batches from different initializations
+# (member i of ensemble seed s is initialized with seed 1000*s + i).
+inherit: rssm.yaml
+name: rssm_ensemble
+family: ensemble
+arch: EnsembleWorldModel
+model:
+  members: 5
+quick:
+  model: {members: 2}

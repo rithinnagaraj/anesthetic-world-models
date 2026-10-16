@@ -1,0 +1,29 @@
+# Deterministic GRU with Gaussian head; teacher forcing with scheduled sampling.
+name: gru
+family: gru
+arch: GRUWorldModel
+model:
+  hidden: 256
+  cov_embed: 32
+  min_std: 0.05
+  use_phase: false
+  max_scaled_action: 20.0
+  ss_max: 0.5           # final probability of feeding the model's own sample
+  ss_warmup_steps: 20000  # linear ramp of the scheduled-sampling probability
+train:
+  seq_len: 96
+  stride: 48
+  batch_size: 64
+  lr: 3.0e-4
+  grad_clip: 100.0
+  max_steps: 100000
+  eval_every: 2000
+  patience: 10
+  val_windows: 512
+  val_samples: 16
+  val_history: 60
+  val_horizon: 90
+  num_workers: 0
+quick:
+  model: {hidden: 32, cov_embed: 8, ss_warmup_steps: 100}
+  train: {seq_len: 48, stride: 24, batch_size: 16, max_steps: 60, eval_every: 30, patience: 3, val_windows: 16, val_samples: 4}

@@ -1,0 +1,22 @@
+# Hybrid PK/PD-RSSM (research plan: "Hybrid PK/PD-RSSM"). Doses reach predictions only through
+# the PK block unless residual_sees_dose is set (E5 control).
+inherit: rssm.yaml
+name: hybrid
+family: hybrid
+arch: HybridWorldModel
+model:
+  z_dim: 6              # [log C50p, log C50r, log E0, log ke0, log MAP0, free]
+  z_prior_std: 0.3
+  enc_steps: 120        # patient latent sees at most the first 20 min of the case
+  enc_hidden: 64
+  map_hidden: 16        # width of the monotone MAP network
+  residual_l2: 0.1      # L2 penalty on the BIS/MAP residual mean (normalized units)
+  z_kl_weight: 1.0
+  # Ablation flags (E5)
+  use_pk: true
+  use_patient_latent: true
+  stochastic_residual: true
+  use_phase: true
+  residual_sees_dose: false
+quick:
+  model: {enc_hidden: 8, map_hidden: 4}

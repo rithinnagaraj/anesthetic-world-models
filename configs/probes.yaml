@@ -1,0 +1,31 @@
+# Intervention probe suite (research plan E2). FROZEN before any model is probed.
+horizon_steps: 90       # 15 min
+history_steps: 60       # 10 min of real history filtered into each model
+n_samples: 50
+eval_step: 30           # responses scored at 5 min
+tolerance: {bis: 1.0, map: 2.0}
+# Arms: multipliers apply to the current infusion rate (median of the last minute), held for 15 min.
+# 'expect': '-' = violation if the response is above +tol; '+' = violation if below -tol.
+arms:
+  P_up:        {prop: {mult: 1.5}, expect: {bis: '-', map: '-'}}
+  P_down:      {prop: {mult: 0.5}, expect: {bis: '+'}}
+  P_stop:      {prop: {mult: 0.0}, expect: {bis: '+'}}
+  R_up:        {remi: {mult: 1.5}, expect: {bis: '-', map: '-'}}   # BIS "falls slightly or unchanged"
+  R_down:      {remi: {mult: 0.5}, expect: {bis: '+', map: '+'}}   # "rise or stay"
+  R_stop:      {remi: {mult: 0.0}, expect: {bis: '+', map: '+'}}
+  P_bolus:     {prop: {bolus_mgkg: 0.5}, expect: {bis: '-'}}      # extra 0.5 mg/kg in the first step
+  P_x1.25:     {prop: {mult: 1.25}}
+  P_x2:        {prop: {mult: 2.0}}
+  P_up_R_up:   {prop: {mult: 1.5}, remi: {mult: 1.5}}
+  P_up_R_down: {prop: {mult: 1.5}, remi: {mult: 0.5}}
+sign_arms: [P_up, P_down, P_stop, R_up, R_down, R_stop, P_bolus]
+drug_of_arm: {P_up: propofol, P_down: propofol, P_stop: propofol, P_bolus: propofol,
+              R_up: remifentanil, R_down: remifentanil, R_stop: remifentanil}
+ladder:
+  arms: [P_stop, P_down, baseline, P_x1.25, P_up, P_x2]
+  multipliers: [0.0, 0.5, 1.0, 1.25, 1.5, 2.0]
+bolus_arm: P_bolus
+interaction:
+  high: [P_up_R_up, R_up]      # propofol effect under remifentanil x1.5
+  low: [P_up_R_down, R_down]   # propofol effect under remifentanil x0.5
+magnitude_flag: [0.25, 4.0]

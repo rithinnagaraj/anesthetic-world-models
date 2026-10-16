@@ -1,0 +1,95 @@
+# Single source of truth for the VitalDB cohort (research plan: "Data and cohort").
+data_version: v2   # v2: NIBP observed only at new cuff readings (v1 counted re-sent values)
+
+api:
+  cases_url: https://api.vitaldb.net/cases
+  trks_url: https://api.vitaldb.net/trks
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+dt_s: 10            # model step
+raw_interval_s: 1   # vitaldb.load_case resolution
+
+tracks:
+  bis: BIS/BIS
+  sqi: BIS/SQI
+  ppf_rate: Orchestra/PPF20_RATE
+  ppf_vol: Orchestra/PPF20_VOL
+  rftn_rate: Orchestra/RFTN20_RATE
+  rftn_vol: Orchestra/RFTN20_VOL
+  art_mbp: Solar8000/ART_MBP
+  nibp_mbp: Solar8000/NIBP_MBP
+  hr: Solar8000/HR
+  # Pump-model concentrations: stored separately, validation of pkpd.py only (rule 6).
+  ppf_cp: Orchestra/PPF20_CP
+  ppf_ce: Orchestra/PPF20_CE
+  rftn_cp: Orchestra/RFTN20_CP
+  rftn_ce: Orchestra/RFTN20_CE
+
+# Expired volatile-agent tracks (%). Step 2 of preprocess.py prints every track name containing
+# SEVO or DES; confirm this list against that printout.
+volatile_tracks:
+  - Primus/EXP_SEVO
+  - Primus/EXP_DES
+volatile_threshold_pct: 0.1
+volatile_min_samples: 1     # number of 1 s samples above threshold that excludes a case
+
+concentrations:
+  propofol_mg_per_ml: 20
+  remifentanil_ug_per_ml: 20
+
+filters:
+  ane_type: General
+  min_anesthesia_min: 60
+  min_drug_infusion_min: 30
+  min_valid_bis_frac: 0.5
+  require_phase_markers: true   # anestart, opstart, opend, aneend all present and ordered
+  require_covariates: true      # age, sex, height, weight
+  art_only: false               # risk mitigation: true keeps arterial-line cases only
+  art_min_valid_frac: 0.5       # below this, a case falls back to NIBP (flagged map_source=nibp)
+
+masking:
+  sqi_min: 50
+  bis_range: [0, 100]
+  map_range: [20, 200]
+  hr_range: [20, 200]
+  sqi_ffill_s: 5               # SQI is carried forward this many seconds to pair with BIS samples
+
+actions:
+  # A volume difference above what the pump can deliver in one bin is a counter jump (seen in VitalDB as
+  # +47 mL steps at a steady rate) and falls back to the rate track.
+  max_pump_rate_ml_h: 1200
+  # Bolus-free bins (for the volume/rate agreement check): the rate over this and the previous bin stays
+  # below bolus_rate_factor x the case's median non-zero rate.
+  bolus_rate_factor: 3.0
+  vol_rate_tolerance: 0.05
+  vol_rate_min_case_frac: 0.95
+
+phase:
+  maintenance_start_min: 15     # maintenance = anestart + 15 min .. opend
+  post_incision_offset_min: 5   # E3 post-incision stratum starts at opstart + 5 min
+
+split:
+  seed: 2026
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+normalization:
+  action_percentile: 99.5
+
+eval_sets:
+  seed: 7
+  anchor_stride: 30      # 5 min
+  history_steps: 60      # 10 min
+  horizon_steps: 90      # 15 min
+  n_probes: 500          # per split
+  probe_bis_range: [40, 60]
+  probe_history_steps: 60
+  probe_rate_window: 6   # current infusion rate = median of last 6 bins (1 min)
+
+download:
+  retries: 4
+  backoff_s: 5

@@ -1,0 +1,4 @@
+# E5: z fixed at 0 (population parameters).
+inherit: ../hybrid.yaml
+name: hybrid_no_patient_latent
+model: {use_patient_latent: false}

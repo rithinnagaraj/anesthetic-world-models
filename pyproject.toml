@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awm"
+version = "0.1.0"
+description = "Anesthesia world models on VitalDB: do learned world models capture pharmacology?"
+requires-python = ">=3.11,<3.12"
+# Pinned after the first working install (rule 9). pandas 2.2.3 / pyarrow 21.0.0 are deliberate: newer
+# wheels were blocked by Windows Smart App Control on the dev machine, and pyarrow 18 bundles an old
+# msvcp140.dll that breaks torch when imported first. On a GPU machine install the CUDA build of torch
+# 2.14.1 from the PyTorch index first.
+dependencies = [
+    "torch==2.14.1",
+    "numpy==2.4.6",
+    "pandas==2.2.3",
+    "pyarrow==21.0.0",
+    "scipy==1.17.1",
+    "statsmodels==0.15.0",
+    "properscoring==0.1",
+    "matplotlib==3.11.2",
+    "PyYAML==6.0.3",
+    "vitaldb==1.7.2",
+    "d3rlpy==2.8.1",
+    "structlog==26.1.0",
+    "truststore==0.10.4",
+]
+
+[project.optional-dependencies]
+# python-anesthesia-simulator 1.0.0 pins control==0.9.4, which fails on numpy 2. It is only needed by
+# tests/test_pkpd.py (awm.pkpd is a verified port), so install it separately without its pins:
+#   pip install --no-deps python-anesthesia-simulator==1.0.0
+dev = ["pytest==9.1.1", "papermill==2.7.0", "nbformat==5.11.1", "nbclient==0.11.0", "ipykernel==7.4.0",
+       "control==0.10.2", "casadi>=3.6.3"]
+wandb = ["wandb"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA GPU (skipped with -m 'not gpu')",
+    "slow: takes more than ~30 s on CPU",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning:gym"]

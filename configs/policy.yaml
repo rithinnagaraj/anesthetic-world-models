@@ -1,0 +1,49 @@
+# Actor-critic in imagination (research plan E4; implementation plan "policy.py").
+horizon: 60            # imagination horizon (10 min)
+gamma: 0.99
+lam: 0.95
+history_steps: 60      # real history filtered into the world model before each rollout
+start_pool: 4096       # posterior start states pre-computed from training maintenance segments
+batch_size: 128
+updates: 50000
+actor:
+  hidden: 256
+  layers: 2
+  lr: 8.0e-5
+  min_std: 0.05
+  max_std: 1.0
+  entropy: 3.0e-4
+critic:
+  hidden: 256
+  layers: 2
+  lr: 3.0e-4
+  ema: 0.98
+grad_clip: 100.0
+mopo_beta: 0.0
+mopo_bis_unit: 10.0    # ensemble SD of BIS is divided by this (the reward's BIS scale) before beta
+log_every: 500
+quick:
+  horizon: 15
+  start_pool: 64
+  batch_size: 16
+  updates: 200
+  log_every: 50
+  actor: {hidden: 32}
+  critic: {hidden: 32}
+
+evaluation:
+  horizon: 180         # 30 min cross-evaluation rollouts
+  n_start: 500
+  samples_per_start: 1
+
+baselines:
+  bc: {steps: 20000, batch_size: 256, lr: 1.0e-3}
+  cql:
+    steps: 50000
+    batch_size: 256
+    alphas: [0.5, 2.0, 5.0]   # chosen by validation FQE
+  fqe: {steps: 20000, batch_size: 256, lr: 1.0e-4, gamma: 0.99}
+  quick:
+    bc: {steps: 50, batch_size: 32}
+    cql: {steps: 50, batch_size: 32, alphas: [1.0]}
+    fqe: {steps: 50, batch_size: 32}

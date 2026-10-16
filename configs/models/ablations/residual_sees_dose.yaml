@@ -1,0 +1,4 @@
+# E5 key control: actions added to the residual's inputs (PK/PD path kept).
+inherit: ../hybrid.yaml
+name: hybrid_residual_sees_dose
+model: {residual_sees_dose: true}

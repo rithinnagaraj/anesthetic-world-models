@@ -1,0 +1,31 @@
+# Optional causal Transformer baseline: 4 layers, width 128, 1 h (360-step) context.
+name: transformer
+family: transformer
+arch: TransformerWorldModel
+model:
+  d_model: 128
+  layers: 4
+  heads: 4
+  context: 360
+  dropout: 0.1
+  cov_embed: 32
+  min_std: 0.05
+  use_phase: false
+  max_scaled_action: 20.0
+train:
+  seq_len: 360          # train on full-context windows
+  stride: 180
+  batch_size: 64
+  lr: 3.0e-4
+  grad_clip: 100.0
+  max_steps: 100000
+  eval_every: 2000
+  patience: 10
+  val_windows: 512
+  val_samples: 16
+  val_history: 60
+  val_horizon: 90
+  num_workers: 0
+quick:
+  model: {d_model: 16, layers: 1, heads: 2, context: 96, cov_embed: 8}
+  train: {seq_len: 48, stride: 24, batch_size: 16, max_steps: 60, eval_every: 30, patience: 3, val_windows: 16, val_samples: 4}
