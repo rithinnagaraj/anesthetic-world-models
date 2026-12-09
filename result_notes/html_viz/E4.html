@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E4 Policy Cross-Evaluation</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html">E1</a><a href="E2.html">E2</a><a href="E3.html">E3</a><a href="E4.html" class="on">E4</a><a href="E5.html">E5</a><a href="E6.html">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Experiment 4 · validation split · run 27–29 Oct 2026 · source: <code>result_notes/E4.md</code></div>
+<h1>E4 — Do dosing policies cheat their own model?</h1>
+<p class="lede">We train an automatic dosing policy inside each world model, then let <b>every</b> model judge
+<b>every</b> policy. A policy that scores well in its own model but badly in the others has probably learned to exploit
+its model's mistakes. H3 predicted this would happen most for black-box models.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">Exploitation gap, black boxes</div><div class="value">0.135</div><div class="sub">median of 12 policies</div></div>
+  <div class="tile"><div class="label">Exploitation gap, hybrid</div><div class="value">1.449</div><div class="sub">largest of all</div></div>
+  <div class="tile"><div class="label">Dose-change penalty</div><div class="value">≤ 1.6</div><div class="sub">points: plays almost no role</div></div>
+  <div class="tile"><div class="label">H3</div><div class="value" style="font-size:16px;margin-top:8px"><span class="verdict no"><span class="ic">✕</span>Not supported (reversed)</span></div><div class="sub">needed black box ≥ 1.5× hybrid; got 0.09×</div></div>
+</div>
+
+<div class="card">
+  <h3>The setup in brief</h3>
+  <p class="small"><b>Score (return)</b> over 30 min = penalties for BIS outside 40–60, MAP below 65, drug used, and dose changes. Scores are
+  negative: <b>closer to 0 is better</b>. 27 policies (6 models × 3 seeds, plus 9 ensemble policies with an uncertainty penalty, "MOPO")
+  plus two that learn from clinicians' records (BC copies them, CQL improves on them cautiously). Each is run from the same 500 real
+  starting moments inside each of the 6 models ("judges").</p>
+</div>
+
+<h2>1. Who scores whom</h2>
+<div class="card"><div id="c_heat"></div>
+<ul class="read">
+  <li>Rows: where the policy was trained. Columns: the judge. Darker = worse score. Outlined cells = the policy's own model.</li>
+  <li>Every judge gives its best score to one of its own policies.</li>
+  <li>Judges are very different in harshness: the GRU column is dark for everyone; hybrid and PK/PD columns are light.</li>
+  <li>BC and CQL (copying the clinicians) are the worst everywhere (* = beyond the colour scale).</li>
+</ul></div>
+
+<div class="card"><div id="c_harsh"></div>
+<ul class="read"><li>Average score each judge gives the 27 imagination policies. This "harshness" offset turned out to drive the pre-registered result.</li></ul></div>
+
+<h2>2. The pre-registered gap came out backwards</h2>
+<div class="card"><div id="c_gap"></div>
+<ul class="read">
+  <li>Gap = (own-model score − average score in the other learned models) ÷ |own-model score|. Bigger = looks more exploited.</li>
+  <li>The line is the range over 3 policy seeds.</li>
+  <li>The hybrid's policies look the <i>most</i> exploited, the black boxes' the least — the opposite of H3.</li>
+</ul></div>
+<div class="take"><b>Why:</b> the hybrid judge is lenient, so a hybrid policy's own score is small (−24.1). Dividing by a small number and
+comparing with four harsh black-box judges makes its gap large. A GRU policy's own judge is the harshest, so its gap is even negative.
+The formula mixes judge harshness into the result.</div>
+
+<h2>3. With harshness removed: two "schools" of models</h2>
+<div class="card"><div id="c_regret"></div>
+<ul class="read">
+  <li>Regret = how far a policy is behind the best policy <i>in that same judge</i> (judge harshness cancels). Lower = better. <b>Exploratory</b>, designed after seeing the data.</li>
+  <li>Hybrid, PK/PD and Transformer policies lose 15–21 points in the other learned judges but only 0.3–3.8 in the PK/PD judge.</li>
+  <li>RSSM, ensemble and GRU policies lose only 6.7–8.5 in the other learned judges but 9–13 in the PK/PD judge.</li>
+  <li>Policies travel well <b>within</b> a school of similar models and badly <b>between</b> schools.</li>
+</ul></div>
+
+<h2>4. What the policies actually do</h2>
+<div class="grid2">
+  <div class="card"><div id="c_prop"></div></div>
+  <div class="card"><div id="c_remi"></div></div>
+</div>
+<div class="take">Most policies settle on <b>~5 mg/kg/h propofol and no remifentanil</b>. The GRU policy does the opposite (little propofol, steady
+remifentanil) — and the GRU judge rewards that strategy. Each judge rates highly the strategy it "believes in". MOPO pushes policies toward
+remifentanil, and on real data would give more remifentanil than the clinician in 52–94 % of moments when MAP is already below 65 — the
+unsafe direction. BC/CQL give about twice the imagination policies' propofol, and every judge says that keeps BIS below 40 for most of the 30 min.</div>
+
+<h2>5. Where the penalty comes from</h2>
+<div class="card"><div id="c_bispen"></div>
+<ul class="read">
+  <li>Penalty for BIS outside 40–60, summed over 30 min. Black-box judges imagine BIS drifting low for 18–31 % of the time <i>whatever the policy does</i>.</li>
+</ul></div>
+
+<h2>What this means</h2>
+<div class="take"><b>Can infer:</b> H3 is not supported and points the other way. More importantly, a panel of learned models <b>agrees with policies
+trained in models like themselves</b>. "Is this policy exploiting its model?" depends on who the judges are. MOPO's uncertainty penalty did not make
+policies more robust here.</div>
+<div class="take caveat"><b>Cannot infer:</b> which school is right — that needs a judge that knows the truth (a direction for E6 phase 2). Small
+black-box gaps do not mean their policies are safe. The "clinicians over-dose" impression depends on the reward's 40–60 BIS target. One world-model
+seed, 5,000 updates, validation split only.</div>
+
+<footer>Numbers from <code>result_notes/E4.md</code> (means of 3 policy seeds; regret CIs resample 235 patients, 1,000 times).</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const judges = ["GRU", "Transformer", "RSSM", "Ensemble", "Hybrid", "PK/PD"];
+const pol = ["GRU", "Transformer", "RSSM", "RSSM ensemble", "Hybrid", "PK/PD", "Ens. + MOPO 0.5", "Ens. + MOPO 1", "Ens. + MOPO 2", "BC", "CQL"];
+AWM.heat("c_heat", {
+  title: "Mean 30-min score (closer to 0 is better)", subtitle: "rows = trained in · columns = judge",
+  rows: pol, cols: judges, colName: "judge", valueName: "Score", d: 1, scale: [24, 130],
+  diag: [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 3], [7, 3], [8, 3]], diagNote: "judged by its own model",
+  data: [
+    [-50.2, -55.1, -49.3, -44.2, -36.1, -36.7],
+    [-88.9, -46.7, -57.5, -66.5, -24.9, -26.7],
+    [-67.3, -49.1, -42.6, -41.9, -26.6, -33.6],
+    [-69.0, -51.1, -44.1, -39.7, -27.1, -33.0],
+    [-81.3, -47.6, -51.6, -57.5, -24.1, -27.6],
+    [-89.6, -49.5, -59.1, -66.0, -27.4, -24.1],
+    [-59.8, -58.4, -46.9, -38.2, -39.6, -42.5],
+    [-61.5, -64.7, -52.9, -42.2, -54.8, -55.7],
+    [-64.3, -73.9, -59.9, -49.4, -77.5, -73.4],
+    [-120.5, -128.1, -119.5, -101.4, -215.2, -287.4],
+    [-122.5, -153.0, -130.3, -119.8, -298.2, -1021.0]]
+});
+const BB = 0, ME = 1, MO = 2, grp = ["Black box", "Pharmacology-based", "Ensemble + MOPO"];
+AWM.dots("c_harsh", {
+  title: "How harsh each judge is (average score given)", series: grp.slice(0, 2), valueName: "Average score",
+  rows: [["GRU", -70.23, BB], ["Transformer", -55.12, BB], ["RSSM", -51.55, BB], ["RSSM ensemble", -49.52, BB], ["PK/PD", -39.25, ME], ["Hybrid", -37.56, ME]]
+    .map(r => ({ label: r[0] + " judge", v: [{ s: r[2], v: r[1] }] })),
+  xLabel: "average score over 27 policies (closer to 0 = more lenient)", values: true, domain: [-80, -30]
+});
+AWM.dots("c_gap", {
+  title: "Pre-registered exploitation gap (median of 3 seeds)", series: grp, valueName: "Gap", intervalName: "seed range",
+  rows: [
+    ["GRU", -0.087, -0.093, -0.062, BB], ["RSSM", 0.085, 0.083, 0.087, BB], ["RSSM ensemble", 0.203, 0.184, 0.231, BB],
+    ["Transformer", 0.281, 0.237, 0.300, BB], ["Ens. + MOPO 0.5", 0.341, 0.335, 0.342, MO], ["Ens. + MOPO 1", 0.370, 0.356, 0.428, MO],
+    ["Ens. + MOPO 2", 0.391, 0.382, 0.408, MO], ["PK/PD", 1.423, 1.407, 1.441, ME], ["Hybrid", 1.449, 1.424, 1.547, ME]
+  ].map(r => ({ label: r[0], bold: r[0] === "Hybrid", v: [{ s: r[4], v: r[1], lo: r[2], hi: r[3] }] })),
+  xLabel: "gap (higher = looks more exploited)", values: true, d: 3, domain: [-0.2, 1.7]
+});
+AWM.dots("c_regret", {
+  title: "Regret: points behind the best policy in the same judge (lower = better)", series: ["In the other learned judges", "In the PK/PD judge"],
+  valueName: "Regret",
+  rows: [
+    ["RSSM", 6.65, 6.00, 7.37, 9.83, 6.05, 14.60], ["RSSM ensemble", 7.13, 6.43, 7.94, 9.17, 5.72, 13.66],
+    ["GRU", 8.50, 7.76, 9.28, 12.85, 8.84, 17.98], ["Ens. + MOPO 0.5", 10.49, 9.67, 11.31, 18.64, 14.11, 23.87],
+    ["Hybrid", 15.33, 14.45, 16.26, 3.76, 1.45, 7.10], ["Ens. + MOPO 1", 17.75, 16.28, 19.15, 31.92, 25.36, 38.60],
+    ["PK/PD", 18.17, 17.15, 19.31, 0.25, 0.05, 0.72], ["Transformer", 20.79, 19.66, 21.98, 2.91, 0.85, 5.84],
+    ["Ens. + MOPO 2", 28.21, 26.20, 30.12, 49.54, 42.49, 58.13]
+  ].map(r => ({ label: r[0], bold: r[0] === "Hybrid", v: [{ s: 0, v: r[1], lo: r[2], hi: r[3] }, { s: 1, v: r[4], lo: r[5], hi: r[6] }] })),
+  xLabel: "regret (points of score)", domain: [0, 60]
+});
+const doses = [["GRU", 2.6, 0.17, BB], ["Transformer", 5.4, 0.00, BB], ["RSSM", 5.3, 0.00, BB], ["RSSM ensemble", 4.9, 0.00, BB],
+  ["Hybrid", 5.2, 0.00, ME], ["PK/PD", 5.1, 0.03, ME], ["Ens. + MOPO 0.5", 3.3, 0.16, MO], ["Ens. + MOPO 1", 2.4, 0.25, MO],
+  ["Ens. + MOPO 2", 1.1, 0.38, MO]];
+AWM.dots("c_prop", {
+  title: "Propofol given (≈ mg/kg/h, own judge)", series: grp, valueName: "Propofol", labelWidth: 120,
+  rows: doses.map(r => ({ label: r[0], v: [{ s: r[3], v: r[1] }] })), xLabel: "mg/kg/h", values: true, d: 1, domain: [0, 6.5]
+});
+AWM.dots("c_remi", {
+  title: "Remifentanil given (≈ µg/kg/min, own judge)", series: grp, valueName: "Remifentanil", labelWidth: 120,
+  rows: doses.map(r => ({ label: r[0], v: [{ s: r[3], v: r[2] }] })), xLabel: "µg/kg/min", values: true, d: 2, domain: [0, 0.45]
+});
+AWM.heat("c_bispen", {
+  title: "BIS penalty over 30 min (lower is better)", subtitle: "rows = trained in · columns = judge",
+  rows: pol, cols: judges, colName: "judge", valueName: "BIS penalty", d: 1, scale: [0, 90],
+  diag: [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 3], [7, 3], [8, 3]], diagNote: "judged by its own model",
+  data: [
+    [25.5, 27.6, 30.5, 25.9, 13.9, 5.9], [51.7, 24.6, 42.2, 50.8, 9.6, 5.9], [36.3, 27.1, 30.6, 29.5, 9.9, 5.0],
+    [39.0, 29.5, 32.5, 27.8, 11.1, 6.1], [46.2, 25.8, 37.6, 43.3, 8.6, 5.6], [49.9, 25.5, 43.1, 49.2, 10.8, 5.3],
+    [27.9, 29.0, 28.7, 20.7, 16.9, 8.3], [26.8, 30.1, 30.5, 20.2, 27.6, 20.4], [25.8, 32.6, 31.5, 20.8, 44.4, 39.3],
+    [75.6, 77.7, 83.7, 65.5, 170.1, 208.9], [68.1, 85.9, 78.5, 65.9, 237.1, 363.0]]
+});
+</script>
+</body>
+</html>

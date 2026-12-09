@@ -13,3 +13,57 @@ H3:
   gap_ratio_min: 1.5          # median black-box gap >= 1.5x hybrid gap
   hybrid_le_mopo: true        # hybrid gap <= MOPO baseline gap
 black_box_families: [gru, transformer, rssm, ensemble]
+E6:                           # redesigned E6, frozen 30 Oct 2026 before any synthetic data was generated
+  attenuated_below: 0.5       # median magnitude ratio (model / PAS truth) below this = attenuated
+  min_diff: 0.2               # arm difference in that median counts if >= 0.2 and its 95% CI excludes 0
+E5:                           # redesigned E5 (advisor), frozen 5 Nov 2026 before any E5 model was trained
+  # Question: is the hybrid protected from confounding because doses can reach its predictions only
+  # through the pharmacology (PK/PD) blocks? Two variants, each trained on real data and on the E6
+  # arms a2 (hidden confounding) and b (control), 3 seeds each:
+  #   hybrid_residual_sees_dose: PK/PD path kept, doses also given to the residual network
+  #   hybrid_no_pk:              PK/PD blocks removed, doses enter the residual network only
+  variants: [hybrid_residual_sees_dose, hybrid_no_pk]
+  confounded_arm: semisynth_a2
+  control_arm: semisynth_b
+  # Primary (same rule and thresholds as E6): median magnitude ratio (model / PAS truth) over the BIS
+  # and MAP responses of the sign arms, seeds pooled. A variant is "fooled by confounding" if it is
+  # attenuated (< attenuated_below) in a2, not attenuated in b, and b - a2 >= min_diff with a 95 %
+  # patient-bootstrap CI above 0. Attenuated in both arms = "attenuated without confounding"
+  # (inconclusive about confounding); attenuated in neither = "protected".
+  attenuated_below: 0.5
+  min_diff: 0.2
+  # Secondary: median remifentanil magnitude ratio in a2 (BIS and MAP pooled, seeds pooled). "Learned
+  # backwards" if the point estimate and the upper 95 % CI bound are below reversed_below.
+  reversed_below: 0.0
+  # Interpretation (both variants by the primary rule):
+  #   residual_sees_dose fooled,    no_pk fooled    -> dose blocking explains the protection (SUPPORTED)
+  #   residual_sees_dose protected, no_pk fooled    -> the PK/PD prior protects even when doses are
+  #                                                    visible; blocking not necessary (NOT SUPPORTED)
+  #   residual_sees_dose protected, no_pk protected -> protection comes from elsewhere; the paper's
+  #                                                    explanation needs revising (NOT SUPPORTED)
+  #   any variant attenuated without confounding    -> NOT EVALUABLE for that variant
+  #   anything else                                 -> mixed / unexpected (NOT SUPPORTED)
+E6_phase2:                    # E6 phase 2 (policies judged by the true simulator), frozen 15 Nov 2026 before any phase-2 policy was trained
+  # Question: does training a dosing policy inside a world model fitted to confounded data (arm a2) lead
+  # to worse dosing of the TRUE patient than training it inside the same kind of model fitted to
+  # unconfounded data (arm b)?
+  # Design: for each family, the world model of each arm with the best validation open-loop NLL among
+  # seeds 0-2 (rule fixed here, applied mechanically), 3 policy seeds each, same actor-critic settings and
+  # reward as E4 (configs/policy.yaml, configs/reward.yaml). Every policy is run in closed loop on the
+  # true PAS patients (pas_env.true_policy_rollouts) from the same 500 test-split maintenance start
+  # points, 180 steps (30 min). Start histories: arm a2 data (primary); arm b data (robustness).
+  families: [gru, transformer, rssm, hybrid, hybrid_residual_sees_dose, hybrid_no_pk]
+  black_box: [gru, transformer, rssm]
+  policy_seeds: [0, 1, 2]
+  horizon: 180
+  n_start: 500
+  # Primary: per black-box family, true return (patient state = PAS output + stimulation, no measurement
+  # noise) of b-trained minus a2-trained policies, per start averaged over the 3 policy seeds, mean over
+  # starts, 95 % patient-bootstrap CI. "Confounding hurts dosing" for a family if the estimate is >= 0,
+  # its CI lower bound is > 0, and the estimate >= min_rel_diff x |mean true return of the b-trained policies|.
+  min_rel_diff: 0.05
+  # SUPPORTED if this holds for at least 2 of the 3 black-box families.
+  min_families: 2
+  # Secondary (reported, not part of the verdict): (1) the same difference for the hybrid and the two E5
+  # variants; (2) optimism = own-model imagined return - true return on noisy observations, a2 vs b per
+  # family; (3) the recorded clinician doses as a reference; (4) the primary contrast with arm-b histories.

@@ -7,3 +7,8 @@ __pycache__/
 data/
 artifacts/
 wandb/
+
+# local tooling and archive copies
+.claude/
+*.tar.gz
+*.zip

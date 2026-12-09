@@ -41,31 +41,61 @@ def incision_events(cases: D.CaseSet, pre_min: int = 5, post_min: int = 10) -> p
     return pd.DataFrame(rows)
 
 
+ETA_SIGNALS = ["bis", "map", "hr", "prop_mgkgh", "remi_ugkgmin"]
+
+
 def event_triggered(cases: D.CaseSet, events: pd.DataFrame, pre_min: int = 5, post_min: int = 10) -> pd.DataFrame:
-    """Long table of signals aligned on events: event, direction, subjectid, t_min, signal, value
-    (observations only where observed; doses always)."""
+    """Long table of signals aligned on events: event, caseid, subjectid, direction, t_min, signal, value
+    (observations only where observed; doses always). Built in one pass from numpy arrays."""
     rel = np.arange(-pre_min * SPM, post_min * SPM + 1)
-    out = []
+    E, T, S = len(events), len(rel), len(ETA_SIGNALS)
+    if E == 0:
+        return pd.DataFrame(columns=["event", "caseid", "subjectid", "direction", "t_min", "signal", "value"])
+    vals = np.empty((E, S, T), dtype=np.float32)
     for i, ev in enumerate(events.itertuples()):
         c = cases[ev.caseid]
         idx = ev.step + rel
-        vals = {"bis": np.where(c.mask[idx, 0] > 0, c.obs[idx, 0], np.nan),
-                "map": np.where(c.mask[idx, 1] > 0, c.obs[idx, 1], np.nan),
-                "hr": np.where(c.mask[idx, 2] > 0, c.obs[idx, 2], np.nan),
-                "prop_mgkgh": c.act[idx, 0], "remi_ugkgmin": c.act[idx, 1]}
-        for sig, v in vals.items():
-            out.append(pd.DataFrame({"event": i, "caseid": ev.caseid, "subjectid": ev.subjectid,
-                                     "direction": ev.direction, "t_min": rel / SPM, "signal": sig, "value": v}))
-    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+        for j in range(3):
+            vals[i, j] = np.where(c.mask[idx, j] > 0, c.obs[idx, j], np.nan)
+        vals[i, 3], vals[i, 4] = c.act[idx, 0], c.act[idx, 1]
+    rep = S * T
+    return pd.DataFrame({
+        "event": np.repeat(np.arange(E, dtype=np.int32), rep),
+        "caseid": np.repeat(events["caseid"].to_numpy(np.int32), rep),
+        "subjectid": np.repeat(events["subjectid"].to_numpy(np.int32), rep),
+        "direction": pd.Categorical(np.repeat(events["direction"].to_numpy(), rep)),
+        "t_min": np.tile(rel / SPM, E * S),
+        "signal": pd.Categorical(np.tile(np.repeat(ETA_SIGNALS, T), E), categories=ETA_SIGNALS),
+        "value": vals.reshape(-1),
+    })
+
+
+def _wide(g: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
+    """One row per event (only events that exist), one column per t_min; plus each row's subject."""
+    V = g.set_index(["event", "t_min"])["value"].unstack("t_min").sort_index()
+    subj = g.drop_duplicates("event").set_index("event").loc[V.index, "subjectid"].to_numpy()
+    return V, subj
 
 
 def pre_change_slope(eta: pd.DataFrame, signal: str = "map", pre_min: float = 5.0) -> pd.DataFrame:
-    """Per event: OLS slope (units/min) of ``signal`` over [-pre_min, 0)."""
-    d = eta[(eta["signal"] == signal) & (eta["t_min"] < 0) & (eta["t_min"] >= -pre_min)].dropna(subset=["value"])
-    def slope(g):
-        return np.polyfit(g["t_min"], g["value"], 1)[0] if g["t_min"].nunique() > 2 else np.nan
-    s = d.groupby(["event", "caseid", "subjectid", "direction"])[["t_min", "value"]].apply(slope)
-    return s.rename("slope").reset_index()
+    """Per event: OLS slope (units/min) of ``signal`` over [-pre_min, 0), using observed points only
+    (NaN when fewer than 3 points are observed)."""
+    d = eta[(eta["signal"] == signal) & (eta["t_min"] < 0) & (eta["t_min"] >= -pre_min)]
+    if d.empty:
+        return pd.DataFrame(columns=["event", "caseid", "subjectid", "direction", "slope"])
+    V = d.set_index(["event", "t_min"])["value"].unstack("t_min").sort_index()
+    t = V.columns.to_numpy(dtype=float)[None, :]
+    Y = V.to_numpy(dtype=float)
+    ok = np.isfinite(Y)
+    n = ok.sum(1)
+    tm = np.where(ok, t, 0).sum(1) / np.maximum(n, 1)
+    ym = np.where(ok, Y, 0).sum(1) / np.maximum(n, 1)
+    dt = np.where(ok, t - tm[:, None], 0)
+    dy = np.where(ok, Y - ym[:, None], 0)
+    var = (dt ** 2).sum(1)
+    slope = np.where((n >= 3) & (var > 0), (dt * dy).sum(1) / np.where(var > 0, var, 1), np.nan)
+    meta = d.drop_duplicates("event").set_index("event").loc[V.index, ["caseid", "subjectid", "direction"]]
+    return meta.assign(slope=slope).reset_index()
 
 
 def eta_bootstrap(eta: pd.DataFrame, n: int = 1000, seed: int = 0) -> pd.DataFrame:
@@ -74,9 +104,8 @@ def eta_bootstrap(eta: pd.DataFrame, n: int = 1000, seed: int = 0) -> pd.DataFra
     Returns direction, signal, t_min, estimate, lo, hi."""
     rng = np.random.default_rng(seed)
     rows = []
-    for (dname, sig), g in eta.groupby(["direction", "signal"]):
-        V = g.pivot_table(index=["event", "subjectid"], columns="t_min", values="value", dropna=False)
-        subj = V.index.get_level_values("subjectid").to_numpy()
+    for (dname, sig), g in eta.groupby(["direction", "signal"], observed=True):
+        V, subj = _wide(g)
         X = V.to_numpy(dtype=float)
         ok = np.isfinite(X)
         Xz = np.where(ok, X, 0.0)
@@ -96,20 +125,26 @@ def regression_frame(cases: D.CaseSet, cohort: pd.DataFrame, horizon_min: int = 
     (mean of the next 5 min minus mean of the previous 5 min), current BIS/MAP and covariates."""
     h = horizon_min * SPM
     cov = cohort.set_index("caseid")
-    rows = []
+    parts = []
     for c in cases:
-        for t in range(h, c.T - h, stride):
-            if c.phase[t, 3] < 0.5 or c.mask[t, 0] == 0 or c.mask[t, 1] == 0:
-                continue
-            if c.mask[t + h, 0] == 0 or c.mask[t + h, 1] == 0:
-                continue
-            r = cov.loc[c.caseid]
-            rows.append({
-                "caseid": c.caseid, "subjectid": c.subjectid, "step": t,
-                "d_bis": c.obs[t + h, 0] - c.obs[t, 0], "d_map": c.obs[t + h, 1] - c.obs[t, 1],
-                "d_prop": c.act[t + 1: t + 1 + h, 0].mean() - c.act[t - h + 1: t + 1, 0].mean(),
-                "d_remi": c.act[t + 1: t + 1 + h, 1].mean() - c.act[t - h + 1: t + 1, 1].mean(),
-                "bis": c.obs[t, 0], "map": c.obs[t, 1], "post_incision": c.phase[t, 1],
-                "age": r["age"], "male": float(str(r["sex"]).upper().startswith("M")), "weight": r["weight"],
-                "height": r["height"], "asa": r["asa"]})
-    return pd.DataFrame(rows)
+        if c.T <= 2 * h:
+            continue
+        t = np.arange(h, c.T - h, stride)
+        keep = ((c.phase[t, 3] >= 0.5) & (c.mask[t, 0] > 0) & (c.mask[t, 1] > 0)
+                & (c.mask[t + h, 0] > 0) & (c.mask[t + h, 1] > 0))
+        t = t[keep]
+        if len(t) == 0:
+            continue
+        # Mean dose over (t, t+h] minus mean over (t-h, t], via cumulative sums.
+        cs = np.vstack([np.zeros((1, 2)), np.cumsum(c.act.astype(np.float64), axis=0)])
+        after = (cs[t + 1 + h] - cs[t + 1]) / h
+        before = (cs[t + 1] - cs[t - h + 1]) / h
+        r = cov.loc[c.caseid]
+        parts.append(pd.DataFrame({
+            "caseid": c.caseid, "subjectid": c.subjectid, "step": t,
+            "d_bis": c.obs[t + h, 0] - c.obs[t, 0], "d_map": c.obs[t + h, 1] - c.obs[t, 1],
+            "d_prop": after[:, 0] - before[:, 0], "d_remi": after[:, 1] - before[:, 1],
+            "bis": c.obs[t, 0], "map": c.obs[t, 1], "post_incision": c.phase[t, 1],
+            "age": r["age"], "male": float(str(r["sex"]).upper().startswith("M")), "weight": r["weight"],
+            "height": r["height"], "asa": r["asa"]}))
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()

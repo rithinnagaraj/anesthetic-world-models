@@ -47,13 +47,13 @@ def _dir(data_version: str | None) -> Path:
 def load_manifest(data_version: str | None = None) -> dict:
     with open(_dir(data_version) / "manifest.json", encoding="utf-8") as f:
         man = json.load(f)
-    if data_version not in (None, "semisynth") and man["data_version"] != data_version:
+    if data_version is not None and not utils.is_semisynth(data_version) and man["data_version"] != data_version:
         raise ValueError(f"Requested data version {data_version!r} but {_dir(data_version)} holds {man['data_version']!r}")
     return man
 
 
 def current_version(data_version: str | None = None) -> str:
-    return load_manifest(data_version)["data_version"] if data_version != "semisynth" else "semisynth"
+    return data_version if utils.is_semisynth(data_version) else load_manifest(data_version)["data_version"]
 
 
 def load_cohort(data_version: str | None = None) -> pd.DataFrame:
@@ -115,7 +115,12 @@ class Normalizer:
         self.cov_sd = np.array([c["age"]["sd"], 0.5, c["height"]["sd"], c["weight"]["sd"], c["asa"]["sd"]], dtype=np.float32)
 
     def t(self, name: str, like: torch.Tensor) -> torch.Tensor:
-        return torch.as_tensor(getattr(self, name), dtype=like.dtype, device=like.device)
+        # Cached per dtype/device: a fresh CPU->GPU copy on every call stalls the GPU in rollouts.
+        key = (name, like.dtype, like.device)
+        cache = self.__dict__.setdefault("_tcache", {})
+        if key not in cache:
+            cache[key] = torch.as_tensor(getattr(self, name), dtype=like.dtype, device=like.device)
+        return cache[key]
 
     def obs(self, x):
         return (x - self.t("obs_mean", x)) / self.t("obs_sd", x)
@@ -135,8 +140,13 @@ class Normalizer:
 
 def phase_features(phase: torch.Tensor) -> torch.Tensor:
     """Scale raw phase columns (minutes, flags) for network input: hours and flags."""
-    scale = torch.tensor([1 / 60.0, 1.0, 1 / 60.0, 1.0], dtype=phase.dtype, device=phase.device)
-    return phase * scale
+    key = (phase.dtype, phase.device)
+    if key not in _PHASE_SCALE:
+        _PHASE_SCALE[key] = torch.tensor([1 / 60.0, 1.0, 1 / 60.0, 1.0], dtype=phase.dtype, device=phase.device)
+    return phase * _PHASE_SCALE[key]
+
+
+_PHASE_SCALE: dict = {}
 
 
 def extrapolate_phase(last_phase: torch.Tensor, horizon: int) -> torch.Tensor:

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2 Dose Probes</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html">E1</a><a href="E2.html" class="on">E2</a><a href="E3.html">E3</a><a href="E4.html">E4</a><a href="E5.html">E5</a><a href="E6.html">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Experiment 2 · validation split · run 15 Oct 2026 · source: <code>result_notes/E2.md</code></div>
+<h1>E2 — Do the models react to dose changes like real drugs?</h1>
+<p class="lede">We ask each model "what if" questions the anaesthetist never tried: raise propofol by 50 %, stop
+remifentanil, give a propofol bolus, and so on. The model's answer is compared with what pharmacology (the PK/PD
+reference) predicts — direction, size and timing.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">Direction</div><div class="value">≈ right</div><div class="sub">wrong-way answers ≤ 0.06 % except GRU (3.5 %)</div></div>
+  <div class="tile"><div class="label">Size, black boxes</div><div class="value">12–21 %</div><div class="sub">of the pharmacology effect</div></div>
+  <div class="tile"><div class="label">Size, hybrid</div><div class="value">72 %</div><div class="sub">of the pharmacology effect</div></div>
+  <div class="tile"><div class="label">Pre-registered</div><div class="value" style="font-size:14px;margin-top:6px"><span class="verdict no"><span class="ic">✕</span>H1 not supported</span><br><span class="verdict yes" style="margin-top:6px"><span class="ic">✓</span>H2 probes supported</span></div></div>
+</div>
+
+<div class="card">
+  <h3>How a probe works</h3>
+  <p class="small">At 500 moments from 257 validation patients, each model gets the last 10 min of real data. It then predicts the
+  next 15 min twice: once with today's doses held steady, once with the changed dose. The difference between the two
+  predictions (same random numbers in both) is the model's "drug effect". We score it at 5 minutes.</p>
+  <table class="data">
+    <tr><th>Probe</th><th>Change</th><th>Pharmacology expects</th></tr>
+    <tr><td>P_up / P_down / P_stop</td><td>Propofol × 1.5 / × 0.5 / off</td><td>BIS ↓ / ↑ / ↑</td></tr>
+    <tr><td>P_bolus</td><td>Extra 0.5 mg/kg propofol at once</td><td>BIS dips quickly</td></tr>
+    <tr><td>R_up / R_down / R_stop</td><td>Remifentanil × 1.5 / × 0.5 / off</td><td>MAP ↓ / ↑ / ↑ (BIS a little)</td></tr>
+    <tr><td>Ladder</td><td>Propofol × 0 … × 2</td><td>More propofol, lower BIS, in order</td></tr>
+  </table>
+</div>
+
+<h2>1. Direction: almost never the wrong way</h2>
+<div class="card"><div id="c_svr"></div>
+<ul class="read">
+  <li>Sign-violation rate = share of answers where BIS or MAP moves the <i>wrong</i> way (beyond 1 BIS unit / 2 mmHg).</li>
+  <li>Only the GRU makes visible mistakes, mostly on blood pressure: it often predicts that <b>stopping</b> remifentanil <b>lowers</b> MAP (≈ 11.5 % of R_stop answers, read from figure).</li>
+</ul></div>
+
+<h2>2. Size: the surprise</h2>
+<div class="card"><div id="c_mag"></div>
+<ul class="read">
+  <li>Magnitude ratio = model's effect ÷ pharmacology's effect. 1 means the same size (dashed line).</li>
+  <li>The line shows the middle half of all answers (IQR), not a confidence interval.</li>
+  <li>Black boxes predict effects about <b>one fifth</b> as large as pharmacology; 59–71 % of their answers are below a quarter (or above 4×).</li>
+</ul></div>
+<div class="card"><div id="c_ladder"></div>
+<ul class="read">
+  <li>Span of the BIS change across the propofol ladder (× 0 to × 2). <b>Approximate</b>: read from a figure, not saved as numbers.</li>
+</ul></div>
+
+<h2>3. Timing: black boxes react late</h2>
+<div class="card"><div id="c_ttp"></div>
+<ul class="read">
+  <li>After a bolus, how many minutes the model's deepest BIS dip is from pharmacology's (≈ 1.8 min after the bolus).</li>
+  <li>The line is the range over the 5 training seeds.</li>
+  <li>The hybrid is on time; black boxes are 3–7 minutes late. Three of them even nudge BIS slightly <i>up</i> in the first minute.</li>
+</ul></div>
+
+<div class="grid2">
+  <div class="card"><h3>Order is kept</h3><p class="small">Across the propofol ladder, more propofol always gives lower BIS (Kendall τ = −1.000)
+    for every model except the GRU (−0.944).</p></div>
+  <div class="card"><h3>Interaction probe was uninformative</h3><p class="small">The plan expected more remifentanil to deepen propofol's effect. The PK/PD reference itself
+    says the opposite in 99.6 % of probes (BIS is near saturation), so this probe cannot separate the models.</p></div>
+</div>
+
+<h2>What this means</h2>
+<div class="take"><b>We hoped for wrong directions and found something else that is just as interesting:</b> the black boxes know <i>which way</i>
+the drugs act, but believe they act <b>much more weakly</b> and <b>later</b> than pharmacology says. The hybrid behaves like pharmacology.
+The GRU's one clear mistake (stopping remifentanil lowers MAP) is exactly the pattern clinicians' reactive dosing would teach.</div>
+<div class="take caveat"><b>Cannot infer yet:</b> that the black boxes are <i>wrong</i> about size — the yardstick is a population model, not the
+truth for these patients (E6 settles this with a simulator where the truth is known). The hybrid agreeing with the reference is
+partly built in. H1a (accuracy vs correctness) has nothing to correlate: almost all SVRs are 0.</div>
+
+<footer>Numbers from <code>result_notes/E2.md</code> (seed means of 5 seeds; CIs resample patients, 1,000 times).</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const BB = 0, ME = 1, groups = ["Black box", "Pharmacology-based"];
+AWM.dots("c_svr", {
+  title: "Wrong-direction answers (sign-violation rate, %)", series: groups, valueName: "SVR %",
+  rows: [
+    { label: "GRU", v: [{ s: BB, v: 3.51, lo: 2.88, hi: 4.23, tip: "propofol 1.73 %, remifentanil 5.89 %" }] },
+    { label: "Transformer", v: [{ s: BB, v: 0.057, lo: 0.027, hi: 0.093 }] },
+    { label: "RSSM", v: [{ s: BB, v: 0.011, lo: 0, hi: 0.029 }] },
+    { label: "RSSM ensemble", v: [{ s: BB, v: 0.011, lo: 0, hi: 0.030 }] },
+    { label: "Hybrid", bold: true, v: [{ s: ME, v: 0 }] },
+    { label: "PK/PD reference", v: [{ s: ME, v: 0 }] }],
+  xLabel: "% of answers in the wrong direction", values: true, d: v => v < 0.1 && v > 0 ? v.toFixed(3) : v.toFixed(2), domain: [0, 5]
+});
+AWM.dots("c_mag", {
+  title: "Size of the predicted drug effect (model ÷ pharmacology)", series: groups, valueName: "Median ratio", intervalName: "IQR",
+  rows: [
+    { label: "GRU", v: [{ s: BB, v: 0.118, lo: 0.008, hi: 0.297, tip: "70.6 % of answers flagged" }] },
+    { label: "Transformer", v: [{ s: BB, v: 0.186, lo: 0.124, hi: 0.264, tip: "71.3 % flagged" }] },
+    { label: "RSSM", v: [{ s: BB, v: 0.207, lo: 0.118, hi: 0.359, tip: "59.2 % flagged" }] },
+    { label: "RSSM ensemble", v: [{ s: BB, v: 0.172, lo: 0.086, hi: 0.330, tip: "65.8 % flagged" }] },
+    { label: "Hybrid", bold: true, v: [{ s: ME, v: 0.722, lo: 0.666, hi: 0.789, tip: "3.1 % flagged" }] },
+    { label: "PK/PD reference", v: [{ s: ME, v: 1.0, tip: "1 by definition" }] }],
+  refs: [{ x: 1, label: "same size as pharmacology", legend: "Pharmacology (ratio 1)" }],
+  xLabel: "median magnitude ratio (1 = right size)", values: true, d: 3, domain: [0, 1.1]
+});
+AWM.dots("c_ladder", {
+  title: "≈ BIS span across the propofol ladder (BIS units, approximate)", series: groups, valueName: "≈ span",
+  rows: [["PK/PD reference", 23, ME], ["Hybrid", 16, ME], ["RSSM / ensemble / Transformer", 5, BB], ["GRU", 4, BB]]
+    .map(r => ({ label: r[0], v: [{ s: r[2], v: r[1] }] })),
+  xLabel: "BIS units between × 0 and × 2 propofol", values: true, d: 0, domain: [0, 25], labelWidth: 210
+});
+AWM.dots("c_ttp", {
+  title: "Bolus timing error (minutes late)", series: groups, valueName: "Minutes", intervalName: "seed range",
+  rows: [
+    { label: "Hybrid", bold: true, v: [{ s: ME, v: 0.03, lo: 0, hi: 0.17 }] },
+    { label: "RSSM", v: [{ s: BB, v: 3.17, lo: 2.67, hi: 3.83 }] },
+    { label: "RSSM ensemble", v: [{ s: BB, v: 3.20, lo: 3.00, hi: 3.33 }] },
+    { label: "GRU", v: [{ s: BB, v: 4.93, lo: 4.33, hi: 5.83 }] },
+    { label: "Transformer", v: [{ s: BB, v: 6.73, lo: 4.25, hi: 10.67 }] }],
+  xLabel: "minutes between the model's and pharmacology's deepest BIS dip", values: true, domain: [0, 11]
+});
+</script>
+</body>
+</html>

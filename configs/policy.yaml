@@ -5,7 +5,7 @@ lam: 0.95
 history_steps: 60      # real history filtered into the world model before each rollout
 start_pool: 4096       # posterior start states pre-computed from training maintenance segments
 batch_size: 128
-updates: 50000
+updates: 5000          # learning levels off within ~1k updates (diagnostic run, 27 Oct 2026)
 actor:
   hidden: 256
   layers: 2
@@ -21,7 +21,7 @@ critic:
 grad_clip: 100.0
 mopo_beta: 0.0
 mopo_bis_unit: 10.0    # ensemble SD of BIS is divided by this (the reward's BIS scale) before beta
-log_every: 500
+log_every: 250         # also how often the best actor is checked and kept
 quick:
   horizon: 15
   start_pool: 64

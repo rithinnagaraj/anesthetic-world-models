@@ -27,7 +27,7 @@ def checkpoints_root() -> Path:
 
 
 def resolve_data_version(data_version: str | None) -> str:
-    if data_version == "semisynth":
+    if utils.is_semisynth(data_version):
         return data_version
     from .data import current_version
 
@@ -56,7 +56,9 @@ def train_command(cfg: dict, seed: int, kind: str = "world_model") -> str:
     if kind == "policy":
         beta = cfg.get("mopo_beta", 0.0)
         mopo = f" --mopo-beta {beta}" if beta else ""
-        return f"python scripts/train_policy.py --world-model {cfg['world_model']} --seed {seed}{mopo}{q}"
+        ws = int(cfg.get("world_model_seed", 0) or 0)
+        wms = f" --wm-seed {ws}" if ws else ""
+        return f"python scripts/train_policy.py --world-model {cfg['world_model']} --seed {seed}{wms}{mopo}{q}"
     return f"python scripts/train_world_model.py --model {base} --seed {seed}{q}"
 
 
@@ -190,7 +192,7 @@ def load_world_models(names: list, seeds: list, quick: bool = False, data_versio
                 out[(name, seed)] = get_or_train(cfg, seed, allow_train=quick, data_version=data_version,
                                                  device=device, log=log)
             except MissingCheckpoint:
-                missing.append(train_command(cfg, seed))
+                missing.append(train_command(cfg, seed) + (f" --data-version {data_version}" if data_version else ""))
     if missing:
         raise MissingCheckpoint("Missing checkpoints. Run:\n  " + "\n  ".join(missing))
     return out

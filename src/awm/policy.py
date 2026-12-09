@@ -164,10 +164,21 @@ def expand_buffer(buf: dict, n: int) -> dict:
     return {k: v.repeat(n, *([1] * (v.dim() - 1))) for k, v in buf.items()}
 
 
-def push(buf: dict, obs: torch.Tensor, act: torch.Tensor) -> dict:
+def push(buf: dict, obs: torch.Tensor, act: torch.Tensor, obs_mask: torch.Tensor | None = None) -> dict:
+    """Append one step. ``obs_mask`` [3] or [N,3] marks which signals count as observed (default: all)."""
+    m = torch.ones_like(obs) if obs_mask is None else obs_mask.to(obs).expand_as(obs)
     return {**buf, "obs": torch.cat([buf["obs"][:, 1:], obs.unsqueeze(1)], 1),
-            "mask": torch.cat([buf["mask"][:, 1:], torch.ones_like(obs).unsqueeze(1)], 1),
+            "mask": torch.cat([buf["mask"][:, 1:], m.unsqueeze(1)], 1),
             "act": torch.cat([buf["act"][:, 1:], act.unsqueeze(1)], 1)}
+
+
+def imagined_obs_mask(world_model) -> torch.Tensor | None:
+    """Signals a policy may read from imagined observations. The semi-synthetic data never record HR
+    (norm stats carry ``hr_note``), so for models trained on them the imagined HR is masked as missing,
+    exactly as it is in the data and in the true simulator (E6 phase 2). Real-data models: all observed."""
+    if (getattr(world_model, "norm_stats", None) or {}).get("hr_note"):
+        return torch.tensor([1.0, 1.0, 0.0])
+    return None
 
 
 def features(buf: dict, norm: D.Normalizer) -> torch.Tensor:
@@ -190,6 +201,7 @@ def imagine_rollout(world_model, start_states: dict, actor, buf: dict, H: int = 
     buf = expand_buffer(buf, n_samples) if n_samples > 1 else buf
     phases = D.extrapolate_phase(buf["last_phase"], H)
     prev_scaled = norm.act(buf["act"][:, -1]).clamp(0, 1)
+    obs_mask = imagined_obs_mask(world_model)
     out = {k: [] for k in ("feats", "latent", "reward", "logp", "ent", "act", "obs", "unc")}
     for h in range(H):
         f = features(buf, norm)
@@ -207,7 +219,7 @@ def imagine_rollout(world_model, start_states: dict, actor, buf: dict, H: int = 
             out["unc"].append(r["unc"])
             if mopo_beta:
                 rew = rew - mopo_beta * r["unc"] / mopo_unit
-        buf = push(buf, o, a_phys)
+        buf = push(buf, o, a_phys, obs_mask)
         prev_scaled = a
         for k, v in (("feats", f), ("reward", rew), ("logp", logp), ("ent", ent), ("act", a), ("obs", o)):
             out[k].append(v)
@@ -284,6 +296,25 @@ def train_policy(world_model, reward_fn=reward_fn_default, seed: int = 0, cfg: d
     rng = np.random.default_rng(seed + 1)
     hist, t0 = [], time.time()
     gamma, lam, H = cfg["gamma"], cfg["lam"], cfg["horizon"]
+    # Fixed evaluation: the same start states and noise every time, deterministic actions, so the
+    # learning curve is comparable across logs (the training batches are random and noisy).
+    eval_idx = torch.arange(min(256, N), device=device)
+
+    def evaluate() -> dict:
+        with torch.no_grad():
+            ev = imagine_rollout(world_model, index_state(pool, eval_idx), actor, index_state(pool_buf, eval_idx), H=H,
+                                 generator=utils.make_generator(seed + 12345, device), reward_cfg=reward_cfg,
+                                 mopo_beta=mopo_beta, mopo_unit=cfg["mopo_bis_unit"], deterministic=True,
+                                 collect_latent=False, reward_fn=reward_fn)
+        return {"eval_return": float(ev["reward"].sum(1).mean()), "eval_mean_prop": float(ev["act"][..., 0].mean()),
+                "eval_mean_remi": float(ev["act"][..., 1].mean()), "eval_mean_bis": float(ev["obs"][..., 0].mean())}
+
+    rec0 = {"update": 0, **evaluate(), "elapsed_s": 0.0}
+    hist.append(rec0)
+    log(f"[policy] {rec0}")
+    # Keep the actor with the best fixed evaluation (judged only inside its own world model): learning
+    # levels off within ~1k updates and later updates can drift slightly worse.
+    best = {"update": 0, "eval_return": rec0["eval_return"], "state": copy.deepcopy(actor.state_dict())}
     for it in range(1, cfg["updates"] + 1):
         idx = torch.as_tensor(rng.choice(N, size=min(cfg["batch_size"], N), replace=False), device=device)
         ro = imagine_rollout(world_model, index_state(pool, idx), actor, index_state(pool_buf, idx), H=H,
@@ -314,10 +345,15 @@ def train_policy(world_model, reward_fn=reward_fn_default, seed: int = 0, cfg: d
             rec = {"update": it, "imag_return": float(ro["reward"].detach().sum(1).mean()), "actor_loss": float(actor_loss.detach()),
                    "critic_loss": float(critic_loss.detach()), "entropy": float(ro["ent"].detach().mean()),
                    "mean_prop": float(ro["act"][..., 0].detach().mean()), "mean_remi": float(ro["act"][..., 1].detach().mean()),
-                   "elapsed_s": round(time.time() - t0, 1)}
+                   **evaluate(), "elapsed_s": round(time.time() - t0, 1)}
             hist.append(rec)
             log(f"[policy] {rec}")
-    metrics = {"final_imag_return": hist[-1]["imag_return"] if hist else float("nan"), "updates": cfg["updates"],
+            if rec["eval_return"] > best["eval_return"]:
+                best = {"update": it, "eval_return": rec["eval_return"], "state": copy.deepcopy(actor.state_dict())}
+    actor.load_state_dict(best["state"])
+    metrics = {"final_imag_return": hist[-1].get("imag_return", float("nan")), "updates": cfg["updates"],
+               "initial_eval_return": hist[0]["eval_return"], "final_eval_return": hist[-1]["eval_return"],
+               "best_eval_return": best["eval_return"], "best_update": best["update"],
                "train_time_s": round(time.time() - t0, 1), "history": hist, "mopo_beta": mopo_beta}
     actor.eval()
     return actor, metrics

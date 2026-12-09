@@ -1,14 +1,15 @@
 # Reward (research plan: "MDP definition"). Fixed before E4 and identical for every world model.
 #   r = -max(0,|BIS-50|-10)/10 - max(0,65-MAP)/10 - lambda_p*u_p - lambda_r*u_r - lambda_delta*||a_t - a_{t-1}||_1
-# u_p, u_r are the scaled [0,1] drug rates. lambda_p / lambda_r are set by scripts/calibrate_reward.py so
+# u_p, u_r are the scaled [0,1] drug rates. lambda_p / lambda_r were set by scripts/calibrate_reward.py so
 # that dose terms are ~20% of the typical total penalty on validation data.
 bis_target: 50.0
 bis_halfwidth: 10.0
 bis_scale: 10.0
 map_min: 65.0
 map_scale: 10.0
-lambda_p: 0.05
-lambda_r: 0.05
+lambda_p: 0.446298
+lambda_r: 0.372573
 lambda_delta: 0.05
 dose_fraction: 0.2
-calibrated: false
+calibrated: true
+calibration_state_penalty: 0.361941

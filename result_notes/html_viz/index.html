@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anesthesia World Models</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html" class="on">Overview</a><a href="E1.html">E1</a><a href="E2.html">E2</a><a href="E3.html">E3</a><a href="E4.html">E4</a><a href="E5.html">E5</a><a href="E6.html">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">VitalDB anesthesia world models · results of E1–E6 (validation split), confirmed on the test split</div>
+<h1>Do world models trained on anaesthesia records learn real pharmacology?</h1>
+<p class="lede">We train models that predict how a patient's BIS (depth of anaesthesia), blood pressure and heart rate evolve under
+propofol and remifentanil, using real operating-room records from VitalDB. Then we test whether they understand what the
+<i>drugs</i> do — and why they might not.</p>
+
+<h2>The story in seven steps</h2>
+<div class="flow">
+  <div class="step"><b>E1 · Prediction</b>All learned models forecast well; black boxes slightly best.</div>
+  <div class="step"><b>E2 · Dose probes</b>Black boxes get drug direction right but effects ~⅕ the size and late.</div>
+  <div class="step"><b>E3 · The data</b>Clinicians dose in response to the patient → naive analysis gives backwards effects.</div>
+  <div class="step"><b>E4 · Policies</b>Judges approve of policies from models like themselves; H3 reversed.</div>
+  <div class="step"><b>E6 · Known truth</b>In simulation, hidden confounding alone shrinks or reverses effects; removing it fixes them.</div>
+  <div class="step"><b>E5 · Why the hybrid holds</b>Pharmacology keeps most effects right; keeping doses out of the network protects the confounded drug.</div>
+  <div class="step"><b>Test run · Dosing</b>Same answers on unseen patients; confounded models also give worse dosing of the true patient.</div>
+</div>
+
+<div class="card"><div id="c_story"></div>
+<ul class="read">
+  <li>The central measure across E2 and E6: how big the model thinks a drug effect is, relative to the reference (E2, real data) or to the known truth (E6, simulation).</li>
+  <li>E2 and E6 use different yardsticks (population pharmacology vs simulator truth), so compare the <i>pattern</i>, not the exact numbers.</li>
+</ul></div>
+
+<h2>Experiments</h2>
+<div class="grid2">
+  <a class="card exp" href="E1.html"><div class="tag">E1</div><h3>Can the models predict the next 15 minutes?</h3>
+    <p class="small">Black boxes ~6.9–7.2 BIS error at 5 min, hybrid 7.80, PK/PD reference 9.78.</p>
+    <span class="verdict no"><span class="ic">✕</span>H2 accuracy not supported</span></a>
+  <a class="card exp" href="E2.html"><div class="tag">E2</div><h3>Do the models react to dose changes like real drugs?</h3>
+    <p class="small">Right direction, but black boxes predict 12–21 % of the expected effect and 3–7 min late. Hybrid 72 %, on time.</p>
+    <span class="verdict no"><span class="ic">✕</span>H1 not supported</span> <span class="verdict yes"><span class="ic">✓</span>H2 probes supported</span></a>
+  <a class="card exp" href="E3.html"><div class="tag">E3</div><h3>Do clinicians dose in response to the patient?</h3>
+    <p class="small">Yes: blood pressure moves before remifentanil changes; naive regression gets 2 of 4 effects backwards.</p>
+    <span class="verdict no"><span class="ic">✕</span>H1b not supported</span></a>
+  <a class="card exp" href="E4.html"><div class="tag">E4</div><h3>Do dosing policies cheat their own model?</h3>
+    <p class="small">The hybrid looked most "exploited" — because most judges are black boxes. Policies transfer within model "schools".</p>
+    <span class="verdict no"><span class="ic">✕</span>H3 not supported (reversed)</span></a>
+  <a class="card exp" href="E6.html"><div class="tag">E6</div><h3>Does hidden confounding cause the weak drug effects?</h3>
+    <p class="small">In simulation: GRU 0.29 → 1.00 and RSSM 0.40 → 0.94 when confounding is removed; remifentanil learned backwards in a2.</p>
+    <span class="verdict yes"><span class="ic">✓</span>E6 supported (2 of 3)</span></a>
+  <a class="card exp" href="E5.html"><div class="tag">E5</div><h3>Why is the hybrid protected from confounding?</h3>
+    <p class="small">Doses also shown to the network: overall still fine (0.77), but remifentanil wiped out (−0.04). No pharmacology: fooled like a black box (0.46).</p>
+    <span class="verdict no"><span class="ic">✕</span>E5 not supported (blocking not needed overall)</span></a>
+  <a class="card exp" href="final.html"><div class="tag">Test</div><h3>Do the answers hold on unseen patients, and does confounding hurt dosing?</h3>
+    <p class="small">All 8 verdicts unchanged on the test split. Phase 2: policies from confounded black-box models dose the true patient worse (GRU −99.9 vs −49.7).</p>
+    <span class="verdict yes"><span class="ic">✓</span>E6 phase 2 supported (3 of 3)</span></a>
+</div>
+
+<h2>Words used on these pages</h2>
+<div class="card"><dl class="gloss">
+  <dt>World model</dt><dd>A model that, given the recent past and planned doses, predicts the patient's next minutes.</dd>
+  <dt>Black box</dt><dd>GRU, Transformer, RSSM, RSSM ensemble: neural networks that learn everything from the records.</dd>
+  <dt>Hybrid</dt><dd>Drug effects must pass through textbook pharmacology (PK/PD); a neural network learns the rest.</dd>
+  <dt>PK/PD reference</dt><dd>Pharmacology only (population Schnider / Minto / Bouillon models + blood-pressure model). Nothing learned.</dd>
+  <dt>BIS · MAP</dt><dd>BIS: brain-activity index, 40–60 is the usual target under anaesthesia. MAP: mean arterial blood pressure; below 65 mmHg is low.</dd>
+  <dt>Confounding</dt><dd>Doses change <i>because</i> of the patient's state, so the records mix cause and effect.</dd>
+  <dt>Magnitude ratio</dt><dd>Model's predicted drug effect ÷ reference (or true) effect. 1 = right size, 0.2 = one fifth, negative = wrong direction.</dd>
+  <dt>Sign violation (SVR)</dt><dd>Share of answers where the model says a drug moves BIS/MAP the wrong way.</dd>
+  <dt>Seed</dt><dd>One training run with its own random start. We train several to see how stable a result is.</dd>
+  <dt>95 % CI</dt><dd>Range that shows how much the number could move if we had a different set of patients (patients resampled 1,000 times).</dd>
+</dl></div>
+
+<footer>Made from the reports in <code>result_notes/</code>. Hover any chart for exact values; "Show as table" under each chart lists them.</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+AWM.dots("c_story", {
+  title: "How big do models think drug effects are?", series: ["E2 · real data, vs pharmacology", "E6 · simulation with hidden confounding (a2)", "E6 · simulation, control (b)"],
+  valueName: "Ratio",
+  rows: [
+    { label: "GRU", v: [{ s: 0, v: 0.118 }, { s: 1, v: 0.290 }, { s: 2, v: 0.998 }] },
+    { label: "Transformer", v: [{ s: 0, v: 0.186 }, { s: 1, v: 0.548 }, { s: 2, v: 0.786 }] },
+    { label: "RSSM", v: [{ s: 0, v: 0.207 }, { s: 1, v: 0.400 }, { s: 2, v: 0.937 }] },
+    { label: "Hybrid", bold: true, v: [{ s: 0, v: 0.722 }, { s: 1, v: 0.952 }, { s: 2, v: 1.100 }] }],
+  refs: [{ x: 1, label: "right size" }], xLabel: "median magnitude ratio", d: 3, domain: [0, 1.2]
+});
+</script>
+</body>
+</html>

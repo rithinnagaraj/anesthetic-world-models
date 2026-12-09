@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3 Confounding Evidence</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html">E1</a><a href="E2.html">E2</a><a href="E3.html" class="on">E3</a><a href="E4.html">E4</a><a href="E5.html">E5</a><a href="E6.html">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Experiment 3 · train + validation cases · run 23 Oct 2026 · source: <code>result_notes/E3.md</code></div>
+<h1>E3 — Do clinicians dose in response to the patient?</h1>
+<p class="lede">If anaesthetists change doses <i>because</i> of what the patient is doing, the records mix cause and effect
+("confounding"). A model learning from them could learn the wrong drug effect. E3 looks for this pattern in the raw data,
+and asks whether model errors cluster where it should be strongest (after incision, and for remifentanil).</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">MAP before a remi increase</div><div class="value">+2.6</div><div class="sub">mmHg in the 5 min before</div></div>
+  <div class="tile"><div class="label">MAP before a remi decrease</div><div class="value">−2.5</div><div class="sub">mmHg in the 5 min before</div></div>
+  <div class="tile"><div class="label">Naive regression</div><div class="value">2 of 4</div><div class="sub">drug effects have the wrong sign</div></div>
+  <div class="tile"><div class="label">H1b (errors after incision, remi)</div><div class="value" style="font-size:16px;margin-top:8px"><span class="verdict no"><span class="ic">✕</span>Not supported</span></div><div class="sub">for every model</div></div>
+</div>
+
+<h2>1. Blood pressure moves <i>before</i> the dose changes</h2>
+<div class="card"><div id="c_map"></div>
+<ul class="read">
+  <li>Average MAP around 13,995 remifentanil increases and 12,564 decreases (≥ 20 % change), from 1,953 patients.</li>
+  <li>Both curves start at the same level 5 min before. By the moment of the change they are 5 mmHg apart: clinicians raise remifentanil when pressure is <b>rising</b> and lower it when it is <b>falling</b>.</li>
+  <li>After the change, pressure moves back the way pharmacology predicts.</li>
+</ul></div>
+<div class="card"><div id="c_bis"></div>
+<ul class="read"><li>BIS shows the same pattern, more weakly (falls 1.8 before decreases).</li></ul></div>
+
+<h2>2. Incision is a strong, visible stimulus</h2>
+<div class="card"><div id="c_inc"></div>
+<ul class="read">
+  <li>MAP climbs +8.4 mmHg in the 10 minutes after the recorded incision; clinicians raise remifentanil from 0.115 to about 0.147 µg/kg/min.</li>
+  <li>MAP starts rising ~2 min before the recorded time: the recorded incision time is approximate.</li>
+</ul></div>
+
+<h2>3. A naive reading of the records gives backwards answers</h2>
+<div class="card">
+  <p class="small">Regression of the 5-min change in BIS/MAP on the dose change, adjusted for current BIS, MAP and patient
+  characteristics. Pharmacology says every coefficient should be <b>negative</b>.</p>
+  <div class="scroll"><table class="data">
+    <tr><th>Effect</th><th class="n">Coefficient [95 % CI]</th><th>Verdict</th></tr>
+    <tr><td>Propofol → BIS (per mg/kg/h)</td><td class="n">+0.104 [0.067, 0.142]</td><td><span class="verdict no"><span class="ic">✕</span>wrong sign</span></td></tr>
+    <tr><td>Remifentanil → BIS (per µg/kg/min)</td><td class="n">−15.25 [−17.35, −13.16]</td><td><span class="verdict yes"><span class="ic">✓</span>correct</span></td></tr>
+    <tr><td>Propofol → MAP (per mg/kg/h)</td><td class="n">−0.020 [−0.071, 0.032]</td><td><span class="verdict mixed"><span class="ic">?</span>not different from 0</span></td></tr>
+    <tr><td>Remifentanil → MAP (per µg/kg/min)</td><td class="n">+19.55 [16.55, 22.55]</td><td><span class="verdict no"><span class="ic">✕</span>wrong sign</span></td></tr>
+  </table></div>
+  <p class="small">Read at face value: raising remifentanil <i>raises</i> blood pressure. This is what a model that learns only from correlations would be tempted to learn.</p>
+</div>
+
+<h2>4. Do model errors cluster where confounding is strongest?</h2>
+<div class="card"><div id="c_phase"></div>
+<ul class="read">
+  <li>Only the GRU makes enough wrong-direction errors to compare (all others ≈ 0 % in every phase).</li>
+  <li>Prediction 1 (more errors for remifentanil): <b>yes</b> for the GRU (+4.2 points).</li>
+  <li>Prediction 2 (more errors after incision): <b>no</b> — the GRU makes <i>fewer</i> errors after incision (−3.5 points).</li>
+  <li>Giving the models the surgical phase as an extra input ("GRU + phase") changes nothing.</li>
+</ul></div>
+
+<h2>What this means</h2>
+<div class="take"><b>Can infer:</b> dosing in VitalDB is confounded — dose changes follow the patient's blood pressure, and a naive analysis gets
+two of four drug effects backwards. The sequence models are much less fooled than the regression (right direction &gt; 99.9 % of the time), but the
+confounding may show up in them as the <b>weak and late</b> effects found in E2.</div>
+<div class="take caveat"><b>Cannot infer:</b> that confounding <i>causes</i> the weak effects in E2 (that needs a known truth → E6). H1b's idea of a
+sharper confounding window after incision was not borne out: dose–state coupling happens throughout surgery (median 12 remifentanil changes per case).
+Some "events" are short boluses or pump pauses.</div>
+
+<footer>Numbers from <code>result_notes/E3.md</code>. Curves show means at the time points saved in the report; CIs resample patients, 1,000 times.</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const t = [-5, -1, 0, 1, 5, 10], fx = x => (x > 0 ? "+" : "") + x + " min";
+AWM.lines("c_map", {
+  title: "Mean MAP around remifentanil changes (mmHg)", xLabel: "time relative to the dose change", xFmt: fx, d: 2,
+  x: t, vline: { x: 0, label: "dose change" },
+  series: [{ name: "Remifentanil increase", y: [82.67, 84.05, 85.47, 86.52, 84.68, 84.12] },
+           { name: "Remifentanil decrease", y: [83.01, 81.32, 80.38, 79.90, 81.78, 83.56] }]
+});
+AWM.lines("c_bis", {
+  title: "Mean BIS around remifentanil changes", xLabel: "time relative to the dose change", xFmt: fx, d: 2, height: 210,
+  x: t, vline: { x: 0, label: "dose change" },
+  series: [{ name: "Remifentanil increase", y: [44.20, 44.85, 45.05, 45.50, 43.29, 43.40] },
+           { name: "Remifentanil decrease", y: [45.13, 43.99, 43.87, 43.60, 44.27, 45.46] }]
+});
+AWM.lines("c_inc", {
+  title: "Mean MAP around the first incision (mmHg)", xLabel: "time relative to recorded incision", xFmt: fx, d: 2, height: 210,
+  x: [-5, 0, 5, 10], vline: { x: 0, label: "incision" },
+  series: [{ name: "MAP", y: [75.20, 77.59, 84.41, 86.04] }]
+});
+AWM.dots("c_phase", {
+  title: "GRU wrong-direction rate by phase (%)", series: ["Before incision", "After incision"], valueName: "SVR %",
+  rows: [
+    { label: "GRU · propofol", v: [{ s: 0, v: 4.19, lo: 3.03, hi: 5.51 }, { s: 1, v: 1.18, lo: 0.84, hi: 1.54 }] },
+    { label: "GRU · remifentanil", v: [{ s: 0, v: 9.25, lo: 5.59, hi: 13.66 }, { s: 1, v: 5.13, lo: 3.88, hi: 6.59 }] },
+    { label: "GRU + phase · propofol", v: [{ s: 0, v: 4.57, lo: 3.35, hi: 5.87 }, { s: 1, v: 1.40, lo: 0.95, hi: 1.87 }] },
+    { label: "GRU + phase · remi", v: [{ s: 0, v: 12.90, lo: 8.44, hi: 17.78 }, { s: 1, v: 4.82, lo: 3.62, hi: 6.15 }] }],
+  xLabel: "% of answers in the wrong direction", domain: [0, 18], labelWidth: 170
+});
+</script>
+</body>
+</html>

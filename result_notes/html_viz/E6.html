@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E6 Semi-Synthetic Oracle</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html">E1</a><a href="E2.html">E2</a><a href="E3.html">E3</a><a href="E4.html">E4</a><a href="E5.html">E5</a><a href="E6.html" class="on">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Experiment 6 (redesigned) · simulated data, validation split · run 1 Nov 2026 · source: <code>result_notes/E6.md</code></div>
+<h1>E6 — Does hidden confounding cause the weak drug effects?</h1>
+<p class="lede">On real data we never know the true drug effect. Here we simulate patients whose true response is known exactly,
+add a hidden "surgical stimulation" that raises BIS and blood pressure but is never recorded, and build three versions of the
+data that differ <b>only in how the doses were chosen</b>. Then we train the same models on each and compare.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">GRU effect size</div><div class="value">0.29 → 1.00</div><div class="sub">confounded (a2) → control (b)</div></div>
+  <div class="tile"><div class="label">RSSM effect size</div><div class="value">0.40 → 0.94</div><div class="sub">confounded (a2) → control (b)</div></div>
+  <div class="tile"><div class="label">Remifentanil in a2</div><div class="value">backwards</div><div class="sub">GRU −1.09, RSSM −0.91</div></div>
+  <div class="tile"><div class="label">Pre-registered E6</div><div class="value" style="font-size:16px;margin-top:8px"><span class="verdict yes"><span class="ic">✓</span>Supported</span></div><div class="sub">2 of 3 black-box families</div></div>
+</div>
+
+<h2>The three versions of the data</h2>
+<div class="grid3">
+  <div class="card"><h3><span class="legend"><span><i style="background:var(--s1)"></i></span></span>a1 · reactive</h3>
+    <p class="small">A simulated clinician adjusts doses once a minute from the <b>visible</b> BIS and MAP: more propofol when BIS is above 45, more
+    remifentanil when MAP is above 80. The stimulation still raises the visible BIS, so propofol ends up linked to it (correlation 0.34).</p></div>
+  <div class="card"><h3><span class="legend"><span><i style="background:var(--s2)"></i></span></span>a2 · hidden confounding</h3>
+    <p class="small">As a1, plus remifentanil is raised <b>1 minute before</b> stimulation, like an anaesthetist who knows the surgeon is about to
+    cut. Remifentanil is now tied to something the model <b>cannot see</b> (correlation 0.52).</p></div>
+  <div class="card"><h3><span class="legend"><span><i style="background:var(--s3)"></i></span></span>b · control</h3>
+    <p class="small">Each patient gets the a2 doses of a <b>different</b> patient, randomly shifted in time. Same kind of doses, but no link
+    to this patient's stimulation (correlation −0.003).</p></div>
+</div>
+<p class="small">Patients: one simulated patient per real case (2,337 cases), built with the Python Anesthesia Simulator, each with random drug
+sensitivity. The truth for each probe is obtained by re-running the simulator without noise or stimulation.</p>
+
+<h2>1. Main result: size of the learned drug effect</h2>
+<div class="card"><div id="c_main"></div>
+<ul class="read">
+  <li>Ratio = model's predicted effect ÷ the <b>true</b> effect, 5 min after the dose change (1 = right size). Line = 95 % CI.</li>
+  <li>Below the 0.5 line counts as "attenuated" (rule frozen before any data were generated).</li>
+  <li>GRU and RSSM: attenuated in a2, fine in b → <b>hidden confounding causes the attenuation</b>.</li>
+  <li>Transformer: 0.548 in a2, just above the cut-off, so the rule calls it "accurate in both" — but it still improves by 0.24 in b.</li>
+  <li>Hybrid and PK/PD reference: right size in every version.</li>
+</ul></div>
+
+<h2>2. Remifentanil is learned backwards when it anticipates stimulation</h2>
+<div class="card"><div id="c_remi"></div>
+<ul class="read">
+  <li>Negative = the model predicts the wrong direction: <b>more remifentanil raises BIS / blood pressure</b>.</li>
+  <li>In a2, remifentanil goes up just before stimulation pushes BIS and MAP up, so the data "show" remifentanil raising them.</li>
+  <li>The same wrong sign appears in a naive regression on the a2 data (+50.96) and in the real VitalDB data (E3).</li>
+</ul></div>
+<div class="card"><div id="c_prop"></div>
+<ul class="read"><li>Propofol is hurt less in a2, because its link to stimulation runs only through the visible BIS. In a1 the GRU shrinks propofol badly (0.17).</li></ul></div>
+
+<h2>3. Wrong-direction answers</h2>
+<div class="card"><div id="c_svr"></div>
+<ul class="read"><li>Black boxes: at most 0.6 % in the control data, 27–44 % in a2. The hybrid and the reference never go the wrong way.</li></ul></div>
+
+<h2>4. The data themselves</h2>
+<div class="card"><div id="c_reg"></div>
+<ul class="read">
+  <li>Naive regression of the 5-min BIS / MAP change on the remifentanil change (same as E3). The truth is negative.</li>
+  <li>a2 reproduces the real-data problem: a large <b>positive</b> (wrong) effect. The control gives the right sign.</li>
+</ul></div>
+
+<h2>5. Seeds</h2>
+<div class="card"><div id="c_seed"></div>
+<ul class="read">
+  <li>The RSSM and hybrid are consistent across training seeds; the GRU and Transformer are not.</li>
+  <li>Transformer seed 0 stopped improving after only 2,000 training steps in a1 and b, and is its weakest seed in both.</li>
+</ul></div>
+
+<h2>What this means</h2>
+<div class="take"><b>Can infer:</b> in a world where we know the truth, confounding between doses and an unseen disturbance is <b>enough</b> to make
+black-box models shrink or reverse drug effects, and removing it (b) largely fixes them — same patients, same architectures, same training. The
+black boxes <i>can</i> learn effect size. Built-in pharmacology (hybrid) protects against both kinds of confounding. The real-data pattern
+(E2/E3) is consistent with confounding as its cause.</div>
+<div class="take caveat"><b>Cannot infer:</b> that confounding is the cause in real VitalDB (E6 shows it <i>can</i>, not that it <i>does</i>). The
+simulated patients are ~11–13 BIS units lighter than real ones and the stimulation and clinician rules were our choices. Blood-pressure ratios are
+unreliable (even the PK/PD reference gets ~half). No RSSM ensemble; validation split only; nothing yet about policies (optional phase 2).</div>
+
+<footer>Numbers from <code>result_notes/E6.md</code>. §1 pools all seeds into one median (pre-registered); §2–3 and §5 average each seed's median.</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const arms = ["a1 · reactive", "a2 · hidden confounding", "b · control"];
+const three = (label, a, opts) => Object.assign({ label, v: a.map((x, i) => Array.isArray(x) ? { s: i, v: x[0], lo: x[1], hi: x[2] } : { s: i, v: x }) }, opts || {});
+AWM.dots("c_main", {
+  title: "Learned drug-effect size ÷ true size (median, all seeds)", series: arms, valueName: "Ratio",
+  rows: [
+    three("GRU", [[0.251, 0.224, 0.275], [0.290, 0.260, 0.321], [0.998, 0.955, 1.046]]),
+    three("Transformer", [[0.485, 0.457, 0.513], [0.548, 0.512, 0.577], [0.786, 0.752, 0.830]]),
+    three("RSSM", [[0.836, 0.791, 0.881], [0.400, 0.342, 0.454], [0.937, 0.890, 0.991]]),
+    three("Hybrid", [[0.975, 0.923, 1.022], [0.952, 0.909, 0.997], [1.100, 1.046, 1.149]], { bold: true }),
+    three("PK/PD reference", [[1.009, 0.957, 1.074], [1.011, 0.955, 1.069], [1.021, 0.960, 1.084]])],
+  refs: [{ x: 0.5, label: "attenuated below 0.5", legend: "Cut-off 0.5" }, { x: 1, label: "true size" }],
+  xLabel: "ratio (1 = right size)", d: 3, domain: [0, 1.2]
+});
+AWM.dots("c_remi", {
+  title: "Remifentanil effect size ÷ truth (mean of seeds)", series: arms, valueName: "Ratio",
+  rows: [["GRU", 0.353, -1.091, 0.934], ["Transformer", 0.549, 0.005, 0.818], ["RSSM", 0.719, -0.910, 0.845],
+         ["Hybrid", 0.856, 0.887, 0.902], ["PK/PD reference", 0.817, 0.857, 0.837]].map(r => three(r[0], r.slice(1))),
+  refs: [{ x: 1, label: "true size" }], xLabel: "ratio (negative = wrong direction)", d: 3, domain: [-1.3, 1.3]
+});
+AWM.dots("c_prop", {
+  title: "Propofol effect size ÷ truth (mean of seeds)", series: arms, valueName: "Ratio",
+  rows: [["GRU", 0.168, 0.432, 1.037], ["Transformer", 0.534, 0.700, 0.780], ["RSSM", 0.871, 0.719, 0.979],
+         ["Hybrid", 1.003, 0.971, 1.154], ["PK/PD reference", 1.077, 1.068, 1.093]].map(r => three(r[0], r.slice(1))),
+  refs: [{ x: 1, label: "true size" }], xLabel: "ratio (1 = right size)", d: 3, domain: [0, 1.3]
+});
+AWM.dots("c_svr", {
+  title: "Wrong-direction answers (%, mean of seeds)", series: arms, valueName: "%",
+  rows: [["GRU", 37.3, 43.8, 0.6], ["Transformer", 2.0, 27.2, 0.6], ["RSSM", 0.5, 39.3, 0.0], ["Hybrid", 0, 0, 0], ["PK/PD reference", 0, 0, 0]]
+    .map(r => three(r[0], r.slice(1))),
+  xLabel: "% of probe answers in the wrong direction", d: 1, domain: [0, 50]
+});
+AWM.dots("c_reg", {
+  title: "Naive regression: remifentanil effect (per µg/kg/min)", series: ["on BIS", "on MAP"], valueName: "Coefficient",
+  rows: [
+    { label: "a1 · reactive", v: [{ s: 0, v: -29.77, lo: -38.75, hi: -20.78 }, { s: 1, v: -18.18, lo: -28.76, hi: -7.60 }] },
+    { label: "a2 · hidden confounding", v: [{ s: 0, v: 50.96, lo: 43.55, hi: 58.37 }, { s: 1, v: 49.48, lo: 39.09, hi: 59.87 }] },
+    { label: "b · control", v: [{ s: 0, v: -23.33, lo: -28.40, hi: -18.25 }, { s: 1, v: -25.06, lo: -33.01, hi: -17.11 }] }],
+  xLabel: "coefficient (truth: negative)", domain: [-45, 65], labelWidth: 180
+});
+AWM.dots("c_seed", {
+  title: "Effect-size ratio per training seed (a1 / a2 / b)", series: arms, valueName: "Ratio",
+  rows: [
+    ["GRU seed 0", 0.151, 0.386, 0.850], ["GRU seed 1", 0.446, 0.135, 1.042], ["GRU seed 2", 0.035, 0.375, 1.118],
+    ["Transformer seed 0", 0.173, 0.608, 0.620], ["Transformer seed 1", 0.657, 0.576, 0.819], ["Transformer seed 2", 0.776, 0.450, 0.945],
+    ["RSSM seed 0", 0.802, 0.340, 0.956], ["RSSM seed 1", 0.920, 0.400, 1.027], ["RSSM seed 2", 0.790, 0.466, 0.845],
+    ["Hybrid seed 0", 0.959, 0.902, 1.083], ["Hybrid seed 1", 0.979, 0.976, 1.096], ["Hybrid seed 2", 0.985, 0.984, 1.124]
+  ].map((r, i) => three(r[0], r.slice(1), { band: Math.floor(i / 3) % 2 === 1 })),
+  refs: [{ x: 0.5, label: "0.5" }, { x: 1, label: "true size" }], xLabel: "ratio", d: 3, domain: [0, 1.2], labelWidth: 150
+});
+</script>
+</body>
+</html>

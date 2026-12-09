@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1 Prediction Benchmark</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html" class="on">E1</a><a href="E2.html">E2</a><a href="E3.html">E3</a><a href="E4.html">E4</a><a href="E5.html">E5</a><a href="E6.html">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Experiment 1 · validation split · run 14 Oct 2026 · source: <code>result_notes/E1.md</code></div>
+<h1>E1 — Can the models predict the next 15 minutes?</h1>
+<p class="lede">Before asking whether the models understand drugs, we check that they are good at ordinary
+forecasting. Each model sees the last 10 minutes of a real patient, then predicts BIS, blood pressure (MAP) and
+heart rate for the next 15 minutes under the doses the anaesthetist actually gave.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">Best 5-min BIS error</div><div class="value">6.94</div><div class="sub">RSSM ensemble (BIS units)</div></div>
+  <div class="tile"><div class="label">Hybrid 5-min BIS error</div><div class="value">7.80</div><div class="sub">+12.4 % vs best black box</div></div>
+  <div class="tile"><div class="label">Black boxes vs PK/PD reference</div><div class="value">27–29 %</div><div class="sub">lower BIS error</div></div>
+  <div class="tile"><div class="label">H2 accuracy part</div><div class="value" style="font-size:16px;margin-top:8px"><span class="verdict no"><span class="ic">✕</span>Not supported</span></div><div class="sub">needed ≤ 10 %, got 12.4 %</div></div>
+</div>
+
+<div class="card">
+  <h3>The models in one line each</h3>
+  <table class="data">
+    <tr><th>Model</th><th>Kind</th><th>What it is</th></tr>
+    <tr><td>GRU, Transformer, RSSM, RSSM ensemble</td><td>Black box</td><td>Neural networks that learn everything from the records</td></tr>
+    <tr><td>Hybrid</td><td>Pharmacology + learning</td><td>Drug effects must pass through textbook pharmacology (PK/PD); a network learns the rest</td></tr>
+    <tr><td>PK/PD reference</td><td>Pharmacology only</td><td>Population drug models, nothing learned from data. The yardstick</td></tr>
+  </table>
+</div>
+
+<h2>1. BIS error 5 minutes ahead</h2>
+<div class="card"><div id="c_bis"></div>
+<ul class="read">
+  <li>Each dot is a model's typical error (RMSE, lower = better); the line is its 95 % confidence interval.</li>
+  <li>The four black boxes overlap: their ranking is not reliable.</li>
+  <li>The dashed line is the pre-registered limit for the hybrid (best black box × 1.10 = 7.64). The hybrid is just past it.</li>
+</ul></div>
+
+<h2>2. Error grows smoothly with how far ahead we look</h2>
+<div class="card"><div id="c_hor"></div>
+<ul class="read">
+  <li>No model "falls apart" at 15 minutes: the errors grow gradually.</li>
+  <li>The same order holds at every horizon: black boxes, then hybrid, then the PK/PD reference.</li>
+</ul></div>
+
+<h2>3. Blood pressure and heart rate</h2>
+<div class="grid2">
+  <div class="card"><div id="c_map"></div></div>
+  <div class="card"><div id="c_hr"></div></div>
+</div>
+<div class="take">On <b>MAP</b> and <b>heart rate</b> the hybrid is as good as the black boxes (its intervals overlap theirs). Its
+accuracy cost is on <b>BIS only</b>, about 0.6–0.9 BIS units.</div>
+
+<h2>4. Are the uncertainty bands honest?</h2>
+<div class="card"><div id="c_cov"></div>
+<ul class="read">
+  <li>A 90 % prediction band should contain the real value 90 % of the time (dashed line).</li>
+  <li>All learned models are close; BIS bands are slightly too narrow (86.5–88.4 %).</li>
+  <li>The PK/PD reference is left out: it gives a single forecast with no band, so its "coverage" is 0 by construction.</li>
+</ul></div>
+
+<h2>What this means</h2>
+<div class="take"><b>Can infer:</b> all learned models are good, very similar forecasters, so if they fail the drug tests in E2
+it is not because they are poor predictors. Building pharmacology into the hybrid costs a little BIS accuracy and
+nothing on MAP or HR.</div>
+<div class="take caveat"><b>Cannot infer:</b> which model "understands" drugs. Good forecasts on the clinician's own doses say
+nothing about what happens under <i>different</i> doses — that is E2's job. Also: validation split only; black-box ranking not reliable.</div>
+
+<footer>Numbers copied from <code>result_notes/E1.md</code> (means over 5 seeds; CIs resample patients, 1,000 times).</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const BB = 0, ME = 1;
+const groups = ["Black box", "Pharmacology-based"];
+AWM.dots("c_bis", {
+  title: "BIS prediction error at 5 min (RMSE, BIS units)", series: groups, valueName: "RMSE",
+  rows: [
+    { label: "RSSM ensemble", v: [{ s: BB, v: 6.94, lo: 6.73, hi: 7.18 }] },
+    { label: "RSSM", v: [{ s: BB, v: 7.07, lo: 6.86, hi: 7.30 }] },
+    { label: "GRU", v: [{ s: BB, v: 7.10, lo: 6.89, hi: 7.34 }] },
+    { label: "Transformer", v: [{ s: BB, v: 7.17, lo: 6.94, hi: 7.41 }] },
+    { label: "Hybrid", bold: true, v: [{ s: ME, v: 7.80, lo: 7.56, hi: 8.08 }] },
+    { label: "PK/PD reference", v: [{ s: ME, v: 9.78, lo: 9.44, hi: 10.15 }] }],
+  refs: [{ x: 7.638, label: "H2 limit 7.64", legend: "H2 limit (best × 1.10)" }],
+  xLabel: "RMSE (lower is better)", values: true, domain: [6, 10.5]
+});
+AWM.dots("c_hor", {
+  title: "BIS prediction error by horizon (RMSE)", series: ["1 min", "5 min", "15 min"], valueName: "RMSE",
+  rows: [
+    ["RSSM ensemble", 5.13, 6.94, 8.13], ["RSSM", 5.19, 7.07, 8.36], ["GRU", 5.18, 7.10, 8.48],
+    ["Transformer", 5.23, 7.17, 8.50], ["Hybrid", 5.43, 7.80, 9.08], ["PK/PD reference", 6.09, 9.78, 11.73]
+  ].map(r => ({ label: r[0], v: [0, 1, 2].map(i => ({ s: i, v: r[i + 1] })) })),
+  xLabel: "RMSE (lower is better)", domain: [4, 12.5]
+});
+AWM.dots("c_map", {
+  title: "MAP error at 5 min (mmHg)", series: groups, valueName: "RMSE", labelWidth: 120,
+  rows: [
+    { label: "RSSM ensemble", v: [{ s: BB, v: 12.08, lo: 11.48, hi: 12.76 }] },
+    { label: "RSSM", v: [{ s: BB, v: 12.23, lo: 11.64, hi: 12.91 }] },
+    { label: "Transformer", v: [{ s: BB, v: 12.30, lo: 11.75, hi: 12.92 }] },
+    { label: "GRU", v: [{ s: BB, v: 12.49, lo: 11.86, hi: 13.15 }] },
+    { label: "Hybrid", bold: true, v: [{ s: ME, v: 12.54, lo: 11.94, hi: 13.21 }] },
+    { label: "PK/PD reference", v: [{ s: ME, v: 15.41, lo: 14.38, hi: 16.50 }] }],
+  xLabel: "RMSE", domain: [11, 17]
+});
+AWM.dots("c_hr", {
+  title: "Heart-rate error at 5 min (bpm)", series: groups, valueName: "RMSE", labelWidth: 120,
+  rows: [
+    { label: "RSSM ensemble", v: [{ s: BB, v: 6.47, lo: 6.06, hi: 6.92 }] },
+    { label: "Hybrid", bold: true, v: [{ s: ME, v: 6.57, lo: 6.17, hi: 7.02 }] },
+    { label: "RSSM", v: [{ s: BB, v: 6.61, lo: 6.22, hi: 7.05 }] },
+    { label: "GRU", v: [{ s: BB, v: 6.78, lo: 6.37, hi: 7.22 }] },
+    { label: "Transformer", v: [{ s: BB, v: 6.91, lo: 6.50, hi: 7.37 }] },
+    { label: "PK/PD reference", v: [{ s: ME, v: 7.80, lo: 7.19, hi: 8.51 }] }],
+  xLabel: "RMSE", domain: [5.5, 9]
+});
+AWM.dots("c_cov", {
+  title: "Share of real BIS values inside the 90 % band (5 min)", series: groups, valueName: "Coverage",
+  rows: [["RSSM ensemble", 0.883, BB], ["RSSM", 0.879, BB], ["GRU", 0.865, BB], ["Transformer", 0.879, BB], ["Hybrid", 0.884, ME]]
+    .map(r => ({ label: r[0], v: [{ s: r[2], v: r[1] }] })),
+  refs: [{ x: 0.90, label: "ideal 0.90", legend: "Ideal coverage" }],
+  xLabel: "coverage", values: true, d: 3, domain: [0.80, 0.95]
+});
+</script>
+</body>
+</html>

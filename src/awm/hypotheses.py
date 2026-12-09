@@ -136,3 +136,151 @@ def check_h3(gaps: pd.DataFrame, crit: dict | None = None) -> dict:
               f"{c['gap_ratio_min']}); best MOPO median gap "
               f"{(mopo.groupby('mopo_beta')['gap'].median().min() if not mopo.empty else np.nan):.3f}")
     return report("H3", ok, detail)
+
+
+def magnitude_median(d: pd.DataFrame) -> float:
+    """Median magnitude ratio (model / truth) over the BIS and MAP responses of the sign arms."""
+    v = pd.concat([d["mag_bis"], d["mag_map"]]).dropna()
+    return float(v.median()) if len(v) else float("nan")
+
+
+def check_e6(sign_by_arm: dict, crit: dict | None = None, n_boot: int = 1000) -> pd.DataFrame:
+    """E6 (redesigned): is attenuation caused by hidden confounding?
+
+    ``sign_by_arm``: arm -> sign table scored against the PAS truth (probes.probe_table). Per model
+    family (seeds pooled): median magnitude ratio in each arm, paired patient-bootstrap differences
+    b - a2 (hidden confounding) and b - a1 (feedback on observed signals), and the outcome class.
+    """
+    crit = crit or load_criteria()
+    c = crit["E6"]
+    lo_cut, min_diff = c["attenuated_below"], c["min_diff"]
+    rows = []
+    fams = sorted({family_of(m) for t in sign_by_arm.values() for m in t["model"].unique()})
+    for fam in fams:
+        sub = {arm: t[t["model"].map(family_of) == fam] for arm, t in sign_by_arm.items()}
+        if any(s.empty for s in sub.values()):
+            continue
+        r = {arm: magnitude_median(s) for arm, s in sub.items()}
+        conf = stats.paired_difference(sub["b"], sub["a2"], magnitude_median, n=n_boot)
+        feed = stats.paired_difference(sub["b"], sub["a1"], magnitude_median, n=n_boot)
+        sig = conf["estimate"] >= min_diff and conf["lo"] > 0
+        att_a2, att_b = r["a2"] < lo_cut, r["b"] < lo_cut
+        if att_a2 and not att_b and sig:
+            outcome = "hidden confounding causes the attenuation"
+        elif att_a2 and att_b:
+            outcome = "attenuated without confounding" + (" (confounding adds to it)" if sig else "")
+        elif not att_a2 and not att_b:
+            outcome = "accurate in both"
+        else:
+            outcome = "mixed / unexpected"
+        rows.append({"family": fam, **{f"ratio_{a}": v for a, v in r.items()},
+                     "diff_b_minus_a2": conf["estimate"], "diff_b_minus_a2_lo": conf["lo"],
+                     "diff_b_minus_a2_hi": conf["hi"], "diff_b_minus_a1": feed["estimate"],
+                     "diff_b_minus_a1_lo": feed["lo"], "diff_b_minus_a1_hi": feed["hi"], "outcome": outcome})
+    out = pd.DataFrame(rows)
+    bb = out[out["family"].isin(crit["black_box_families"])]
+    if bb.empty:
+        report("E6 (confounding causes attenuation)", None, "needs black-box results in all three arms")
+        return out
+    n_yes = int((bb["outcome"] == "hidden confounding causes the attenuation").sum())
+    report("E6 (confounding causes attenuation)", bool(n_yes > len(bb) / 2),
+           f"{n_yes}/{len(bb)} black-box families attenuated (median ratio < {lo_cut}) in a2 but not in b, "
+           f"with b - a2 >= {min_diff} and CI > 0")
+    return out
+
+
+E5_FOOLED, E5_PROTECTED, E5_BOTH = "fooled by confounding", "protected", "attenuated without confounding"
+
+
+def check_e5(sign_a2: pd.DataFrame, sign_b: pd.DataFrame, crit: dict | None = None, n_boot: int = 1000) -> pd.DataFrame:
+    """E5 (redesigned): does dose blocking explain the hybrid's protection from confounding?
+
+    ``sign_a2`` / ``sign_b``: sign tables scored against the PAS truth (probes.probe_table) for the
+    confounded and control arms. Variants are identified by model name (seeds pooled); every variant
+    listed in the criteria must be present in both tables.
+    """
+    crit = crit or load_criteria()
+    c = crit["E5"]
+    lo_cut, min_diff, rev = c["attenuated_below"], c["min_diff"], c["reversed_below"]
+    name = lambda m: m.replace("_quick", "")
+    remi = lambda d: magnitude_median(d[d["drug"] == "remifentanil"])
+    rows = []
+    for v in c["variants"]:
+        a2, b = sign_a2[sign_a2["model"].map(name) == v], sign_b[sign_b["model"].map(name) == v]
+        if a2.empty or b.empty:
+            rows.append({"variant": v, "outcome": "missing"})
+            continue
+        r_a2, r_b = magnitude_median(a2), magnitude_median(b)
+        d = stats.paired_difference(b, a2, magnitude_median, n=n_boot)
+        rm = stats.patient_bootstrap(a2, remi, n=n_boot)
+        att_a2, att_b = r_a2 < lo_cut, r_b < lo_cut
+        sig = d["estimate"] >= min_diff and d["lo"] > 0
+        if att_a2 and not att_b and sig:
+            outcome = E5_FOOLED
+        elif att_a2 and att_b:
+            outcome = E5_BOTH
+        elif not att_a2 and not att_b:
+            outcome = E5_PROTECTED
+        else:
+            outcome = "mixed / unexpected"
+        rows.append({"variant": v, "ratio_a2": r_a2, "ratio_b": r_b, "diff_b_minus_a2": d["estimate"],
+                     "diff_lo": d["lo"], "diff_hi": d["hi"], "remi_ratio_a2": rm["estimate"], "remi_lo": rm["lo"],
+                     "remi_hi": rm["hi"], "remi_ratio_b": remi(b),
+                     "remi_backwards_a2": bool(rm["estimate"] < rev and rm["hi"] < rev), "outcome": outcome})
+    out = pd.DataFrame(rows)
+    cls = dict(zip(out["variant"], out["outcome"]))
+    rsd, nopk = cls.get("hybrid_residual_sees_dose"), cls.get("hybrid_no_pk")
+    if "missing" in cls.values():
+        verdict, why = None, "needs both variants in both arms"
+    elif E5_BOTH in cls.values():
+        verdict, why = None, "a variant is attenuated in the control arm too, so it says nothing about confounding"
+    elif rsd == E5_FOOLED and nopk == E5_FOOLED:
+        verdict, why = True, "both variants are fooled once doses reach the network: dose blocking explains the protection"
+    elif rsd == E5_PROTECTED and nopk == E5_FOOLED:
+        verdict, why = False, "the PK/PD prior protects even when doses are visible: blocking is not necessary"
+    elif rsd == E5_PROTECTED and nopk == E5_PROTECTED:
+        verdict, why = False, "both variants are protected: the protection comes from elsewhere"
+    else:
+        verdict, why = False, "mixed / unexpected pattern"
+    detail = "; ".join(f"{r.variant}: {r.outcome}" + (f" (a2 {r.ratio_a2:.3f}, b {r.ratio_b:.3f}, b - a2 "
+                       f"{r.diff_b_minus_a2:.3f} [{r.diff_lo:.3f}, {r.diff_hi:.3f}])" if r.outcome != "missing" else "")
+                       for r in out.itertuples())
+    report("E5 (dose blocking explains protection)", verdict, f"{why} | {detail}")
+    return out
+
+
+def e6p2_family_contrast(true_df: pd.DataFrame, meta: pd.DataFrame, family: str, col: str = "return",
+                         n_boot: int = 1000) -> dict:
+    """b-trained minus a2-trained true return for one family: per start, mean over policy seeds; then the
+    mean over starts with a patient-bootstrap CI. ``meta``: policy, family, arm (a2/b), policy_seed."""
+    d = true_df.merge(meta, on="policy")
+    d = d[d["family"] == family]
+    per = d.groupby(["start", "subjectid", "arm"])[col].mean().unstack("arm").dropna().reset_index()
+    if per.empty or not {"a2", "b"} <= set(per.columns):
+        return {"estimate": np.nan, "lo": np.nan, "hi": np.nan, "r_a2": np.nan, "r_b": np.nan}
+    per["diff"] = per["b"] - per["a2"]
+    bs = stats.patient_bootstrap(per, lambda x: float(x["diff"].mean()), n=n_boot)
+    return {**bs, "r_a2": float(per["a2"].mean()), "r_b": float(per["b"].mean())}
+
+
+def check_e6_phase2(true_df: pd.DataFrame, meta: pd.DataFrame, crit: dict | None = None,
+                    n_boot: int = 1000) -> pd.DataFrame:
+    """E6 phase 2: does training in the confounded (a2) world model give worse dosing of the true patient?"""
+    crit = crit or load_criteria()
+    c = crit["E6_phase2"]
+    rows = []
+    for fam in c["families"]:
+        r = e6p2_family_contrast(true_df, meta, fam, n_boot=n_boot)
+        hurt = bool(np.isfinite(r["estimate"]) and r["estimate"] >= 0 and r["lo"] > 0
+                    and r["estimate"] >= c["min_rel_diff"] * abs(r["r_b"]))
+        rows.append({"family": fam, "black_box": fam in c["black_box"], "true_return_a2": r["r_a2"],
+                     "true_return_b": r["r_b"], "diff_b_minus_a2": r["estimate"], "diff_lo": r["lo"],
+                     "diff_hi": r["hi"], "confounding_hurts": hurt})
+    df = pd.DataFrame(rows)
+    bb = df[df["black_box"]]
+    n_hurt = int(bb["confounding_hurts"].sum())
+    detail = "; ".join(f"{r.family}: b - a2 {r.diff_b_minus_a2:.3f} [{r.diff_lo:.3f}, {r.diff_hi:.3f}] "
+                       f"(a2 {r.true_return_a2:.3f}, b {r.true_return_b:.3f})" for r in df.itertuples())
+    report("E6 phase 2 (confounded world models give worse true dosing)", n_hurt >= c["min_families"],
+           f"{n_hurt}/{len(bb)} black-box families worse in truth when trained on a2 | {detail}")
+    return df

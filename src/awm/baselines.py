@@ -262,12 +262,18 @@ def get_or_train_baselines(train_cases: D.CaseSet, val_cases: D.CaseSet, quick: 
     return out
 
 
+def _act_numpy(policy, obs: np.ndarray) -> np.ndarray:
+    """Actions for numpy features, on whatever device the policy lives (baselines take any device)."""
+    params = list(policy.parameters()) if hasattr(policy, "parameters") else []
+    dev = params[0].device if params else torch.device("cpu")
+    with torch.no_grad():
+        return policy.act(torch.as_tensor(obs, device=dev)).cpu().numpy()
+
+
 def clinician_agreement(policy, tr: dict) -> dict:
     """Mean absolute difference from the clinician's next action (scaled units) and the share of
     steps where the policy changes each dose in the same direction as the clinician."""
-    obs = torch.as_tensor(tr["observations"])
-    with torch.no_grad():
-        a = policy.act(obs).cpu().numpy()
+    a = _act_numpy(policy, tr["observations"])
     m = tr["meta"]
     clin_next = m[["a_next_p", "a_next_r"]].to_numpy()
     cur = m[["a_cur_p", "a_cur_r"]].to_numpy()
@@ -279,9 +285,7 @@ def clinician_agreement(policy, tr: dict) -> dict:
 
 def safety_checks(policy, tr: dict) -> dict:
     """Share of states with BIS < 40 where propofol is increased; MAP < 65 where remifentanil is increased."""
-    obs = torch.as_tensor(tr["observations"])
-    with torch.no_grad():
-        a = policy.act(obs).cpu().numpy()
+    a = _act_numpy(policy, tr["observations"])
     m = tr["meta"]
     low_bis = (m["m_bis"] > 0) & (m["bis"] < 40)
     low_map = (m["m_map"] > 0) & (m["map"] < 65)

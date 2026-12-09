@@ -27,11 +27,16 @@ def configs_dir() -> Path:
     return repo_root() / "configs"
 
 
+def is_semisynth(data_version: str | None) -> bool:
+    """E6 synthetic data versions: ``semisynth`` or ``semisynth_<arm>`` (e.g. semisynth_a1)."""
+    return bool(data_version) and str(data_version).startswith("semisynth")
+
+
 def data_dir(data_version: str | None = None) -> Path:
-    """Processed-data directory. ``semisynth`` lives in data/semisynth (E6); every other version
+    """Processed-data directory. Synthetic versions live in data/<version> (E6); every other version
     lives in data/processed and is checked against its manifest by :mod:`awm.data`."""
-    if data_version == "semisynth":
-        return repo_root() / "data" / "semisynth"
+    if is_semisynth(data_version):
+        return repo_root() / "data" / str(data_version)
     return repo_root() / "data" / "processed"
 
 
@@ -63,8 +68,24 @@ def seed_everything(seed: int) -> None:
 
 def get_device(device: str | None = "auto") -> torch.device:
     if device in (None, "auto"):
-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    return torch.device(device)
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    dev = torch.device(device)
+    _cap_gpu_memory(dev)
+    return dev
+
+
+_GPU_CAPPED = False
+
+
+def _cap_gpu_memory(dev: torch.device) -> None:
+    """Optional cap on this process's share of GPU memory (env AWM_GPU_FRACTION, e.g. 0.3), so several
+    jobs can share one GPU: the caching allocator then frees its cache instead of growing past the cap."""
+    global _GPU_CAPPED
+    frac = os.environ.get("AWM_GPU_FRACTION")
+    if _GPU_CAPPED or not frac or dev.type != "cuda":
+        return
+    torch.cuda.set_per_process_memory_fraction(float(frac), dev.index or 0)
+    _GPU_CAPPED = True
 
 
 def make_generator(seed: int, device: torch.device | str = "cpu") -> torch.Generator:

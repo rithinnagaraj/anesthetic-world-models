@@ -144,7 +144,13 @@ def system(cov_raw: torch.Tensor, ke0_scale: torch.Tensor | None = None, dt: flo
 def dose_rates(act: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
     """[...,2] mg/kg/h and ug/kg/min -> mg/s and ug/s. ``weight`` broadcasts against act[..., 0]."""
     w = weight.unsqueeze(-1)
-    return act * w * torch.tensor([1.0 / 3600.0, 1.0 / 60.0], dtype=act.dtype, device=act.device)
+    key = (act.dtype, act.device)
+    if key not in _RATE_UNITS:  # cached: avoid a CPU->GPU copy on every rollout step
+        _RATE_UNITS[key] = torch.tensor([1.0 / 3600.0, 1.0 / 60.0], dtype=act.dtype, device=act.device)
+    return act * w * _RATE_UNITS[key]
+
+
+_RATE_UNITS: dict = {}
 
 
 def pk_step(x: torch.Tensor, u: torch.Tensor, Ad: torch.Tensor, Bd: torch.Tensor) -> torch.Tensor:

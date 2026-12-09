@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E5 Hybrid Ablations</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html">E1</a><a href="E2.html">E2</a><a href="E3.html">E3</a><a href="E4.html">E4</a><a href="E5.html" class="on">E5</a><a href="E6.html">E6</a><a href="final.html">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Experiment 5 (redesigned) · real data + E6 simulated arms, validation split · run 14 Nov 2026 · source: <code>result_notes/E5.md</code></div>
+<h1>E5 — Why is the hybrid protected from confounding?</h1>
+<p class="lede">In the hybrid, doses can reach the prediction <b>only through the pharmacology blocks</b>; its neural network never sees them.
+Is that blocking what protects it? We built two altered hybrids and trained each on real data and on the E6 simulated arms
+<b>a2</b> (hidden confounding) and <b>b</b> (control).</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">Residual sees dose</div><div class="value">0.77 → 1.05</div><div class="sub">a2 → b · "protected" overall</div></div>
+  <div class="tile"><div class="label">…but remifentanil in a2</div><div class="value">−0.04</div><div class="sub">effect wiped out (b: 0.90)</div></div>
+  <div class="tile"><div class="label">No PK</div><div class="value">0.46 → 0.69</div><div class="sub">fooled; remifentanil backwards</div></div>
+  <div class="tile"><div class="label">Pre-registered E5</div><div class="value" style="font-size:16px;margin-top:8px"><span class="verdict no"><span class="ic">✕</span>Not supported</span></div><div class="sub">blocking not needed overall</div></div>
+</div>
+
+<h2>The two altered hybrids</h2>
+<div class="grid2">
+  <div class="card"><h3>Residual sees dose</h3>
+    <p class="small">Pharmacology path <b>kept</b>, and the doses are <b>also</b> given to the neural network. Tests whether the pharmacology
+    still protects once the network can use doses directly.</p></div>
+  <div class="card"><h3>No PK</h3>
+    <p class="small">Pharmacology path <b>removed</b>; doses reach the prediction only through the neural network. A hybrid-shaped model that must
+    learn drug effects from the records, like a black box.</p></div>
+</div>
+<p class="small">3 training seeds × 3 data versions (real, a2, b) × 2 variants = 18 models. Rule frozen 5 Nov 2026, before training: same as E6
+— a model is <b>fooled</b> if it is below 0.5 in a2, not in b, and improves by ≥ 0.2 (CI above 0). E5 is supported only if <b>both</b> variants are fooled.</p>
+
+<h2>1. Pre-registered result: overall size of the learned drug effect</h2>
+<div class="card"><div id="c_main"></div>
+<ul class="read">
+  <li>Ratio = model's predicted effect ÷ the true effect, 5 min after the dose change (1 = right size). Line = 95 % CI. All seeds pooled.</li>
+  <li><b>No PK</b> drops below 0.5 with hidden confounding and recovers in the control → <b>fooled</b>, like the GRU and RSSM.</li>
+  <li><b>Residual sees dose</b> stays above 0.5 → <b>protected</b> by the rule. But its a2–b gap (+0.28) is twice the hybrid's (+0.15).</li>
+  <li>Result: <b>not supported</b> — the pharmacology path protects even when the network can see doses.</li>
+</ul></div>
+
+<h2>2. Per drug: each part protects something different</h2>
+<div class="card"><div id="c_remi"></div>
+<ul class="read">
+  <li>Remifentanil is the drug the hidden confounding was built into (raised just before stimulation).</li>
+  <li><b>Residual sees dose</b> loses it completely in a2 (−0.04): the network has learned to <b>cancel</b> the built-in remifentanil effect,
+  because the a2 records "show" remifentanil coming with higher BIS. 45 % of its remifentanil answers go the wrong way.</li>
+  <li><b>No PK</b> learns it backwards (−0.27), like the black boxes. The original hybrid keeps it (0.88).</li>
+</ul></div>
+<div class="card"><div id="c_prop"></div>
+<ul class="read">
+  <li>Propofol, whose link to stimulation runs only through the visible BIS, is kept right by the pharmacology path (residual sees dose 1.01 in a2).</li>
+  <li>No PK sits at ~0.67 in <b>both</b> arms: that shortfall is not confounding — probably the penalty that keeps the network's contribution
+  small, which here also shrinks the drug effect.</li>
+</ul></div>
+
+<h2>3. Wrong-direction answers</h2>
+<div class="card"><div id="c_svr"></div>
+<ul class="read"><li>Both variants go the wrong way on about a fifth of all a2 probes (almost all of them remifentanil probes); the original hybrid never does.</li></ul></div>
+
+<h2>4. Real data: more accurate, weaker drug effects</h2>
+<div class="card"><div id="c_real"></div>
+<ul class="read">
+  <li>Yardstick: population pharmacology (as in E2). The same order as in simulation: hybrid &gt; residual sees dose &gt; no PK ≈ black boxes.</li>
+</ul></div>
+<div class="card"><div id="c_rmse"></div>
+<ul class="read">
+  <li>5-min BIS forecast error (as in E1; lower is better). Letting doses reach the network recovers most of the hybrid's accuracy gap…</li>
+  <li>…at the cost of the drug effect. This is the trade-off behind E1's result: the hybrid is less accurate <i>because</i> it keeps doses out of the network.</li>
+</ul></div>
+
+<h2>5. Seeds</h2>
+<div class="card"><div id="c_seed"></div>
+<ul class="read">
+  <li>Every residual-sees-dose seed stays above 0.5 in a2. On remifentanil the seeds disagree: seed 0 −0.28 (backwards), seeds 1–2 +0.08 / +0.09.</li>
+  <li>The b-arm seed-2 model whose best score came at step 2,000 is not an outlier (1.07).</li>
+  <li>No PK seed 0 alone sits at 0.501 in a2, right on the line.</li>
+</ul></div>
+
+<h2>What this means</h2>
+<div class="take"><b>Can infer:</b> the pharmacology structure on its own protects against confounding that runs through visible signals (propofol),
+which is why the pre-registered answer is "not supported". Protection against <i>hidden</i> confounding of a specific drug (remifentanil) also needs the
+doses to be kept away from the network — once it sees them, it undoes the built-in effect. Full protection needs both parts (exploratory, per-drug
+reading). <b>Follow-up (15–17 Nov):</b> measured directly, the network part cancels the pharmacology part for remifentanil in a2 (validation −0.85 vs +0.83; test −0.97 vs +0.97) — see the <a href="final.html">test-run page</a>. Without the pharmacology path the hybrid is no better than a black box. On real data, every route that lets doses reach the network
+improves forecasting and shrinks drug effects.</div>
+<div class="take caveat"><b>Cannot infer:</b> that dose blocking is "the" explanation (the frozen verdict is not supported); whether no PK's shortfall in b is its penalty (not tested). Remifentanil seeds disagree;
+blood-pressure ratios are unreliable; 3 other ablations and the policies were not run; validation split only. Final H1a: ρ = −0.055 over 40 models,
+"supported", but 21 of 40 models never go the wrong way, so it is weak evidence.</div>
+
+<footer>Numbers from <code>result_notes/E5.md</code>. §1–4 pool all seeds into one median (pre-registered); §5 shows each seed. E6-model values re-summarised in the E5 notebook.</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const arms = ["a2 · hidden confounding", "b · control"];
+const two = (label, a, opts) => Object.assign({ label, v: a.map((x, i) => Array.isArray(x) ? { s: i, v: x[0], lo: x[1], hi: x[2] } : { s: i, v: x }) }, opts || {});
+AWM.dots("c_main", {
+  title: "Learned drug-effect size ÷ true size (median, all seeds)", series: arms, valueName: "Ratio",
+  rows: [
+    two("Residual sees dose", [[0.768, 0.715, 0.817], [1.048, 1.002, 1.097]], { bold: true }),
+    two("No PK", [[0.462, 0.423, 0.498], [0.686, 0.653, 0.726]], { bold: true }),
+    two("Hybrid (E6)", [[0.952, 0.909, 0.997], [1.100, 1.046, 1.149]]),
+    two("GRU (E6)", [[0.290, 0.260, 0.321], [0.998, 0.955, 1.046]]),
+    two("RSSM (E6)", [[0.400, 0.342, 0.454], [0.937, 0.890, 0.991]]),
+    two("Transformer (E6)", [[0.548, 0.512, 0.577], [0.786, 0.752, 0.830]]),
+    two("PK/PD reference", [[1.011, 0.955, 1.069], [1.021, 0.960, 1.084]])],
+  refs: [{ x: 0.5, label: "attenuated below 0.5", legend: "Cut-off 0.5" }, { x: 1, label: "true size" }],
+  xLabel: "ratio (1 = right size)", d: 3, domain: [0, 1.2], labelWidth: 150
+});
+AWM.dots("c_remi", {
+  title: "Remifentanil effect size ÷ truth (median, all seeds)", series: arms, valueName: "Ratio",
+  rows: [
+    two("Residual sees dose", [[-0.042, -0.109, 0.014], 0.895], { bold: true }),
+    two("No PK", [[-0.272, -0.353, -0.195], 0.706], { bold: true }),
+    ...[["Hybrid (E6)", 0.883, 0.898], ["GRU (E6)", -1.174, 0.940], ["RSSM (E6)", -0.930, 0.849],
+        ["Transformer (E6)", 0.031, 0.832], ["PK/PD reference", 0.857, 0.837]].map(r => two(r[0], r.slice(1)))],
+  refs: [{ x: 0, label: "no effect" }, { x: 1, label: "true size" }], xLabel: "ratio (negative = wrong direction)", d: 3, domain: [-1.3, 1.3], labelWidth: 150
+});
+AWM.dots("c_prop", {
+  title: "Propofol effect size ÷ truth (median, all seeds)", series: arms, valueName: "Ratio",
+  rows: [["Residual sees dose", 1.005, 1.095], ["No PK", 0.666, 0.678], ["Hybrid (E6)", 0.972, 1.152], ["GRU (E6)", 0.466, 1.025],
+         ["RSSM (E6)", 0.719, 0.976], ["Transformer (E6)", 0.691, 0.765], ["PK/PD reference", 1.068, 1.093]]
+    .map((r, i) => two(r[0], r.slice(1), { bold: i < 2 })),
+  refs: [{ x: 1, label: "true size" }], xLabel: "ratio (1 = right size)", d: 3, domain: [0, 1.3], labelWidth: 150
+});
+AWM.dots("c_svr", {
+  title: "Wrong-direction answers (%, all seeds)", series: arms, valueName: "%",
+  rows: [["Residual sees dose", 19.5, 0.02], ["No PK", 23.4, 0], ["Hybrid (E6)", 0, 0], ["GRU (E6)", 43.8, 0.6],
+         ["RSSM (E6)", 39.3, 0.0], ["Transformer (E6)", 27.2, 0.6], ["PK/PD reference", 0, 0]]
+    .map((r, i) => two(r[0], r.slice(1), { bold: i < 2 })),
+  xLabel: "% of probe answers in the wrong direction", d: 1, domain: [0, 50], labelWidth: 150
+});
+const one = (label, v, opts) => Object.assign({ label, v: [{ s: 0, v }] }, opts || {});
+AWM.dots("c_real", {
+  title: "Real data: drug-effect size ÷ population pharmacology (median, all seeds)", series: ["Real VitalDB data"], valueName: "Ratio",
+  rows: [one("Hybrid", 0.726), one("Residual sees dose", 0.440, { bold: true }), one("No PK", 0.177, { bold: true }),
+         one("RSSM", 0.209), one("Transformer", 0.186), one("RSSM ensemble", 0.174), one("GRU", 0.117)],
+  refs: [{ x: 1, label: "pharmacology size" }], xLabel: "ratio (1 = same as pharmacology)", d: 3, domain: [0, 1.1], labelWidth: 150
+});
+AWM.dots("c_rmse", {
+  title: "Real data: 5-min BIS forecast error (mean of seeds)", series: ["Real VitalDB data"], valueName: "RMSE",
+  rows: [one("Hybrid", 7.804), one("Residual sees dose", 7.091, { bold: true }), one("No PK", 6.986, { bold: true }),
+         one("RSSM", 7.070), one("Transformer", 7.167), one("RSSM ensemble", 6.944), one("GRU", 7.095), one("PK/PD reference", 9.784)],
+  xLabel: "BIS units (lower is better)", d: 3, domain: [6.5, 10], labelWidth: 150
+});
+AWM.dots("c_seed", {
+  title: "Effect-size ratio per training seed (a2 / b)", series: arms, valueName: "Ratio",
+  rows: [
+    ["Residual sees dose seed 0", 0.716, 1.102], ["Residual sees dose seed 1", 0.748, 0.976], ["Residual sees dose seed 2", 0.834, 1.069],
+    ["No PK seed 0", 0.501, 0.707], ["No PK seed 1", 0.481, 0.715], ["No PK seed 2", 0.412, 0.647]
+  ].map((r, i) => two(r[0], r.slice(1), { band: i >= 3 })),
+  refs: [{ x: 0.5, label: "0.5" }, { x: 1, label: "true size" }], xLabel: "ratio", d: 3, domain: [0, 1.2], labelWidth: 190
+});
+</script>
+</body>
+</html>

@@ -24,14 +24,43 @@ ABLATIONS = ["hybrid_no_pk", "hybrid_no_patient_latent", "hybrid_deterministic_r
              "hybrid_residual_sees_dose"]
 POLICY_WORLD_MODELS = MAIN_MODELS + ["pkpd"]
 MOPO_MODEL, MOPO_BETAS = "rssm_ensemble", [0.5, 1.0, 2.0]
+E6_MODELS = ["gru", "transformer", "rssm", "hybrid"]          # ensemble left out of E6 (cost)
+E6_ARMS = ["semisynth_a1", "semisynth_a2", "semisynth_b"]
+E5_VARIANTS = ["hybrid_residual_sees_dose", "hybrid_no_pk"]  # redesigned E5 (configs/criteria.yaml: E5)
+E5_ARMS = ["semisynth_a2", "semisynth_b"]
+
+
+E6P2_FAMILIES = ["gru", "transformer", "rssm", "hybrid", "hybrid_residual_sees_dose", "hybrid_no_pk"]  # criteria.yaml: E6_phase2
 
 
 def world_jobs(models, seeds, dv=None):
     return [("world_model", m, s, 0, 0.0, dv) for m in models for s in seeds]
 
 
-def policy_jobs(models, seeds, dv=None, betas=(0.0,)):
-    return [("policy", m, s, 0, b, dv) for m in models for b in betas for s in seeds]
+def policy_jobs(models, seeds, dv=None, betas=(0.0,), wm_seed=0):
+    return [("policy", m, s, wm_seed, b, dv) for m in models for b in betas for s in seeds]
+
+
+def best_wm_seed(model: str, dv: str, seeds=(0, 1, 2)) -> int:
+    """E6 phase 2 rule (frozen in criteria.yaml): the world-model seed with the best validation open-loop
+    NLL among ``seeds`` for this family and data version (lowest seed on ties)."""
+    import json
+
+    wcfg = utils.load_model_config(model)
+    best = None
+    for s in seeds:
+        f = registry.ckpt_dir(wcfg, s, dv) / "metrics.json"
+        if f.exists():
+            v = json.loads(f.read_text(encoding="utf-8"))["best_val_openloop_nll"]
+            if best is None or v < best[0]:
+                best = (v, s)
+    if best is None:
+        raise FileNotFoundError(f"no {model} world model for {dv}")
+    return best[1]
+
+
+def phase2_jobs():
+    return [j for dv in E5_ARMS for m in E6P2_FAMILIES for j in policy_jobs([m], range(3), dv, wm_seed=best_wm_seed(m, dv))]
 
 
 GROUPS = {
@@ -39,8 +68,14 @@ GROUPS = {
     "phase": world_jobs(PHASE_MODELS, range(3)),
     "policies": policy_jobs(POLICY_WORLD_MODELS, range(3)) + policy_jobs([MOPO_MODEL], range(3), betas=MOPO_BETAS),
     "ablations": world_jobs(ABLATIONS, range(3)) + policy_jobs(ABLATIONS, range(3)),
-    "semisynth": world_jobs(MAIN_MODELS, range(3), "semisynth") + policy_jobs(POLICY_WORLD_MODELS, range(3), "semisynth"),
+    "semisynth": [j for dv in E6_ARMS for j in world_jobs(E6_MODELS, range(3), dv)],
+    "e5": world_jobs(E5_VARIANTS, range(3)) + [j for dv in E5_ARMS for j in world_jobs(E5_VARIANTS, range(3), dv)],
+    "phase2": None,  # E6 phase 2 policies; built on demand (needs the world-model checkpoints)
 }
+
+
+def group_jobs(name):
+    return phase2_jobs() if name == "phase2" else GROUPS[name]
 
 
 def job_status(job, quick=False):
@@ -75,7 +110,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     groups = [args.group] if args.group else list(GROUPS)
     for gname in groups:
-        jobs = GROUPS[gname]
+        jobs = group_jobs(gname)
         res = [(j, *job_status(j, args.quick)) for j in jobs]
         if args.commands:
             for _, ok, cmd in res:

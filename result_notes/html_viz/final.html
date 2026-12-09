@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Test Run</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a href="index.html">Overview</a><a href="E1.html">E1</a><a href="E2.html">E2</a><a href="E3.html">E3</a><a href="E4.html">E4</a><a href="E5.html">E5</a><a href="E6.html">E6</a><a href="final.html" class="on">Test run</a>
+</div></nav>
+<main>
+<div class="small muted">Final run on the locked test split · 15–17 Nov 2026 · sources: <code>result_notes/FINAL.md</code>, <code>E6_phase2.md</code>, <code>E5.md</code> §9–10</div>
+<h1>The test split: same answers, plus two new findings</h1>
+<p class="lede">Every experiment was run once more on patients the models had never been tuned on. All eight pre-registered verdicts
+came out the same as on validation. Two new analyses ran only here: <b>does confounding hurt actual dosing?</b> (E6 phase 2) and
+<b>how does the hybrid variant lose the remifentanil effect?</b> (E5 check).</p>
+
+<div class="tiles">
+  <div class="tile"><div class="label">Verdicts unchanged</div><div class="value">8 / 8</div><div class="sub">E1–E6, validation → test</div></div>
+  <div class="tile"><div class="label">E6 phase 2</div><div class="value" style="font-size:16px;margin-top:8px"><span class="verdict yes"><span class="ic">✓</span>Supported 3 / 3</span></div><div class="sub">confounding hurts true dosing</div></div>
+  <div class="tile"><div class="label">GRU policy, true score</div><div class="value">−99.9 vs −49.7</div><div class="sub">trained on confounded vs clean data</div></div>
+  <div class="tile"><div class="label">Hybrid variant, remifentanil</div><div class="value">+0.97 − 0.97</div><div class="sub">pharmacology vs network part, a2</div></div>
+</div>
+
+<h2>1. Validation and test agree</h2>
+<div class="card">
+<table class="data">
+<thead><tr><th>Experiment</th><th>Hypothesis</th><th>Validation</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>E1</td><td>Hybrid within 10 % of the best black box's forecast error</td><td>✕ +12.4 %</td><td>✕ +13.3 %</td></tr>
+<tr><td>E2</td><td>Black boxes go the wrong way ≥ 2× as often as the hybrid</td><td>✕</td><td>✕</td></tr>
+<tr><td>E2</td><td>Hybrid as direction-correct as pharmacology</td><td>✓</td><td>✓</td></tr>
+<tr><td>E3</td><td>Wrong directions concentrated after incision / remifentanil</td><td>✕</td><td>✕</td></tr>
+<tr><td>E4</td><td>Black-box policies exploit their model more than the hybrid's</td><td>✕ reversed</td><td>✕ reversed</td></tr>
+<tr><td>E5</td><td>Forecast accuracy unrelated to wrong directions (H1a)</td><td>✓ ρ −0.06</td><td>✓ ρ −0.10</td></tr>
+<tr><td>E5</td><td>Keeping doses from the network explains the protection</td><td>✕</td><td>✕</td></tr>
+<tr><td>E6</td><td>Hidden confounding causes the too-small effects</td><td>✓ 2 / 3</td><td>✓ 2 / 3</td></tr>
+<tr><td><b>E6 phase 2</b></td><td>Confounded models give worse dosing of the true patient</td><td>—</td><td><b>✓ 3 / 3</b></td></tr>
+</tbody></table></div>
+
+<div class="card"><div id="c_e1"></div>
+<ul class="read"><li>Every model is 0.1–0.3 BIS units worse on the test patients; the order hardly moves.</li></ul></div>
+<div class="card"><div id="c_e6"></div>
+<ul class="read"><li>E6, simulated patients with hidden confounding (a2) vs control (b). Test values (dots) sit on top of validation values.</li></ul></div>
+
+<h2>2. New: does confounding hurt actual dosing?</h2>
+<p class="small">A dosing policy was trained inside each world model (3 seeds each, 36 in total), then let loose on the <b>true</b> simulated
+patient for 30 minutes from 500 test-split moments. Score: the same reward as E4, higher is better.</p>
+<div class="card"><div id="c_p2"></div>
+<ul class="read">
+  <li>All three black boxes are clearly worse when their world model learned from confounded data → <b>supported, 3 of 3</b> (rule frozen before training).</li>
+  <li>The GRU's confounded policy gives half the propofol; BIS is out of range 59 % of the time instead of 11 %.</li>
+  <li><b>Surprise:</b> the original hybrid is hurt too (−88.2 vs −52.7), although its 5-minute dose responses were right. Its confounded
+    policy gives ~7.5× more remifentanil. Why is not yet understood.</li>
+  <li>The two E5 variants are barely affected. Same verdict when starting from the control histories.</li>
+</ul></div>
+<div class="card"><div id="c_opt"></div>
+<ul class="read"><li>Optimism = what the policy expects in its own model minus what it really gets. Confounded models flatter their own policy
+  more, in all six families — a model's self-assessment would hide the harm.</li></ul></div>
+
+<h2>3. New: how the hybrid variant loses remifentanil</h2>
+<div class="card"><div id="c_dec"></div>
+<ul class="read">
+  <li>In the "residual sees dose" variant, the prediction = pharmacology part + network part. We measured each part's response separately.</li>
+  <li>With confounded data, the pharmacology part still gets remifentanil about right, and the network learns an almost exactly opposite effect:
+  they cancel. With clean data the network leaves the pharmacology alone.</li>
+</ul></div>
+
+<h2>What this means</h2>
+<div class="take"><b>Can infer:</b> the validation findings were not a fluke of which patients were used. In simulation, hidden confounding
+not only shrinks learned drug effects but makes the dosing built on them worse, and makes the models over-confident about it. Whatever part of a
+model can see the doses is where the confounding gets in.</div>
+<div class="take caveat"><b>Cannot infer:</b> anything about real patients from phase 2 (the judge is the simulator); why the hybrid's policy is hurt
+(reward not split into parts); generality across world-model seeds (one per family and arm).</div>
+
+<footer>Numbers from <code>result_notes/FINAL.md</code>, <code>E6_phase2.md</code> and <code>E5.md</code> §9–10.</footer>
+</main>
+<script src="assets/charts.js"></script>
+<script>
+const two = (label, a, opts) => Object.assign({ label, v: a.map((x, i) => Array.isArray(x) ? { s: i, v: x[0], lo: x[1], hi: x[2] } : { s: i, v: x }) }, opts || {});
+AWM.dots("c_e1", {
+  title: "E1: 5-min BIS forecast error (mean of 5 seeds)", series: ["Validation", "Test"], valueName: "RMSE",
+  rows: [["RSSM ensemble", 6.944, 7.073], ["RSSM", 7.070, 7.246], ["GRU", 7.095, 7.269], ["Transformer", 7.167, 7.467],
+         ["Hybrid", 7.804, 8.011], ["PK/PD reference", 9.784, 9.991]].map(r => two(r[0], r.slice(1))),
+  xLabel: "BIS units (lower is better)", d: 3, domain: [6.5, 10.2], labelWidth: 150
+});
+AWM.dots("c_e6", {
+  title: "E6: learned effect size ÷ true size, hidden confounding (a2)", series: ["Validation", "Test"], valueName: "Ratio",
+  rows: [["GRU", 0.290, 0.282], ["RSSM", 0.400, 0.359], ["Transformer", 0.548, 0.525], ["Hybrid", 0.952, 0.960], ["PK/PD reference", 1.011, 1.021]]
+    .map(r => two(r[0], r.slice(1))),
+  refs: [{ x: 0.5, label: "0.5 cut-off" }, { x: 1, label: "true size" }], xLabel: "ratio (1 = right size)", d: 3, domain: [0, 1.2], labelWidth: 150
+});
+AWM.dots("c_p2", {
+  title: "True score of the policies (mean of 3 seeds, 500 starts)", series: ["Trained on a2 (confounded)", "Trained on b (control)"], valueName: "Return",
+  rows: [two("GRU", [-99.87, -49.68], { bold: true }), two("Transformer", [-62.40, -52.09], { bold: true }), two("RSSM", [-66.04, -53.04], { bold: true }),
+         two("Hybrid", [-88.17, -52.68]), two("Residual sees dose", [-53.55, -51.13]), two("No PK", [-60.84, -60.77]),
+         { label: "Recorded clinician", v: [{ s: 0, v: -80.09 }], band: true }],
+  xLabel: "true return (higher is better)", d: 1, domain: [-105, -40], labelWidth: 150
+});
+AWM.dots("c_opt", {
+  title: "Optimism: imagined minus real return", series: ["Trained on a2 (confounded)", "Trained on b (control)"], valueName: "Optimism",
+  rows: [["GRU", -7.9, -82.3], ["Transformer", 1.0, -14.9], ["RSSM", -8.9, -17.6], ["Hybrid", 17.1, -27.7],
+         ["Residual sees dose", -15.4, -28.7], ["No PK", 9.6, 0.9]].map(r => two(r[0], r.slice(1))),
+  refs: [{ x: 0, label: "honest" }], xLabel: "positive = model flatters its policy", d: 1, domain: [-90, 25], labelWidth: 150
+});
+AWM.dots("c_dec", {
+  title: "Residual sees dose, remifentanil response ÷ truth (median, 3 seeds pooled)", series: ["Confounded data (a2)", "Control data (b)"], valueName: "Ratio",
+  rows: [two("Pharmacology · test", [[0.971, 0.880, 1.096], [1.078, 1.009, 1.166]]),
+         two("Network · test", [[-0.971, -1.105, -0.843], [-0.054, -0.060, -0.050]]),
+         two("Total · test", [[-0.046, -0.109, -0.009], [1.014, 0.940, 1.081]], { bold: true }),
+         two("Pharmacology · val", [[0.831, 0.743, 0.933], [0.972, 0.864, 1.090]], { band: true }),
+         two("Network · val", [[-0.853, -0.998, -0.737], [-0.055, -0.061, -0.049]], { band: true }),
+         two("Total · val", [[-0.042, -0.110, 0.018], [0.895, 0.798, 1.027]], { band: true })],
+  refs: [{ x: 0, label: "no effect" }, { x: 1, label: "true size" }], xLabel: "ratio (negative = opposite direction)", d: 3, domain: [-1.2, 1.2], labelWidth: 140
+});
+</script>
+</body>
+</html>
