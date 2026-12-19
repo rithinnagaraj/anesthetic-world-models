@@ -1,0 +1,27 @@
+[train] rssm_phase seed 1: 921,414 params, 36972 windows, device cuda
+[train] {'step': 2000, 'val_openloop_nll': 0.973535418510437, 'elapsed_s': 1145.4, 'grad_norm': 203.53492736816406, 'train_total': 1.4388370513916016, 'train_nll': -4.284466743469238, 'train_kl': 5.72330379486084}
+[train] {'step': 4000, 'val_openloop_nll': 0.9362069368362427, 'elapsed_s': 2289.3, 'grad_norm': 39.1717414855957, 'train_total': 0.6125249862670898, 'train_nll': -4.980672836303711, 'train_kl': 5.593197822570801}
+[train] {'step': 6000, 'val_openloop_nll': 0.9351266622543335, 'elapsed_s': 3420.3, 'grad_norm': 25.223560333251953, 'train_total': 0.7227592468261719, 'train_nll': -4.735487937927246, 'train_kl': 5.458247184753418}
+[train] {'step': 8000, 'val_openloop_nll': 0.9081960916519165, 'elapsed_s': 4550.7, 'grad_norm': 49.228431701660156, 'train_total': 0.38432979583740234, 'train_nll': -4.859155654907227, 'train_kl': 5.243485450744629}
+[train] {'step': 10000, 'val_openloop_nll': 0.8996524214744568, 'elapsed_s': 5678.9, 'grad_norm': 68.40821838378906, 'train_total': 0.5470728874206543, 'train_nll': -4.628367900848389, 'train_kl': 5.175440788269043}
+[train] {'step': 12000, 'val_openloop_nll': 0.8977073431015015, 'elapsed_s': 6809.2, 'grad_norm': 14.624027252197266, 'train_total': 0.5117373466491699, 'train_nll': -4.914514064788818, 'train_kl': 5.426251411437988}
+[train] {'step': 14000, 'val_openloop_nll': 0.9126858711242676, 'elapsed_s': 7954.3, 'grad_norm': 35.4049072265625, 'train_total': 0.3632020950317383, 'train_nll': -4.867521286010742, 'train_kl': 5.2307233810424805}
+[train] {'step': 16000, 'val_openloop_nll': 0.8986210227012634, 'elapsed_s': 9086.5, 'grad_norm': 19.822683334350586, 'train_total': 0.3531608581542969, 'train_nll': -4.8798828125, 'train_kl': 5.233043670654297}
+[train] {'step': 18000, 'val_openloop_nll': 0.915754497051239, 'elapsed_s': 10224.9, 'grad_norm': 118.02555084228516, 'train_total': 0.5812549591064453, 'train_nll': -4.387599468231201, 'train_kl': 4.9688544273376465}
+[train] {'step': 20000, 'val_openloop_nll': 0.8861348032951355, 'elapsed_s': 11367.1, 'grad_norm': 13.707891464233398, 'train_total': 0.5145120620727539, 'train_nll': -4.477622032165527, 'train_kl': 4.992134094238281}
+[train] {'step': 22000, 'val_openloop_nll': 0.8941506743431091, 'elapsed_s': 12511.2, 'grad_norm': 16.913742065429688, 'train_total': 0.029121875762939453, 'train_nll': -4.774625778198242, 'train_kl': 4.803747653961182}
+[train] {'step': 24000, 'val_openloop_nll': 0.875983476638794, 'elapsed_s': 13653.6, 'grad_norm': 49.68037414550781, 'train_total': 0.19836950302124023, 'train_nll': -5.078341960906982, 'train_kl': 5.276711463928223}
+[train] {'step': 26000, 'val_openloop_nll': 0.8944337964057922, 'elapsed_s': 14789.1, 'grad_norm': 45.29741668701172, 'train_total': 0.28408050537109375, 'train_nll': -4.915116786956787, 'train_kl': 5.199197292327881}
+[train] {'step': 28000, 'val_openloop_nll': 0.872599184513092, 'elapsed_s': 15925.7, 'grad_norm': 28.566226959228516, 'train_total': 0.2188873291015625, 'train_nll': -4.8577070236206055, 'train_kl': 5.076594352722168}
+[train] {'step': 30000, 'val_openloop_nll': 0.878546953201294, 'elapsed_s': 17059.6, 'grad_norm': 37.031314849853516, 'train_total': -0.14671897888183594, 'train_nll': -4.8398966789245605, 'train_kl': 4.693177700042725}
+[train] {'step': 32000, 'val_openloop_nll': 0.8947852253913879, 'elapsed_s': 18196.4, 'grad_norm': 17.387935638427734, 'train_total': -0.03400468826293945, 'train_nll': -5.008735179901123, 'train_kl': 4.974730491638184}
+[train] {'step': 34000, 'val_openloop_nll': 0.8758636713027954, 'elapsed_s': 19334.0, 'grad_norm': 13.745760917663574, 'train_total': -0.05454444885253906, 'train_nll': -4.708914756774902, 'train_kl': 4.654370307922363}
+[train] {'step': 36000, 'val_openloop_nll': 0.929560124874115, 'elapsed_s': 20463.5, 'grad_norm': 50.827430725097656, 'train_total': 0.13432645797729492, 'train_nll': -4.649529457092285, 'train_kl': 4.78385591506958}
+[train] {'step': 38000, 'val_openloop_nll': 0.9031001925468445, 'elapsed_s': 21590.0, 'grad_norm': 34.578582763671875, 'train_total': -0.12921857833862305, 'train_nll': -4.862937927246094, 'train_kl': 4.733719348907471}
+[train] {'step': 40000, 'val_openloop_nll': 0.8838708400726318, 'elapsed_s': 22718.4, 'grad_norm': 20.532926559448242, 'train_total': -0.283327579498291, 'train_nll': -4.8705153465271, 'train_kl': 4.587187767028809}
+[train] {'step': 42000, 'val_openloop_nll': 0.8900840282440186, 'elapsed_s': 23846.9, 'grad_norm': 5.866927623748779, 'train_total': -0.04316425323486328, 'train_nll': -4.952750205993652, 'train_kl': 4.909585952758789}
+[train] {'step': 44000, 'val_openloop_nll': 0.9313047528266907, 'elapsed_s': 24974.3, 'grad_norm': 29.617992401123047, 'train_total': 0.13252639770507812, 'train_nll': -4.665164947509766, 'train_kl': 4.797691345214844}
+[train] {'step': 46000, 'val_openloop_nll': 0.9239102602005005, 'elapsed_s': 26106.2, 'grad_norm': 24.050357818603516, 'train_total': -0.0420374870300293, 'train_nll': -5.004220485687256, 'train_kl': 4.962182998657227}
+[train] {'step': 48000, 'val_openloop_nll': 0.9576570391654968, 'elapsed_s': 27237.4, 'grad_norm': 14.841548919677734, 'train_total': 0.1621847152709961, 'train_nll': -4.615472793579102, 'train_kl': 4.777657508850098}
+[train] early stop at step 48000 (best 0.8726 at 28000)
+[saved] /home/rithin_nagaraj/vitaldb-wm/artifacts/checkpoints/rssm_phase/98c18a3a1f/seed1  best val open-loop NLL 0.8726

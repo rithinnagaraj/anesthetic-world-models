@@ -1,0 +1,21 @@
+[train] gru seed 1: 473,798 params, 36972 windows, device cuda
+[train] {'step': 2000, 'val_openloop_nll': 1.1083382368087769, 'elapsed_s': 317.4, 'grad_norm': 5.301973819732666, 'train_total': -0.21583884954452515, 'train_nll': -0.21583884954452515, 'train_p_ss': 0.05000000074505806}
+[train] {'step': 4000, 'val_openloop_nll': 1.3462499380111694, 'elapsed_s': 633.4, 'grad_norm': 6.067090034484863, 'train_total': -0.3888920247554779, 'train_nll': -0.3888920247554779, 'train_p_ss': 0.10000000149011612}
+[train] {'step': 6000, 'val_openloop_nll': 1.1036535501480103, 'elapsed_s': 950.1, 'grad_norm': 7.992849349975586, 'train_total': -0.03125292807817459, 'train_nll': -0.03125292807817459, 'train_p_ss': 0.15000000596046448}
+[train] {'step': 8000, 'val_openloop_nll': 1.072590708732605, 'elapsed_s': 1773.9, 'grad_norm': 5.0700531005859375, 'train_total': -0.2945927381515503, 'train_nll': -0.2945927381515503, 'train_p_ss': 0.20000000298023224}
+[train] {'step': 10000, 'val_openloop_nll': 0.9922804236412048, 'elapsed_s': 2990.6, 'grad_norm': 2.7250051498413086, 'train_total': 0.005194982048124075, 'train_nll': 0.005194982048124075, 'train_p_ss': 0.25}
+[train] {'step': 12000, 'val_openloop_nll': 1.0310795307159424, 'elapsed_s': 4198.8, 'grad_norm': 6.378152370452881, 'train_total': 0.3038319945335388, 'train_nll': 0.3038319945335388, 'train_p_ss': 0.30000001192092896}
+[train] {'step': 14000, 'val_openloop_nll': 0.9556677937507629, 'elapsed_s': 5415.0, 'grad_norm': 7.456582546234131, 'train_total': 0.3551453948020935, 'train_nll': 0.3551453948020935, 'train_p_ss': 0.3499999940395355}
+[train] {'step': 16000, 'val_openloop_nll': 0.9372778534889221, 'elapsed_s': 6633.0, 'grad_norm': 4.8241424560546875, 'train_total': 0.48559147119522095, 'train_nll': 0.48559147119522095, 'train_p_ss': 0.4000000059604645}
+[train] {'step': 18000, 'val_openloop_nll': 1.0327937602996826, 'elapsed_s': 7850.7, 'grad_norm': 3.6357359886169434, 'train_total': 0.3072967529296875, 'train_nll': 0.3072967529296875, 'train_p_ss': 0.44999998807907104}
+[train] {'step': 20000, 'val_openloop_nll': 0.9707760810852051, 'elapsed_s': 9046.5, 'grad_norm': 2.070011854171753, 'train_total': 0.5736082792282104, 'train_nll': 0.5736082792282104, 'train_p_ss': 0.5}
+[train] {'step': 22000, 'val_openloop_nll': 1.0137776136398315, 'elapsed_s': 10260.7, 'grad_norm': 7.4072442054748535, 'train_total': 0.2492685765028, 'train_nll': 0.2492685765028, 'train_p_ss': 0.5}
+[train] {'step': 24000, 'val_openloop_nll': 1.0334351062774658, 'elapsed_s': 11470.0, 'grad_norm': 6.661428928375244, 'train_total': 0.5850290060043335, 'train_nll': 0.5850290060043335, 'train_p_ss': 0.5}
+[train] {'step': 26000, 'val_openloop_nll': 1.0226696729660034, 'elapsed_s': 12688.8, 'grad_norm': 3.103114604949951, 'train_total': 0.6641537547111511, 'train_nll': 0.6641537547111511, 'train_p_ss': 0.5}
+[train] {'step': 28000, 'val_openloop_nll': 0.9450516700744629, 'elapsed_s': 13908.1, 'grad_norm': 3.5559489727020264, 'train_total': 0.6209445595741272, 'train_nll': 0.6209445595741272, 'train_p_ss': 0.5}
+[train] {'step': 30000, 'val_openloop_nll': 1.0626401901245117, 'elapsed_s': 15126.5, 'grad_norm': 7.360219478607178, 'train_total': 0.2250816822052002, 'train_nll': 0.2250816822052002, 'train_p_ss': 0.5}
+[train] {'step': 32000, 'val_openloop_nll': 0.9459676742553711, 'elapsed_s': 16338.5, 'grad_norm': 4.929468631744385, 'train_total': 0.5133202075958252, 'train_nll': 0.5133202075958252, 'train_p_ss': 0.5}
+[train] {'step': 34000, 'val_openloop_nll': 1.0628341436386108, 'elapsed_s': 17628.5, 'grad_norm': 4.75266695022583, 'train_total': 0.35913944244384766, 'train_nll': 0.35913944244384766, 'train_p_ss': 0.5}
+[train] {'step': 36000, 'val_openloop_nll': 0.9930527806282043, 'elapsed_s': 18850.0, 'grad_norm': 3.5015921592712402, 'train_total': 0.3924730718135834, 'train_nll': 0.3924730718135834, 'train_p_ss': 0.5}
+[train] early stop at step 36000 (best 0.9373 at 16000)
+[saved] /home/artifacts/checkpoints/gru/a99668c1d5/seed1  best val open-loop NLL 0.9373

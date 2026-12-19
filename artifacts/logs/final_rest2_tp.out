@@ -1,0 +1,35 @@
+[rest2 tp] 13:30:28 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 13:30:42 FAILED
+[rest2 tp] 13:30:42 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 13:30:56 FAILED
+[rest2 tp] 13:30:56 start: python scripts/train_policy.py --world-model transformer --seed 2 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 13:31:11 FAILED
+[rest2 tp] 13:31:11 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 13:31:24 FAILED
+[rest2 tp] 13:31:24 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 13:31:39 FAILED
+[rest2 tp] 13:31:42 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 13:31:58 FAILED
+[rest2 tp] 13:31:58 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 13:32:13 FAILED
+[rest2 tp] 13:32:13 start: python scripts/train_policy.py --world-model transformer --seed 2 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:55:30 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:55:44 FAILED
+[rest2 tp] 17:55:44 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:55:58 FAILED
+[rest2 tp] 17:55:58 start: python scripts/train_policy.py --world-model transformer --seed 2 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:56:13 FAILED
+[rest2 tp] 17:56:13 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 17:56:27 FAILED
+[rest2 tp] 17:56:27 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 17:56:41 FAILED
+[rest2 tp] 17:56:44 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:56:59 FAILED
+[rest2 tp] 17:56:59 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:57:13 FAILED
+[rest2 tp] 17:57:13 start: python scripts/train_policy.py --world-model transformer --seed 2 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 17:57:27 FAILED
+[rest2 tp] 17:57:27 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 17:57:41 FAILED
+[rest2 tp] 17:57:41 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 17:57:55 FAILED

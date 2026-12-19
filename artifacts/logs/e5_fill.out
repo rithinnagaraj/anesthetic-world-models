@@ -1,0 +1,22 @@
+[e5_fill] Fri Nov 13 14:21:19 UTC 2026 start hybrid_residual_sees_dose seed 0 semisynth_b -> artifacts/logs/e5/train_world_model_model_hybrid_residual_sees_dose_seed_0_data-version_semisynth_b.log
+[e5_fill] Fri Nov 13 23:00:25 UTC 2026 start hybrid_no_pk seed 0 semisynth_b -> artifacts/logs/e5/train_world_model_model_hybrid_no_pk_seed_0_data-version_semisynth_b.log
+[e5_fill] Sat Nov 14 05:45:22 UTC 2026 done
+== e5: 17/18 present
+  [ok     ] world_model hybrid_residual_sees_dose        seed 0
+  [ok     ] world_model hybrid_residual_sees_dose        seed 1
+  [ok     ] world_model hybrid_residual_sees_dose        seed 2
+  [ok     ] world_model hybrid_no_pk                     seed 0
+  [ok     ] world_model hybrid_no_pk                     seed 1
+  [ok     ] world_model hybrid_no_pk                     seed 2
+  [ok     ] world_model hybrid_residual_sees_dose        seed 0 (semisynth_a2)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 1 (semisynth_a2)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 2 (semisynth_a2)
+  [ok     ] world_model hybrid_no_pk                     seed 0 (semisynth_a2)
+  [ok     ] world_model hybrid_no_pk                     seed 1 (semisynth_a2)
+  [ok     ] world_model hybrid_no_pk                     seed 2 (semisynth_a2)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 0 (semisynth_b)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 1 (semisynth_b)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 2 (semisynth_b)
+  [ok     ] world_model hybrid_no_pk                     seed 0 (semisynth_b)
+  [MISSING] world_model hybrid_no_pk                     seed 1 (semisynth_b)
+  [ok     ] world_model hybrid_no_pk                     seed 2 (semisynth_b)

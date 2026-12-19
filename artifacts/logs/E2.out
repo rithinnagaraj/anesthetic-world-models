@@ -1,0 +1,9 @@
+nohup: ignoring input
+Input Notebook:  notebooks/E2_intervention_probes.ipynb
+Output Notebook: artifacts/runs/E2.ipynb
+Executing:   0%|          | 0/15 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   7%|▋         | 1/15 [00:00<00:08,  1.73cell/s]Executing:  20%|██        | 3/15 [00:04<00:20,  1.72s/cell]Executing:  33%|███▎      | 5/15 [00:07<00:14,  1.43s/cell][W1015 05:12:11.977491493 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 585105408 bytes (free: 113704960, total: 25337004032).
+[W1015 05:12:13.027587569 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 750780416 bytes (free: 4653056, total: 25337004032).
+[W1015 05:12:14.452015650 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 901775360 bytes (free: 294060032, total: 25337004032).
+Executing:  47%|████▋     | 7/15 [1:14:17<2:05:44, 943.10s/cell]Executing:  60%|██████    | 9/15 [1:14:52<59:25, 594.22s/cell]  Executing:  73%|███████▎  | 11/15 [1:14:55<25:46, 386.72s/cell]Executing:  87%|████████▋ | 13/15 [1:14:59<08:37, 258.52s/cell]Executing: 100%|██████████| 15/15 [1:15:06<00:00, 176.19s/cell]Executing: 100%|██████████| 15/15 [1:15:08<00:00, 300.60s/cell]

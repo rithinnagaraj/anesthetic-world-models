@@ -1,0 +1,26 @@
+[train_all] group=e5 shard=2/3: 6 missing job(s)
+[train_all] (1/6) python scripts/train_world_model.py --model hybrid_residual_sees_dose --seed 2 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_residual_sees_dose_seed_2.log
+[train_all] (2/6) python scripts/train_world_model.py --model hybrid_no_pk --seed 2 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_no_pk_seed_2.log
+[train_all] (3/6) python scripts/train_world_model.py --model hybrid_residual_sees_dose --seed 2 --data-version semisynth_a2 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_residual_sees_dose_seed_2_data-version_semisynth_a2.log
+[train_all] (4/6) python scripts/train_world_model.py --model hybrid_no_pk --seed 2 --data-version semisynth_a2 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_no_pk_seed_2_data-version_semisynth_a2.log
+[train_all] (5/6) python scripts/train_world_model.py --model hybrid_residual_sees_dose --seed 2 --data-version semisynth_b --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_residual_sees_dose_seed_2_data-version_semisynth_b.log
+[train_all] (6/6) python scripts/train_world_model.py --model hybrid_no_pk --seed 2 --data-version semisynth_b --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_no_pk_seed_2_data-version_semisynth_b.log
+== e5: 15/18 present
+  [ok     ] world_model hybrid_residual_sees_dose        seed 0
+  [ok     ] world_model hybrid_residual_sees_dose        seed 1
+  [ok     ] world_model hybrid_residual_sees_dose        seed 2
+  [ok     ] world_model hybrid_no_pk                     seed 0
+  [ok     ] world_model hybrid_no_pk                     seed 1
+  [ok     ] world_model hybrid_no_pk                     seed 2
+  [ok     ] world_model hybrid_residual_sees_dose        seed 0 (semisynth_a2)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 1 (semisynth_a2)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 2 (semisynth_a2)
+  [ok     ] world_model hybrid_no_pk                     seed 0 (semisynth_a2)
+  [ok     ] world_model hybrid_no_pk                     seed 1 (semisynth_a2)
+  [ok     ] world_model hybrid_no_pk                     seed 2 (semisynth_a2)
+  [MISSING] world_model hybrid_residual_sees_dose        seed 0 (semisynth_b)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 1 (semisynth_b)
+  [ok     ] world_model hybrid_residual_sees_dose        seed 2 (semisynth_b)
+  [MISSING] world_model hybrid_no_pk                     seed 0 (semisynth_b)
+  [MISSING] world_model hybrid_no_pk                     seed 1 (semisynth_b)
+  [ok     ] world_model hybrid_no_pk                     seed 2 (semisynth_b)

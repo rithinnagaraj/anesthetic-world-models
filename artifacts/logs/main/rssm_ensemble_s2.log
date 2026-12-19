@@ -1,0 +1,21 @@
+[train] rssm_ensemble seed 2: 4,601,950 params, 36972 windows, device cuda
+[train] {'step': 2000, 'val_openloop_nll': 0.9519192576408386, 'elapsed_s': 7651.0, 'grad_norm': 292.6593322753906, 'train_total': 8.933186531066895, 'train_nll': -4.352782249450684, 'train_kl': 6.1394195556640625}
+[train] {'step': 4000, 'val_openloop_nll': 0.8940237164497375, 'elapsed_s': 15341.1, 'grad_norm': 212.8998260498047, 'train_total': 6.042527675628662, 'train_nll': -4.5546488761901855, 'train_kl': 5.763154029846191}
+[train] {'step': 6000, 'val_openloop_nll': 0.871708869934082, 'elapsed_s': 22640.4, 'grad_norm': 143.71728515625, 'train_total': 3.008579730987549, 'train_nll': -4.636577129364014, 'train_kl': 5.238292694091797}
+[train] {'step': 8000, 'val_openloop_nll': 0.8968438506126404, 'elapsed_s': 29673.5, 'grad_norm': 200.3302764892578, 'train_total': 3.6477508544921875, 'train_nll': -4.771257400512695, 'train_kl': 5.500807285308838}
+[train] {'step': 10000, 'val_openloop_nll': 0.8613243699073792, 'elapsed_s': 36733.5, 'grad_norm': 111.25155639648438, 'train_total': 3.650397777557373, 'train_nll': -4.755776882171631, 'train_kl': 5.485856533050537}
+[train] {'step': 12000, 'val_openloop_nll': 0.8640145063400269, 'elapsed_s': 43784.1, 'grad_norm': 73.8095474243164, 'train_total': 1.9850387573242188, 'train_nll': -4.7902350425720215, 'train_kl': 5.187242031097412}
+[train] {'step': 14000, 'val_openloop_nll': 0.8409565091133118, 'elapsed_s': 50823.0, 'grad_norm': 103.93694305419922, 'train_total': 2.782315731048584, 'train_nll': -4.898987770080566, 'train_kl': 5.455451488494873}
+[train] {'step': 16000, 'val_openloop_nll': 0.8198104500770569, 'elapsed_s': 57920.1, 'grad_norm': 70.73944854736328, 'train_total': 0.6172881126403809, 'train_nll': -4.95305871963501, 'train_kl': 5.076516628265381}
+[train] {'step': 18000, 'val_openloop_nll': 0.8355751037597656, 'elapsed_s': 65017.7, 'grad_norm': 118.90670013427734, 'train_total': 1.1265921592712402, 'train_nll': -4.785560131072998, 'train_kl': 5.010878562927246}
+[train] {'step': 20000, 'val_openloop_nll': 0.8360933661460876, 'elapsed_s': 72052.9, 'grad_norm': 90.93852996826172, 'train_total': 1.911177158355713, 'train_nll': -4.828723430633545, 'train_kl': 5.210958957672119}
+[train] {'step': 22000, 'val_openloop_nll': 0.8333747386932373, 'elapsed_s': 79696.7, 'grad_norm': 100.23949432373047, 'train_total': 0.5054230690002441, 'train_nll': -4.8697099685668945, 'train_kl': 4.970794677734375}
+[train] {'step': 24000, 'val_openloop_nll': 0.8322752118110657, 'elapsed_s': 88301.9, 'grad_norm': 103.77046203613281, 'train_total': 2.527341365814209, 'train_nll': -4.530096530914307, 'train_kl': 5.035564422607422}
+[train] {'step': 26000, 'val_openloop_nll': 0.8443020582199097, 'elapsed_s': 96913.5, 'grad_norm': 86.24176788330078, 'train_total': 0.25906801223754883, 'train_nll': -4.759450435638428, 'train_kl': 4.8112640380859375}
+[train] {'step': 28000, 'val_openloop_nll': 0.8652631044387817, 'elapsed_s': 105528.0, 'grad_norm': 97.11237335205078, 'train_total': 2.045806884765625, 'train_nll': -4.8244500160217285, 'train_kl': 5.233611583709717}
+[train] {'step': 30000, 'val_openloop_nll': 0.8381683230400085, 'elapsed_s': 114037.3, 'grad_norm': 113.27120208740234, 'train_total': 0.19540023803710938, 'train_nll': -4.9839911460876465, 'train_kl': 5.0230712890625}
+[train] {'step': 32000, 'val_openloop_nll': 0.8669131994247437, 'elapsed_s': 120377.7, 'grad_norm': 45.53120040893555, 'train_total': 0.46816301345825195, 'train_nll': -4.968143463134766, 'train_kl': 5.061776161193848}
+[train] {'step': 34000, 'val_openloop_nll': 0.8566625118255615, 'elapsed_s': 126837.2, 'grad_norm': 42.95612335205078, 'train_total': 0.7815971374511719, 'train_nll': -4.6469292640686035, 'train_kl': 4.803248882293701}
+[train] {'step': 36000, 'val_openloop_nll': 0.8344432711601257, 'elapsed_s': 133243.5, 'grad_norm': 58.628326416015625, 'train_total': 0.1608562469482422, 'train_nll': -4.8593878746032715, 'train_kl': 4.89155912399292}
+[train] early stop at step 36000 (best 0.8198 at 16000)
+[saved] /home/artifacts/checkpoints/rssm_ensemble/460c1ee44c/seed2  best val open-loop NLL 0.8198

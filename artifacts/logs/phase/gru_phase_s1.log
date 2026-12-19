@@ -1,0 +1,21 @@
+[train] gru_phase seed 1: 474,822 params, 36972 windows, device cuda
+[train] {'step': 2000, 'val_openloop_nll': 1.124287486076355, 'elapsed_s': 512.0, 'grad_norm': 7.579623699188232, 'train_total': -0.21403589844703674, 'train_nll': -0.21403589844703674, 'train_p_ss': 0.05000000074505806}
+[train] {'step': 4000, 'val_openloop_nll': 1.2370115518569946, 'elapsed_s': 1023.7, 'grad_norm': 7.83557653427124, 'train_total': -0.37863215804100037, 'train_nll': -0.37863215804100037, 'train_p_ss': 0.10000000149011612}
+[train] {'step': 6000, 'val_openloop_nll': 1.026072382926941, 'elapsed_s': 1533.1, 'grad_norm': 5.299777984619141, 'train_total': -0.04539604112505913, 'train_nll': -0.04539604112505913, 'train_p_ss': 0.15000000596046448}
+[train] {'step': 8000, 'val_openloop_nll': 1.0390548706054688, 'elapsed_s': 2041.7, 'grad_norm': 6.601772785186768, 'train_total': -0.2574564218521118, 'train_nll': -0.2574564218521118, 'train_p_ss': 0.20000000298023224}
+[train] {'step': 10000, 'val_openloop_nll': 0.9528040885925293, 'elapsed_s': 2551.4, 'grad_norm': 4.591011047363281, 'train_total': 0.01867274008691311, 'train_nll': 0.01867274008691311, 'train_p_ss': 0.25}
+[train] {'step': 12000, 'val_openloop_nll': 0.9979966878890991, 'elapsed_s': 3060.5, 'grad_norm': 6.933540344238281, 'train_total': 0.270244836807251, 'train_nll': 0.270244836807251, 'train_p_ss': 0.30000001192092896}
+[train] {'step': 14000, 'val_openloop_nll': 0.9825567603111267, 'elapsed_s': 3569.6, 'grad_norm': 9.915811538696289, 'train_total': 0.3554677665233612, 'train_nll': 0.3554677665233612, 'train_p_ss': 0.3499999940395355}
+[train] {'step': 16000, 'val_openloop_nll': 0.9363885521888733, 'elapsed_s': 4081.9, 'grad_norm': 5.62506628036499, 'train_total': 0.42988818883895874, 'train_nll': 0.42988818883895874, 'train_p_ss': 0.4000000059604645}
+[train] {'step': 18000, 'val_openloop_nll': 1.0366427898406982, 'elapsed_s': 4595.9, 'grad_norm': 2.767951250076294, 'train_total': 0.2754136323928833, 'train_nll': 0.2754136323928833, 'train_p_ss': 0.44999998807907104}
+[train] {'step': 20000, 'val_openloop_nll': 1.003136157989502, 'elapsed_s': 5106.1, 'grad_norm': 2.8423244953155518, 'train_total': 0.5484042167663574, 'train_nll': 0.5484042167663574, 'train_p_ss': 0.5}
+[train] {'step': 22000, 'val_openloop_nll': 1.047955870628357, 'elapsed_s': 5616.0, 'grad_norm': 9.055527687072754, 'train_total': 0.19018720090389252, 'train_nll': 0.19018720090389252, 'train_p_ss': 0.5}
+[train] {'step': 24000, 'val_openloop_nll': 0.9918513298034668, 'elapsed_s': 6125.4, 'grad_norm': 5.131796836853027, 'train_total': 0.5633155107498169, 'train_nll': 0.5633155107498169, 'train_p_ss': 0.5}
+[train] {'step': 26000, 'val_openloop_nll': 1.1553879976272583, 'elapsed_s': 6633.8, 'grad_norm': 3.8505895137786865, 'train_total': 0.6032419204711914, 'train_nll': 0.6032419204711914, 'train_p_ss': 0.5}
+[train] {'step': 28000, 'val_openloop_nll': 0.9711858630180359, 'elapsed_s': 7142.6, 'grad_norm': 2.145805597305298, 'train_total': 0.5288166999816895, 'train_nll': 0.5288166999816895, 'train_p_ss': 0.5}
+[train] {'step': 30000, 'val_openloop_nll': 1.0751417875289917, 'elapsed_s': 7650.2, 'grad_norm': 3.6664323806762695, 'train_total': 0.15400899946689606, 'train_nll': 0.15400899946689606, 'train_p_ss': 0.5}
+[train] {'step': 32000, 'val_openloop_nll': 0.9843888878822327, 'elapsed_s': 8159.2, 'grad_norm': 4.682189464569092, 'train_total': 0.49502652883529663, 'train_nll': 0.49502652883529663, 'train_p_ss': 0.5}
+[train] {'step': 34000, 'val_openloop_nll': 1.0452868938446045, 'elapsed_s': 8674.3, 'grad_norm': 3.6439759731292725, 'train_total': 0.28268569707870483, 'train_nll': 0.28268569707870483, 'train_p_ss': 0.5}
+[train] {'step': 36000, 'val_openloop_nll': 1.0331523418426514, 'elapsed_s': 9191.2, 'grad_norm': 5.521799564361572, 'train_total': 0.3239051103591919, 'train_nll': 0.3239051103591919, 'train_p_ss': 0.5}
+[train] early stop at step 36000 (best 0.9364 at 16000)
+[saved] /home/rithin_nagaraj/vitaldb-wm/artifacts/checkpoints/gru_phase/3be5f98367/seed1  best val open-loop NLL 0.9364

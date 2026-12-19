@@ -12,3 +12,12 @@ wandb/
 .claude/
 *.tar.gz
 *.zip
+
+# artifacts/ and data/ are ignored above. These are force-added so the published
+# record includes the executed notebooks, logs, figures and small result tables:
+#   artifacts/runs/*.ipynb, artifacts/logs/**, artifacts/figures/**,
+#   artifacts/results/** (text tables and parquet files under 10 MB),
+#   data/processed/{qc_report.md,cohort_flow.csv,excluded_cases.csv,manifest.json,
+#                   norm_stats.json,cohort.parquet,probe_states.parquet,anchors_e1.parquet}
+# Model checkpoints, the large response/openloop parquet files, raw downloads and the
+# semi-synthetic datasets stay out: they are too large for git and are rebuildable.

@@ -1,0 +1,30 @@
+[phase2] split=test, 500 starts from 222 cases, horizon 180
+[phase2] 36 policies loaded (4 s)
+[phase2] true rollouts with a2 histories done (655 s)
+[phase2] true rollouts with b histories done (1327 s)
+[phase2] imagined returns done (1556 s)
+E6 phase 2 (confounded world models give worse true dosing): SUPPORTED | 3/3 black-box families worse in truth when trained on a2 | gru: b - a2 50.185 [41.910, 58.106] (a2 -99.866, b -49.681); transformer: b - a2 10.308 [8.471, 12.414] (a2 -62.399, b -52.091); rssm: b - a2 13.003 [10.785, 15.283] (a2 -66.041, b -53.037); hybrid: b - a2 35.485 [20.618, 53.986] (a2 -88.169, b -52.685); hybrid_residual_sees_dose: b - a2 2.422 [1.750, 3.284] (a2 -53.548, b -51.126); hybrid_no_pk: b - a2 0.069 [-1.526, 1.712] (a2 -60.843, b -60.774)
+[robustness: arm-b histories]
+E6 phase 2 (confounded world models give worse true dosing): SUPPORTED | 3/3 black-box families worse in truth when trained on a2 | gru: b - a2 49.553 [41.233, 57.760] (a2 -102.208, b -52.655); transformer: b - a2 11.893 [9.645, 14.479] (a2 -66.497, b -54.604); rssm: b - a2 14.452 [11.980, 17.058] (a2 -70.095, b -55.643); hybrid: b - a2 40.546 [24.736, 60.701] (a2 -95.484, b -54.938); hybrid_residual_sees_dose: b - a2 3.927 [2.786, 5.457] (a2 -57.503, b -53.576); hybrid_no_pk: b - a2 1.898 [-0.115, 4.257] (a2 -64.740, b -62.841)
+                   family      arm  return  return_observed  imagined_return  optimism  frac_bis_out  frac_map_low  mean_bis  mean_map  mean_prop  mean_remi
+                      gru       a2 -99.866         -108.095      -115.959000    -7.864         0.589         0.123    61.842    79.785      6.912      0.103
+                      gru        b -49.681          -56.547      -138.863998   -82.318         0.105         0.173    51.365    77.429     13.831      0.007
+                   hybrid       a2 -88.169          -94.944       -77.882004    17.061         0.211         0.189    56.461    76.370      9.428      0.121
+                   hybrid        b -52.685          -61.651       -89.308998   -27.658         0.205         0.164    56.916    78.071     10.798      0.016
+             hybrid_no_pk       a2 -60.843          -70.472       -60.860001     9.612         0.316         0.163    57.861    78.478     10.296      0.018
+             hybrid_no_pk        b -60.774          -69.761       -68.872002     0.889         0.307         0.163    57.267    78.232     10.657      0.019
+hybrid_residual_sees_dose       a2 -53.548          -62.454       -77.893997   -15.441         0.199         0.165    57.120    78.088     10.913      0.001
+hybrid_residual_sees_dose        b -51.126          -59.373       -88.102997   -28.730         0.174         0.165    56.316    77.939     11.075      0.015
+                     rssm       a2 -66.041          -77.192       -86.043999    -8.852         0.431         0.161    59.275    78.359      9.519      0.017
+                     rssm        b -53.037          -61.331       -78.969002   -17.638         0.200         0.166    56.050    77.798     11.206      0.013
+              transformer       a2 -62.399          -71.437       -70.403000     1.034         0.242         0.163    55.918    78.436      9.818      0.086
+              transformer        b -52.091          -60.459       -75.370003   -14.912         0.168         0.167    56.557    77.983     10.868      0.018
+                clinician recorded -80.088          -88.102              NaN       NaN         0.324         0.167    55.037    78.331      8.307      0.172
+                   family  optimism_a2  optimism_b  a2_minus_b     lo     hi
+                      gru       -7.864     -82.318      74.454 63.082 85.598
+              transformer        1.034     -14.912      15.946 11.812 19.943
+                     rssm       -8.852     -17.638       8.786  2.041 15.344
+                   hybrid       17.061     -27.658      44.719 29.097 63.308
+hybrid_residual_sees_dose      -15.441     -28.730      13.290  8.893 17.504
+             hybrid_no_pk        9.612       0.889       8.723  2.844 14.604
+[phase2] done in 1562 s -> /home/rithin_nagaraj/vitaldb-wm/artifacts/results/E6_phase2_final

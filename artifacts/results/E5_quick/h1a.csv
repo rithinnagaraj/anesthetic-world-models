@@ -1,0 +1,4 @@
+model,seed,rmse_bis_5min,svr
+hybrid_no_pk_quick,0,14.598902171289241,0.0
+hybrid_residual_sees_dose_quick,0,18.53129953391238,0.0
+rssm_quick,0,15.06588182112145,0.0

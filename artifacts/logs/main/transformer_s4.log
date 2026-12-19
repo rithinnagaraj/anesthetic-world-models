@@ -1,0 +1,28 @@
+[train] transformer seed 4: 862,150 params, 9247 windows, device cuda
+[W1012 20:49:01.007963901 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 448790528 bytes (free: 193921024, total: 25337004032).
+[W1012 20:49:09.664065434 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 535756800, total: 25337004032).
+[W1012 20:49:15.493183361 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 671088640 bytes (free: 558825472, total: 25337004032).
+[train] {'step': 2000, 'val_openloop_nll': 1.1393214464187622, 'elapsed_s': 272.2, 'grad_norm': 3.435685873031616, 'train_total': -0.30612120032310486, 'train_nll': -0.30612120032310486}
+[train] {'step': 4000, 'val_openloop_nll': 1.0119304656982422, 'elapsed_s': 546.6, 'grad_norm': 5.202053070068359, 'train_total': -0.32696402072906494, 'train_nll': -0.32696402072906494}
+[train] {'step': 6000, 'val_openloop_nll': 1.0156161785125732, 'elapsed_s': 821.9, 'grad_norm': 4.839832782745361, 'train_total': -0.6128582954406738, 'train_nll': -0.6128582954406738}
+[train] {'step': 8000, 'val_openloop_nll': 0.9848513007164001, 'elapsed_s': 1096.1, 'grad_norm': 3.382967948913574, 'train_total': -0.5535814166069031, 'train_nll': -0.5535814166069031}
+[train] {'step': 10000, 'val_openloop_nll': 1.0189495086669922, 'elapsed_s': 1371.4, 'grad_norm': 3.4690589904785156, 'train_total': -0.587731122970581, 'train_nll': -0.587731122970581}
+[train] {'step': 12000, 'val_openloop_nll': 0.9723051190376282, 'elapsed_s': 1646.9, 'grad_norm': 2.9943833351135254, 'train_total': -0.7932003736495972, 'train_nll': -0.7932003736495972}
+[train] {'step': 14000, 'val_openloop_nll': 0.9379988312721252, 'elapsed_s': 1922.4, 'grad_norm': 2.4424033164978027, 'train_total': -0.9653708934783936, 'train_nll': -0.9653708934783936}
+[train] {'step': 16000, 'val_openloop_nll': 0.9838258624076843, 'elapsed_s': 2197.0, 'grad_norm': 3.126333236694336, 'train_total': -0.7537198662757874, 'train_nll': -0.7537198662757874}
+[train] {'step': 18000, 'val_openloop_nll': 1.0109196901321411, 'elapsed_s': 2472.5, 'grad_norm': 2.946753740310669, 'train_total': -0.7762512564659119, 'train_nll': -0.7762512564659119}
+[train] {'step': 20000, 'val_openloop_nll': 0.9671894311904907, 'elapsed_s': 2746.9, 'grad_norm': 2.5926103591918945, 'train_total': -0.8373931050300598, 'train_nll': -0.8373931050300598}
+[train] {'step': 22000, 'val_openloop_nll': 0.963982105255127, 'elapsed_s': 3020.1, 'grad_norm': 4.415014743804932, 'train_total': -0.9597603678703308, 'train_nll': -0.9597603678703308}
+[train] {'step': 24000, 'val_openloop_nll': 0.9307032227516174, 'elapsed_s': 3294.8, 'grad_norm': 8.996636390686035, 'train_total': -0.8347358107566833, 'train_nll': -0.8347358107566833}
+[train] {'step': 26000, 'val_openloop_nll': 0.9434136748313904, 'elapsed_s': 3570.7, 'grad_norm': 6.1939520835876465, 'train_total': -1.0076806545257568, 'train_nll': -1.0076806545257568}
+[train] {'step': 28000, 'val_openloop_nll': 0.964736819267273, 'elapsed_s': 3846.5, 'grad_norm': 1.3544418811798096, 'train_total': -0.8808850049972534, 'train_nll': -0.8808850049972534}
+[train] {'step': 30000, 'val_openloop_nll': 0.9611168503761292, 'elapsed_s': 4120.4, 'grad_norm': 3.1827080249786377, 'train_total': -1.0573086738586426, 'train_nll': -1.0573086738586426}
+[train] {'step': 32000, 'val_openloop_nll': 0.9910674095153809, 'elapsed_s': 4395.9, 'grad_norm': 1.6903573274612427, 'train_total': -1.0387684106826782, 'train_nll': -1.0387684106826782}
+[train] {'step': 34000, 'val_openloop_nll': 0.9970561265945435, 'elapsed_s': 4668.4, 'grad_norm': 1.999218225479126, 'train_total': -1.1574701070785522, 'train_nll': -1.1574701070785522}
+[train] {'step': 36000, 'val_openloop_nll': 0.9773558378219604, 'elapsed_s': 4943.9, 'grad_norm': 2.884984254837036, 'train_total': -1.0544461011886597, 'train_nll': -1.0544461011886597}
+[train] {'step': 38000, 'val_openloop_nll': 0.9314745664596558, 'elapsed_s': 5219.7, 'grad_norm': 2.598226547241211, 'train_total': -1.1351032257080078, 'train_nll': -1.1351032257080078}
+[train] {'step': 40000, 'val_openloop_nll': 0.959798276424408, 'elapsed_s': 5489.5, 'grad_norm': 4.278021812438965, 'train_total': -1.160680890083313, 'train_nll': -1.160680890083313}
+[train] {'step': 42000, 'val_openloop_nll': 0.9669423699378967, 'elapsed_s': 5763.1, 'grad_norm': 4.9669013023376465, 'train_total': -1.16708242893219, 'train_nll': -1.16708242893219}
+[train] {'step': 44000, 'val_openloop_nll': 0.9766457676887512, 'elapsed_s': 6038.3, 'grad_norm': 1.810205101966858, 'train_total': -1.1476637125015259, 'train_nll': -1.1476637125015259}
+[train] early stop at step 44000 (best 0.9307 at 24000)
+[saved] /home/artifacts/checkpoints/transformer/738ff7844f/seed4  best val open-loop NLL 0.9307

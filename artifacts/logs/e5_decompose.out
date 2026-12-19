@@ -1,0 +1,32 @@
+[a2] hybrid_residual_sees_dose seed 0 done (66 s)
+[a2] hybrid_residual_sees_dose seed 1 done (80 s)
+[a2] hybrid_residual_sees_dose seed 2 done (94 s)
+[a2] hybrid_no_pk seed 0 done (106 s)
+[a2] hybrid_no_pk seed 1 done (118 s)
+[a2] hybrid_no_pk seed 2 done (130 s)
+[a2] hybrid seed 0 done (144 s)
+[a2] hybrid seed 1 done (158 s)
+[a2] hybrid seed 2 done (170 s)
+[b] hybrid_residual_sees_dose seed 0 done (235 s)
+[b] hybrid_residual_sees_dose seed 1 done (250 s)
+[b] hybrid_residual_sees_dose seed 2 done (264 s)
+[b] hybrid_no_pk seed 0 done (276 s)
+[b] hybrid_no_pk seed 1 done (288 s)
+[b] hybrid_no_pk seed 2 done (300 s)
+[b] hybrid seed 0 done (315 s)
+[b] hybrid seed 1 done (329 s)
+[b] hybrid seed 2 done (344 s)
+arm                     model         drug    n  ratio_total  ratio_total_lo  ratio_total_hi  ratio_pd  ratio_pd_lo  ratio_pd_hi  ratio_res  ratio_res_lo  ratio_res_hi
+ a2                    hybrid     propofol 7128        0.972           0.932           1.014     0.972        0.932        1.014      0.000         0.000         0.000
+ a2                    hybrid remifentanil 3984        0.883           0.801           1.000     0.883        0.801        1.000      0.000         0.000         0.000
+ a2              hybrid_no_pk     propofol 7128        0.666           0.627           0.700     0.000        0.000        0.000      0.666         0.627         0.700
+ a2              hybrid_no_pk remifentanil 3984       -0.272          -0.356          -0.191     0.000        0.000        0.000     -0.272        -0.356        -0.191
+ a2 hybrid_residual_sees_dose     propofol 7128        1.005           0.956           1.057     1.003        0.948        1.056      0.037         0.034         0.041
+ a2 hybrid_residual_sees_dose remifentanil 3984       -0.042          -0.110           0.018     0.831        0.743        0.933     -0.853        -0.998        -0.737
+  b                    hybrid     propofol 7353        1.152           1.098           1.205     1.152        1.098        1.205      0.000         0.000         0.000
+  b                    hybrid remifentanil 4287        0.898           0.806           1.050     0.898        0.806        1.050      0.000         0.000         0.000
+  b              hybrid_no_pk     propofol 7353        0.678           0.639           0.723     0.000        0.000        0.000      0.678         0.639         0.723
+  b              hybrid_no_pk remifentanil 4287        0.706           0.640           0.788     0.000        0.000        0.000      0.706         0.640         0.788
+  b hybrid_residual_sees_dose     propofol 7353        1.095           1.041           1.141     1.172        1.119        1.226     -0.068        -0.074        -0.062
+  b hybrid_residual_sees_dose remifentanil 4287        0.895           0.798           1.027     0.972        0.864        1.090     -0.055        -0.061        -0.049
+[e5_decompose] done in 389 s -> /home/rithin_nagaraj/vitaldb-wm/artifacts/results/E5_decomposition

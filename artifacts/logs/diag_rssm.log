@@ -1,0 +1,13 @@
+nohup: ignoring input
+device cuda; loading training cases ...
+world model       ms/update  50k upd (h)  20k upd (h)  10k upd (h)
+  [rssm] update=0  eval_return=-47.862  eval_mean_prop=0.364  eval_mean_remi=0.602  eval_mean_bis=39.470
+  [rssm] update=500  eval_return=-13.305  eval_mean_prop=0.067  eval_mean_remi=0.002  eval_mean_bis=44.792  imag_return=-15.424  entropy=-9.474
+  [rssm] update=1000  eval_return=-13.354  eval_mean_prop=0.071  eval_mean_remi=0.001  eval_mean_bis=44.539  imag_return=-17.384  entropy=-11.310
+  [rssm] update=1500  eval_return=-13.214  eval_mean_prop=0.069  eval_mean_remi=0.000  eval_mean_bis=44.657  imag_return=-14.821  entropy=-11.998
+  [rssm] update=2000  eval_return=-13.265  eval_mean_prop=0.071  eval_mean_remi=0.000  eval_mean_bis=44.539  imag_return=-17.618  entropy=-12.776
+  [rssm] update=2500  eval_return=-13.160  eval_mean_prop=0.067  eval_mean_remi=0.000  eval_mean_bis=44.705  imag_return=-15.149  entropy=-13.124
+  [rssm] update=3000  eval_return=-13.208  eval_mean_prop=0.070  eval_mean_remi=0.000  eval_mean_bis=44.546  imag_return=-17.213  entropy=-13.517
+  [rssm] update=3500  eval_return=-13.204  eval_mean_prop=0.069  eval_mean_remi=0.000  eval_mean_bis=44.587  imag_return=-17.458  entropy=-13.917
+  [rssm] update=4000  eval_return=-13.163  eval_mean_prop=0.068  eval_mean_remi=0.000  eval_mean_bis=44.665  imag_return=-16.304  entropy=-13.804
+rssm                  395.9          5.5          2.2          1.1

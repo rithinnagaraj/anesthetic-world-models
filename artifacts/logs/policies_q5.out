@@ -1,0 +1,35 @@
+nohup: ignoring input
+[train_all] group=policies shard=5/6: 4 missing job(s)
+[train_all] (1/4) python scripts/train_policy.py --world-model transformer --seed 2 --device cuda  -> artifacts/logs/policies/train_policy_world-model_transformer_seed_2.log
+[train_all] FAILED: python scripts/train_policy.py --world-model transformer --seed 2 --device cuda (see artifacts/logs/policies/train_policy_world-model_transformer_seed_2.log)
+[train_all] (2/4) python scripts/train_policy.py --world-model rssm_ensemble --seed 2 --device cuda  -> artifacts/logs/policies/train_policy_world-model_rssm_ensemble_seed_2.log
+[train_all] (3/4) python scripts/train_policy.py --world-model pkpd --seed 2 --device cuda  -> artifacts/logs/policies/train_policy_world-model_pkpd_seed_2.log
+[train_all] (4/4) python scripts/train_policy.py --world-model rssm_ensemble --seed 2 --mopo-beta 1.0 --device cuda  -> artifacts/logs/policies/train_policy_world-model_rssm_ensemble_seed_2_mopo-beta_1.0.log
+== policies: 17/27 present
+  [ok     ] policy      gru                              seed 0
+  [ok     ] policy      gru                              seed 1
+  [ok     ] policy      gru                              seed 2
+  [ok     ] policy      transformer                      seed 0
+  [MISSING] policy      transformer                      seed 1
+  [MISSING] policy      transformer                      seed 2
+  [MISSING] policy      rssm                             seed 0
+  [ok     ] policy      rssm                             seed 1
+  [ok     ] policy      rssm                             seed 2
+  [ok     ] policy      rssm_ensemble                    seed 0
+  [ok     ] policy      rssm_ensemble                    seed 1
+  [ok     ] policy      rssm_ensemble                    seed 2
+  [MISSING] policy      hybrid                           seed 0
+  [ok     ] policy      hybrid                           seed 1
+  [ok     ] policy      hybrid                           seed 2
+  [MISSING] policy      pkpd                             seed 0
+  [ok     ] policy      pkpd                             seed 1
+  [ok     ] policy      pkpd                             seed 2
+  [MISSING] policy      rssm_ensemble                    seed 0 mopo=0.5
+  [ok     ] policy      rssm_ensemble                    seed 1 mopo=0.5
+  [ok     ] policy      rssm_ensemble                    seed 2 mopo=0.5
+  [MISSING] policy      rssm_ensemble                    seed 0 mopo=1
+  [ok     ] policy      rssm_ensemble                    seed 1 mopo=1
+  [ok     ] policy      rssm_ensemble                    seed 2 mopo=1
+  [MISSING] policy      rssm_ensemble                    seed 0 mopo=2
+  [MISSING] policy      rssm_ensemble                    seed 1 mopo=2
+  [MISSING] policy      rssm_ensemble                    seed 2 mopo=2

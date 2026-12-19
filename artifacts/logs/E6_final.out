@@ -1,0 +1,7 @@
+Input Notebook:  notebooks/E6_semisynthetic_oracle.ipynb
+Output Notebook: artifacts/runs/E6_final.ipynb
+/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+Executing:   0%|          | 0/12 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   8%|▊         | 1/12 [00:00<00:09,  1.20cell/s]Executing:  33%|███▎      | 4/12 [00:04<00:09,  1.21s/cell]Executing:  50%|█████     | 6/12 [00:11<00:12,  2.10s/cell]Executing:  67%|██████▋   | 8/12 [14:15:58<10:56:44, 9851.21s/cell]Executing:  83%|████████▎ | 10/12 [14:16:23<3:32:15, 6367.86s/cell]Executing: 100%|██████████| 12/12 [14:17:00<00:00, 4235.23s/cell]  Executing: 100%|██████████| 12/12 [14:17:02<00:00, 4285.18s/cell]

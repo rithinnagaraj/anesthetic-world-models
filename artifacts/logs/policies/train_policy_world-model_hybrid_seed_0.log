@@ -1,0 +1,35 @@
+[W1027 09:57:45.385827487 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 136314880 bytes (free: 3866624, total: 23745396736).
+[W1027 09:57:45.390151125 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 136314880 bytes (free: 5963776, total: 23745396736).
+Traceback (most recent call last):
+  File "/home/rithin_nagaraj/vitaldb-wm/scripts/train_policy.py", line 49, in <module>
+    main()
+  File "/home/rithin_nagaraj/vitaldb-wm/scripts/train_policy.py", line 43, in main
+    get_or_train_policy(wm, args.wm_seed, args.seed, args.mopo_beta, quick=args.quick, allow_train=True,
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/policy.py", line 364, in get_or_train_policy
+    actor, metrics = train_policy(world_model, seed=seed, cfg=pcfg, reward_cfg=rcfg, data_version=data_version,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/policy.py", line 269, in train_policy
+    pool = observe_batch(world_model, batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/policy.py", line 152, in observe_batch
+    parts.append(world_model.observe(batch["obs"][sl], batch["mask"][sl], batch["act"][sl], ctx,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/models.py", line 530, in observe
+    z, _ = self.encode_z(ctx)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/models.py", line 451, in encode_z
+    out, _ = self.z_enc(x)
+             ^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/rnn.py", line 1440, in forward
+    result = _VF.gru(
+             ^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 22.11 GiB of which 5.69 MiB is free. Process 1991 has 16.48 GiB memory in use. Process 2226 has 1.27 GiB memory in use. Process 2211 has 2.40 GiB memory in use. Process 2343 has 778.00 MiB memory in use. Process 2381 has 622.00 MiB memory in use. Including non-PyTorch memory, this process has 564.00 MiB memory in use. Of the allocated memory 185.33 MiB is allocated by PyTorch, and 146.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

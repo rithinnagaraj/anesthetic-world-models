@@ -1,0 +1,36 @@
+[rest tp] 15:58:05 start transformer s0 semisynth_a2 (try 1)
+[rest tp] 16:28:06 FAILED
+[rest tp] 16:33:06 start transformer s0 semisynth_a2 (try 2)
+[rest tp] 19:46:13 FAILED
+[rest tp] 19:51:13 start transformer s0 semisynth_a2 (try 3)
+[rest tp] 19:55:13 FAILED
+[rest tp] 20:00:13 start transformer s1 semisynth_a2 (try 1)
+[rest tp] 20:05:32 FAILED
+[rest tp] 20:10:32 start transformer s1 semisynth_a2 (try 2)
+[rest tp] 20:14:32 FAILED
+[rest tp] 20:19:32 start transformer s1 semisynth_a2 (try 3)
+[rest tp] 20:23:32 FAILED
+[rest tp] 20:28:32 start transformer s2 semisynth_a2 (try 1)
+[rest tp] 20:32:32 FAILED
+[rest tp] 20:37:32 start transformer s2 semisynth_a2 (try 2)
+[rest tp] 20:41:32 FAILED
+[rest tp] 20:46:32 start transformer s2 semisynth_a2 (try 3)
+[rest tp] 20:50:32 FAILED
+[rest tp] 20:55:32 start transformer s0 semisynth_b (try 1)
+[rest tp] 20:59:32 FAILED
+[rest tp] 21:04:32 start transformer s0 semisynth_b (try 2)
+[rest tp] 21:08:32 FAILED
+[rest tp] 21:13:32 start transformer s0 semisynth_b (try 3)
+[rest tp] 21:17:32 FAILED
+[rest tp] 21:22:32 start transformer s1 semisynth_b (try 1)
+[rest tp] 21:26:32 FAILED
+[rest tp] 21:31:32 start transformer s1 semisynth_b (try 2)
+[rest tp] 21:35:32 FAILED
+[rest tp] 21:40:32 start transformer s1 semisynth_b (try 3)
+[rest tp] 21:44:32 FAILED
+[rest tp] 21:49:32 start transformer s2 semisynth_b (try 1)
+[rest tp] 21:53:32 FAILED
+[rest tp] 21:58:32 start transformer s2 semisynth_b (try 2)
+[rest tp] 22:02:32 FAILED
+[rest tp] 22:07:32 start transformer s2 semisynth_b (try 3)
+[rest tp] 23:33:22 done

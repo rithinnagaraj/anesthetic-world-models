@@ -1,0 +1,14 @@
+step,n_cases,n_subjects
+all_cases,6388,6090
+general_anesthesia,6043,5783
+anesthesia_ge_60min,5931,5679
+phase_markers_present,5884,5639
+covariates_present,5884,5639
+required_tracks_present,3177,3106
+after_download_failed,3177,3106
+after_recording_too_short,3101,3034
+after_missing_signal,3092,3026
+after_no_valid_map,3092,3026
+after_volatile_agent,2395,2354
+after_drug_infusion_too_short,2362,2322
+after_bis_mostly_invalid,2337,2297

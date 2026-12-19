@@ -1,0 +1,61 @@
+[train] transformer_phase seed 2: 862,662 params, 9247 windows, device cuda
+[W1023 01:35:08.068903939 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 297795584 bytes (free: 191102976, total: 23745396736).
+[W1023 01:35:10.791747419 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 339738624 bytes (free: 54788096, total: 23745396736).
+[W1023 01:35:11.346648944 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 373293056 bytes (free: 56885248, total: 23745396736).
+[W1023 01:35:13.829003565 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 402653184 bytes (free: 96731136, total: 23745396736).
+[W1023 01:35:14.977522326 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 423624704 bytes (free: 121896960, total: 23745396736).
+[W1023 01:35:15.199836628 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 444596224 bytes (free: 115605504, total: 23745396736).
+[W1023 01:35:16.229778567 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 461373440 bytes (free: 251920384, total: 23745396736).
+[W1023 01:35:17.028619254 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 473956352 bytes (free: 417595392, total: 23745396736).
+[W1023 01:35:18.868437165 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 486539264 bytes (free: 304349184, total: 23745396736).
+[W1023 01:35:19.744357411 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 499122176 bytes (free: 291766272, total: 23745396736).
+[W1023 01:35:20.631103058 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 511705088 bytes (free: 174325760, total: 23745396736).
+[W1023 01:35:20.266848663 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 520093696 bytes (free: 201588736, total: 23745396736).
+[W1023 01:35:21.912338854 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 522190848 bytes (free: 128188416, total: 23745396736).
+[W1023 01:35:21.265161383 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 532676608 bytes (free: 117702656, total: 23745396736).
+[W1023 01:35:22.933291394 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 191102976, total: 23745396736).
+[W1023 01:35:23.646678402 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 360972288, total: 23745396736).
+[W1023 01:35:23.391462690 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 580911104 bytes (free: 31719424, total: 23745396736).
+[W1023 01:35:24.794591542 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 589299712 bytes (free: 77856768, total: 23745396736).
+[W1023 01:35:24.192413124 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 597688320 bytes (free: 574881792, total: 23745396736).
+[W1023 01:35:25.569410868 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 606076928 bytes (free: 558104576, total: 23745396736).
+[W1023 01:35:25.968308180 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 616562688 bytes (free: 490995712, total: 23745396736).
+[W1023 01:35:25.392394857 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 624951296 bytes (free: 423886848, total: 23745396736).
+[W1023 01:35:26.799953854 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 633339904 bytes (free: 388235264, total: 23745396736).
+[W1023 01:35:26.210058923 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 643825664 bytes (free: 52690944, total: 23745396736).
+[W1023 01:35:27.620187467 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 652214272 bytes (free: 12845056, total: 23745396736).
+[W1023 01:35:27.027558634 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 662700032 bytes (free: 639893504, total: 23745396736).
+[W1023 01:35:27.464903150 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 671088640 bytes (free: 581173248, total: 23745396736).
+[W1023 01:35:28.879539149 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 679477248 bytes (free: 545521664, total: 23745396736).
+[W1023 01:35:28.316769121 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 689963008 bytes (free: 402915328, total: 23745396736).
+[W1023 01:35:29.708325952 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 700448768 bytes (free: 381943808, total: 23745396736).
+[W1023 01:35:29.122099118 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 708837376 bytes (free: 350486528, total: 23745396736).
+[W1023 01:35:30.544623697 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 719323136 bytes (free: 325320704, total: 23745396736).
+[W1023 01:35:30.987062875 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 727711744 bytes (free: 293863424, total: 23745396736).
+[W1023 01:35:30.462401355 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 738197504 bytes (free: 157548544, total: 23745396736).
+[train] {'step': 2000, 'val_openloop_nll': 0.9848862290382385, 'elapsed_s': 207.1, 'grad_norm': 2.3258988857269287, 'train_total': -0.04047715663909912, 'train_nll': -0.04047715663909912}
+[train] {'step': 4000, 'val_openloop_nll': 1.0275874137878418, 'elapsed_s': 409.4, 'grad_norm': 2.222191333770752, 'train_total': -0.5065754652023315, 'train_nll': -0.5065754652023315}
+[train] {'step': 6000, 'val_openloop_nll': 0.9807473421096802, 'elapsed_s': 611.6, 'grad_norm': 2.0745723247528076, 'train_total': -0.4100394546985626, 'train_nll': -0.4100394546985626}
+[train] {'step': 8000, 'val_openloop_nll': 0.8945813179016113, 'elapsed_s': 814.1, 'grad_norm': 1.9752423763275146, 'train_total': -0.7513487339019775, 'train_nll': -0.7513487339019775}
+[train] {'step': 10000, 'val_openloop_nll': 0.9501185417175293, 'elapsed_s': 1016.5, 'grad_norm': 1.89657461643219, 'train_total': -0.6096355319023132, 'train_nll': -0.6096355319023132}
+[train] {'step': 12000, 'val_openloop_nll': 0.9090114831924438, 'elapsed_s': 1219.1, 'grad_norm': 4.9565510749816895, 'train_total': -0.7461698651313782, 'train_nll': -0.7461698651313782}
+[train] {'step': 14000, 'val_openloop_nll': 0.9224671721458435, 'elapsed_s': 1421.2, 'grad_norm': 2.8479135036468506, 'train_total': -0.9442304968833923, 'train_nll': -0.9442304968833923}
+[train] {'step': 16000, 'val_openloop_nll': 0.9571254253387451, 'elapsed_s': 1623.9, 'grad_norm': 2.050615072250366, 'train_total': -0.8281562328338623, 'train_nll': -0.8281562328338623}
+[train] {'step': 18000, 'val_openloop_nll': 0.9025585055351257, 'elapsed_s': 1826.4, 'grad_norm': 3.6857504844665527, 'train_total': -0.8185826539993286, 'train_nll': -0.8185826539993286}
+[train] {'step': 20000, 'val_openloop_nll': 0.9030519127845764, 'elapsed_s': 2029.5, 'grad_norm': 2.749446153640747, 'train_total': -0.8372659683227539, 'train_nll': -0.8372659683227539}
+[train] {'step': 22000, 'val_openloop_nll': 0.8847280144691467, 'elapsed_s': 2232.2, 'grad_norm': 6.076169013977051, 'train_total': -1.036910891532898, 'train_nll': -1.036910891532898}
+[train] {'step': 24000, 'val_openloop_nll': 0.9177731275558472, 'elapsed_s': 2435.1, 'grad_norm': 3.018641233444214, 'train_total': -0.8107855319976807, 'train_nll': -0.8107855319976807}
+[train] {'step': 26000, 'val_openloop_nll': 0.9596478939056396, 'elapsed_s': 2637.7, 'grad_norm': 4.63115930557251, 'train_total': -0.9503177404403687, 'train_nll': -0.9503177404403687}
+[train] {'step': 28000, 'val_openloop_nll': 0.8759604096412659, 'elapsed_s': 2840.5, 'grad_norm': 5.195178031921387, 'train_total': -1.1823002099990845, 'train_nll': -1.1823002099990845}
+[train] {'step': 30000, 'val_openloop_nll': 0.9085373282432556, 'elapsed_s': 3043.3, 'grad_norm': 1.9379161596298218, 'train_total': -1.14042067527771, 'train_nll': -1.14042067527771}
+[train] {'step': 32000, 'val_openloop_nll': 0.9217939972877502, 'elapsed_s': 3245.9, 'grad_norm': 4.066202640533447, 'train_total': -1.228438138961792, 'train_nll': -1.228438138961792}
+[train] {'step': 34000, 'val_openloop_nll': 0.9722559452056885, 'elapsed_s': 3396.6, 'grad_norm': 3.560889720916748, 'train_total': -0.9577887654304504, 'train_nll': -0.9577887654304504}
+[train] {'step': 36000, 'val_openloop_nll': 0.9307605624198914, 'elapsed_s': 3494.7, 'grad_norm': 7.149942874908447, 'train_total': -1.1030217409133911, 'train_nll': -1.1030217409133911}
+[train] {'step': 38000, 'val_openloop_nll': 0.9118983745574951, 'elapsed_s': 3591.9, 'grad_norm': 2.3880016803741455, 'train_total': -1.1170413494110107, 'train_nll': -1.1170413494110107}
+[train] {'step': 40000, 'val_openloop_nll': 0.922873854637146, 'elapsed_s': 3689.2, 'grad_norm': 3.3451406955718994, 'train_total': -1.0173224210739136, 'train_nll': -1.0173224210739136}
+[train] {'step': 42000, 'val_openloop_nll': 0.9616198539733887, 'elapsed_s': 3786.5, 'grad_norm': 2.0240559577941895, 'train_total': -1.097743034362793, 'train_nll': -1.097743034362793}
+[train] {'step': 44000, 'val_openloop_nll': 0.9874966740608215, 'elapsed_s': 3885.0, 'grad_norm': 3.908785104751587, 'train_total': -1.1556049585342407, 'train_nll': -1.1556049585342407}
+[train] {'step': 46000, 'val_openloop_nll': 0.8883801698684692, 'elapsed_s': 3982.4, 'grad_norm': 9.423654556274414, 'train_total': -1.2795926332473755, 'train_nll': -1.2795926332473755}
+[train] {'step': 48000, 'val_openloop_nll': 0.9993072748184204, 'elapsed_s': 4080.9, 'grad_norm': 6.228158473968506, 'train_total': -1.0770334005355835, 'train_nll': -1.0770334005355835}
+[train] early stop at step 48000 (best 0.8760 at 28000)
+[saved] /home/rithin_nagaraj/vitaldb-wm/artifacts/checkpoints/transformer_phase/42df1af5fc/seed2  best val open-loop NLL 0.8760

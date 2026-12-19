@@ -1,0 +1,11 @@
+nohup: ignoring input
+Input Notebook:  notebooks/E6_semisynthetic_oracle.ipynb
+Output Notebook: artifacts/runs/E6.ipynb
+/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+Executing:   0%|          | 0/11 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   9%|▉         | 1/11 [00:00<00:05,  1.69cell/s]Executing:  27%|██▋       | 3/11 [00:03<00:10,  1.37s/cell]Executing:  45%|████▌     | 5/11 [00:09<00:12,  2.00s/cell][W1101 09:27:50.974700886 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 568328192 bytes (free: 412483584, total: 23745396736).
+[W1101 09:27:54.225704146 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 719323136 bytes (free: 703987712, total: 23745396736).
+[W1101 09:27:57.481495601 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 866123776 bytes (free: 204865536, total: 23745396736).
+Executing:  64%|██████▎   | 7/11 [5:19:55<4:30:54, 4063.51s/cell]Executing:  82%|████████▏ | 9/11 [5:20:20<1:24:33, 2536.58s/cell]Executing: 100%|██████████| 11/11 [5:20:57<00:00, 1655.28s/cell] Executing: 100%|██████████| 11/11 [5:20:59<00:00, 1750.82s/cell]

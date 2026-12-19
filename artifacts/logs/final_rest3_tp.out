@@ -1,0 +1,10 @@
+[rest2 tp] 17:58:32 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 19:24:08 done
+[rest2 tp] 19:24:08 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 20:49:36 done
+[rest2 tp] 20:49:36 start: python scripts/train_policy.py --world-model transformer --seed 2 --wm-seed 1 --data-version semisynth_a2
+[rest2 tp] 22:16:01 done
+[rest2 tp] 22:16:01 start: python scripts/train_policy.py --world-model transformer --seed 0 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 23:42:39 done
+[rest2 tp] 23:42:39 start: python scripts/train_policy.py --world-model transformer --seed 1 --wm-seed 1 --data-version semisynth_b
+[rest2 tp] 01:09:32 done

@@ -1,0 +1,46 @@
+nohup: ignoring input
+[train_all] group=semisynth shard=3/6: 6 missing job(s)
+[train_all] (1/6) python scripts/train_world_model.py --model transformer --seed 0 --data-version semisynth_a1 --device cuda  -> artifacts/logs/semisynth/train_world_model_model_transformer_seed_0_data-version_semisynth_a1.log
+[train_all] FAILED: python scripts/train_world_model.py --model transformer --seed 0 --data-version semisynth_a1 --device cuda (see artifacts/logs/semisynth/train_world_model_model_transformer_seed_0_data-version_semisynth_a1.log)
+[train_all] (2/6) python scripts/train_world_model.py --model hybrid --seed 0 --data-version semisynth_a1 --device cuda  -> artifacts/logs/semisynth/train_world_model_model_hybrid_seed_0_data-version_semisynth_a1.log
+[train_all] (3/6) python scripts/train_world_model.py --model transformer --seed 0 --data-version semisynth_a2 --device cuda  -> artifacts/logs/semisynth/train_world_model_model_transformer_seed_0_data-version_semisynth_a2.log
+[train_all] (4/6) python scripts/train_world_model.py --model hybrid --seed 0 --data-version semisynth_a2 --device cuda  -> artifacts/logs/semisynth/train_world_model_model_hybrid_seed_0_data-version_semisynth_a2.log
+[train_all] (5/6) python scripts/train_world_model.py --model transformer --seed 0 --data-version semisynth_b --device cuda  -> artifacts/logs/semisynth/train_world_model_model_transformer_seed_0_data-version_semisynth_b.log
+[train_all] (6/6) python scripts/train_world_model.py --model hybrid --seed 0 --data-version semisynth_b --device cuda  -> artifacts/logs/semisynth/train_world_model_model_hybrid_seed_0_data-version_semisynth_b.log
+== semisynth: 32/36 present
+  [ok     ] world_model gru                              seed 0 (semisynth_a1)
+  [ok     ] world_model gru                              seed 1 (semisynth_a1)
+  [ok     ] world_model gru                              seed 2 (semisynth_a1)
+  [MISSING] world_model transformer                      seed 0 (semisynth_a1)
+  [MISSING] world_model transformer                      seed 1 (semisynth_a1)
+  [ok     ] world_model transformer                      seed 2 (semisynth_a1)
+  [ok     ] world_model rssm                             seed 0 (semisynth_a1)
+  [ok     ] world_model rssm                             seed 1 (semisynth_a1)
+  [ok     ] world_model rssm                             seed 2 (semisynth_a1)
+  [ok     ] world_model hybrid                           seed 0 (semisynth_a1)
+  [ok     ] world_model hybrid                           seed 1 (semisynth_a1)
+  [ok     ] world_model hybrid                           seed 2 (semisynth_a1)
+  [ok     ] world_model gru                              seed 0 (semisynth_a2)
+  [ok     ] world_model gru                              seed 1 (semisynth_a2)
+  [ok     ] world_model gru                              seed 2 (semisynth_a2)
+  [ok     ] world_model transformer                      seed 0 (semisynth_a2)
+  [ok     ] world_model transformer                      seed 1 (semisynth_a2)
+  [ok     ] world_model transformer                      seed 2 (semisynth_a2)
+  [ok     ] world_model rssm                             seed 0 (semisynth_a2)
+  [ok     ] world_model rssm                             seed 1 (semisynth_a2)
+  [ok     ] world_model rssm                             seed 2 (semisynth_a2)
+  [ok     ] world_model hybrid                           seed 0 (semisynth_a2)
+  [ok     ] world_model hybrid                           seed 1 (semisynth_a2)
+  [ok     ] world_model hybrid                           seed 2 (semisynth_a2)
+  [ok     ] world_model gru                              seed 0 (semisynth_b)
+  [ok     ] world_model gru                              seed 1 (semisynth_b)
+  [ok     ] world_model gru                              seed 2 (semisynth_b)
+  [ok     ] world_model transformer                      seed 0 (semisynth_b)
+  [ok     ] world_model transformer                      seed 1 (semisynth_b)
+  [ok     ] world_model transformer                      seed 2 (semisynth_b)
+  [ok     ] world_model rssm                             seed 0 (semisynth_b)
+  [MISSING] world_model rssm                             seed 1 (semisynth_b)
+  [ok     ] world_model rssm                             seed 2 (semisynth_b)
+  [ok     ] world_model hybrid                           seed 0 (semisynth_b)
+  [MISSING] world_model hybrid                           seed 1 (semisynth_b)
+  [ok     ] world_model hybrid                           seed 2 (semisynth_b)

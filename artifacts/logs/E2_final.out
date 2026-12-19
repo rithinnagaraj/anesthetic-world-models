@@ -1,0 +1,5 @@
+Input Notebook:  notebooks/E2_intervention_probes.ipynb
+Output Notebook: artifacts/runs/E2_final.ipynb
+Executing:   0%|          | 0/16 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   6%|▋         | 1/16 [00:00<00:11,  1.35cell/s]Executing:  25%|██▌       | 4/16 [00:07<00:22,  1.87s/cell]Executing:  38%|███▊      | 6/16 [00:20<00:38,  3.87s/cell]Executing:  50%|█████     | 8/16 [8:23:36<12:52:38, 5794.83s/cell]Executing:  62%|██████▎   | 10/16 [8:24:22<6:15:08, 3751.47s/cell]Executing:  75%|███████▌  | 12/16 [8:24:26<2:46:07, 2492.00s/cell]Executing: 100%|██████████| 16/16 [8:24:30<00:00, 1272.15s/cell]  Executing: 100%|██████████| 16/16 [8:24:32<00:00, 1892.06s/cell]

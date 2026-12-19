@@ -1,0 +1,6 @@
+python scripts/train_policy.py --world-model transformer --seed 1
+python scripts/train_policy.py --world-model transformer --seed 2
+python scripts/train_policy.py --world-model rssm --seed 0
+python scripts/train_policy.py --world-model hybrid --seed 0
+python scripts/train_policy.py --world-model rssm_ensemble --seed 0 --mopo-beta 0.5
+python scripts/train_policy.py --world-model rssm_ensemble --seed 0 --mopo-beta 2.0

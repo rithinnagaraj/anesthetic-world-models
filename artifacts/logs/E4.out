@@ -1,0 +1,6 @@
+nohup: ignoring input
+Input Notebook:  notebooks/E4_policy_cross_eval.ipynb
+Output Notebook: artifacts/runs/E4.ipynb
+Executing:   0%|          | 0/16 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   6%|▋         | 1/16 [00:00<00:08,  1.70cell/s]Executing:  25%|██▌       | 4/16 [00:05<00:17,  1.49s/cell]Executing:  38%|███▊      | 6/16 [00:15<00:30,  3.00s/cell]Executing:  50%|█████     | 8/16 [00:20<00:22,  2.85s/cell]Executing:  62%|██████▎   | 10/16 [02:25<02:23, 23.97s/cell]Executing:  75%|███████▌  | 12/16 [1:04:26<42:42, 640.71s/cell]Executing:  88%|████████▊ | 14/16 [1:04:29<14:27, 433.50s/cell]Executing: 100%|██████████| 16/16 [1:04:30<00:00, 241.93s/cell]

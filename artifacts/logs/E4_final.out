@@ -1,0 +1,5 @@
+Input Notebook:  notebooks/E4_policy_cross_eval.ipynb
+Output Notebook: artifacts/runs/E4_final.ipynb
+Executing:   0%|          | 0/16 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   6%|▋         | 1/16 [00:00<00:08,  1.69cell/s]Executing:  25%|██▌       | 4/16 [00:05<00:18,  1.50s/cell]Executing:  38%|███▊      | 6/16 [00:15<00:30,  3.07s/cell]Executing:  50%|█████     | 8/16 [00:21<00:23,  2.91s/cell]Executing:  62%|██████▎   | 10/16 [09:39<10:04, 100.68s/cell]Executing:  75%|███████▌  | 12/16 [1:13:40<47:27, 711.91s/cell]Executing:  88%|████████▊ | 14/16 [1:13:43<16:03, 481.60s/cell]Executing: 100%|██████████| 16/16 [1:13:45<00:00, 276.58s/cell]

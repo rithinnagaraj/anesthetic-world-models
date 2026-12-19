@@ -1,0 +1,5 @@
+[train_all] group=e5 shard=0/3: 6 missing job(s)
+[train_all] (1/6) python scripts/train_world_model.py --model hybrid_residual_sees_dose --seed 0 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_residual_sees_dose_seed_0.log
+[train_all] (2/6) python scripts/train_world_model.py --model hybrid_no_pk --seed 0 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_no_pk_seed_0.log
+[train_all] (3/6) python scripts/train_world_model.py --model hybrid_residual_sees_dose --seed 0 --data-version semisynth_a2 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_residual_sees_dose_seed_0_data-version_semisynth_a2.log
+[train_all] (4/6) python scripts/train_world_model.py --model hybrid_no_pk --seed 0 --data-version semisynth_a2 --device cuda  -> artifacts/logs/e5/train_world_model_model_hybrid_no_pk_seed_0_data-version_semisynth_a2.log

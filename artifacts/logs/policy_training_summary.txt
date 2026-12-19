@@ -1,0 +1,29 @@
+# E4 policy training (5,000 updates, best fixed-evaluation actor kept, checked every 250 updates). Copied from the VM, 28 Oct 2026.
+# Scores are the policy's own-world-model fixed evaluation (256 start states, deterministic actions, 60 steps); MOPO scores include the penalty.
+policy_gru seed0 initial_eval_return=-43.809 best_eval_return=-20.287 best_update=4250 final_eval_return=-20.418 train_time_s=2577.300
+policy_gru seed1 initial_eval_return=-52.245 best_eval_return=-20.171 best_update=4500 final_eval_return=-20.246 train_time_s=2517.500
+policy_gru seed2 initial_eval_return=-56.115 best_eval_return=-24.291 best_update=5000 final_eval_return=-24.291 train_time_s=2527.900
+policy_hybrid seed0 initial_eval_return=-140.425 best_eval_return=-9.142 best_update=3750 final_eval_return=-9.346 train_time_s=3437.800
+policy_hybrid seed1 initial_eval_return=-147.712 best_eval_return=-8.722 best_update=750 final_eval_return=-8.816 train_time_s=3596.500
+policy_hybrid seed2 initial_eval_return=-178.628 best_eval_return=-10.108 best_update=5000 final_eval_return=-10.108 train_time_s=3613.700
+policy_pkpd seed0 initial_eval_return=-313.736 best_eval_return=-8.770 best_update=500 final_eval_return=-11.106 train_time_s=2455.400
+policy_pkpd seed1 initial_eval_return=-242.308 best_eval_return=-8.080 best_update=500 final_eval_return=-9.732 train_time_s=3331.900
+policy_pkpd seed2 initial_eval_return=-346.481 best_eval_return=-11.084 best_update=500 final_eval_return=-12.760 train_time_s=3422.400
+policy_rssm seed0 initial_eval_return=-47.862 best_eval_return=-13.149 best_update=3750 final_eval_return=-13.172 train_time_s=2237.300
+policy_rssm seed1 initial_eval_return=-58.990 best_eval_return=-15.243 best_update=3750 final_eval_return=-15.262 train_time_s=2572.900
+policy_rssm seed2 initial_eval_return=-70.524 best_eval_return=-16.421 best_update=3000 final_eval_return=-16.502 train_time_s=2578.100
+policy_rssm_ensemble seed0 initial_eval_return=-49.643 best_eval_return=-13.223 best_update=4250 final_eval_return=-13.257 train_time_s=5043.200
+policy_rssm_ensemble seed1 initial_eval_return=-59.321 best_eval_return=-15.854 best_update=3250 final_eval_return=-15.889 train_time_s=5558.900
+policy_rssm_ensemble seed2 initial_eval_return=-65.103 best_eval_return=-15.923 best_update=4750 final_eval_return=-15.973 train_time_s=5489.600
+policy_rssm_ensemble_mopo0.5 seed0 initial_eval_return=-67.642 best_eval_return=-32.604 best_update=4250 final_eval_return=-32.643 train_time_s=5228.500
+policy_rssm_ensemble_mopo0.5 seed1 initial_eval_return=-78.183 best_eval_return=-35.474 best_update=5000 final_eval_return=-35.474 train_time_s=5072.200
+policy_rssm_ensemble_mopo0.5 seed2 initial_eval_return=-84.804 best_eval_return=-35.402 best_update=5000 final_eval_return=-35.402 train_time_s=5147.600
+policy_rssm_ensemble_mopo1 seed0 initial_eval_return=-85.642 best_eval_return=-49.704 best_update=4250 final_eval_return=-50.155 train_time_s=5020.800
+policy_rssm_ensemble_mopo1 seed1 initial_eval_return=-97.044 best_eval_return=-52.527 best_update=1500 final_eval_return=-52.575 train_time_s=5065.900
+policy_rssm_ensemble_mopo1 seed2 initial_eval_return=-104.505 best_eval_return=-52.186 best_update=4750 final_eval_return=-52.247 train_time_s=5107.700
+policy_rssm_ensemble_mopo2 seed0 initial_eval_return=-121.641 best_eval_return=-81.465 best_update=1500 final_eval_return=-81.712 train_time_s=5000.000
+policy_rssm_ensemble_mopo2 seed1 initial_eval_return=-134.768 best_eval_return=-84.638 best_update=1500 final_eval_return=-85.124 train_time_s=4967.000
+policy_rssm_ensemble_mopo2 seed2 initial_eval_return=-143.908 best_eval_return=-83.500 best_update=1500 final_eval_return=-83.822 train_time_s=5124.600
+policy_transformer seed0 initial_eval_return=-61.723 best_eval_return=-21.088 best_update=3500 final_eval_return=-21.360 train_time_s=8541.100
+policy_transformer seed1 initial_eval_return=-68.744 best_eval_return=-20.360 best_update=3000 final_eval_return=-20.491 train_time_s=5792.300
+policy_transformer seed2 initial_eval_return=-82.694 best_eval_return=-24.379 best_update=4750 final_eval_return=-24.416 train_time_s=6031.600

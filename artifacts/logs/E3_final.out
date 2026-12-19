@@ -1,0 +1,5 @@
+Input Notebook:  notebooks/E3_incision_confounding.ipynb
+Output Notebook: artifacts/runs/E3_final.ipynb
+Executing:   0%|          | 0/16 [00:00<?, ?cell/s][IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing:   6%|▋         | 1/16 [00:00<00:09,  1.66cell/s]Executing:  25%|██▌       | 4/16 [00:05<00:17,  1.50s/cell]Executing:  38%|███▊      | 6/16 [00:34<01:11,  7.20s/cell]Executing:  50%|█████     | 8/16 [00:36<00:38,  4.84s/cell]Executing:  62%|██████▎   | 10/16 [01:09<00:53,  8.94s/cell]Executing:  75%|███████▌  | 12/16 [3:21:58<2:15:17, 2029.39s/cell]Executing:  88%|████████▊ | 14/16 [3:22:00<45:43, 1371.75s/cell]  Executing: 100%|██████████| 16/16 [3:22:20<00:00, 940.62s/cell] Executing: 100%|██████████| 16/16 [3:22:23<00:00, 758.95s/cell]

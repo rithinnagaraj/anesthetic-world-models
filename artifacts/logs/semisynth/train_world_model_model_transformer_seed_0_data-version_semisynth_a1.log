@@ -1,0 +1,16 @@
+[train] transformer seed 0: 862,150 params, 9247 windows, device cuda
+[W1101 07:16:12.877185100 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 499122176 bytes (free: 150339584, total: 23745396736).
+[W1101 07:16:15.384276334 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 643825664 bytes (free: 582352896, total: 23745396736).
+[train] {'step': 2000, 'val_openloop_nll': 1.1346899271011353, 'elapsed_s': 94.9, 'grad_norm': 0.8154103755950928, 'train_total': 0.6360651254653931, 'train_nll': 0.6360651254653931}
+[train] {'step': 4000, 'val_openloop_nll': 1.2822638750076294, 'elapsed_s': 190.1, 'grad_norm': 0.8811011910438538, 'train_total': 0.6313926577568054, 'train_nll': 0.6313926577568054}
+[train] {'step': 6000, 'val_openloop_nll': 1.1936520338058472, 'elapsed_s': 285.3, 'grad_norm': 0.7851430773735046, 'train_total': 0.5581947565078735, 'train_nll': 0.5581947565078735}
+[train] {'step': 8000, 'val_openloop_nll': 1.2743901014328003, 'elapsed_s': 380.7, 'grad_norm': 1.172853946685791, 'train_total': 0.5740498304367065, 'train_nll': 0.5740498304367065}
+[train] {'step': 10000, 'val_openloop_nll': 1.312292218208313, 'elapsed_s': 476.0, 'grad_norm': 0.9156338572502136, 'train_total': 0.5460760593414307, 'train_nll': 0.5460760593414307}
+[train] {'step': 12000, 'val_openloop_nll': 1.2647805213928223, 'elapsed_s': 571.4, 'grad_norm': 0.798339307308197, 'train_total': 0.5440332889556885, 'train_nll': 0.5440332889556885}
+[train] {'step': 14000, 'val_openloop_nll': 1.1773475408554077, 'elapsed_s': 666.6, 'grad_norm': 1.2410991191864014, 'train_total': 0.5164690017700195, 'train_nll': 0.5164690017700195}
+[train] {'step': 16000, 'val_openloop_nll': 1.1836926937103271, 'elapsed_s': 762.0, 'grad_norm': 0.949158251285553, 'train_total': 0.4945616126060486, 'train_nll': 0.4945616126060486}
+[train] {'step': 18000, 'val_openloop_nll': 1.2216219902038574, 'elapsed_s': 857.2, 'grad_norm': 0.824302613735199, 'train_total': 0.5652473568916321, 'train_nll': 0.5652473568916321}
+[train] {'step': 20000, 'val_openloop_nll': 1.2160321474075317, 'elapsed_s': 952.6, 'grad_norm': 0.7507169246673584, 'train_total': 0.445274293422699, 'train_nll': 0.445274293422699}
+[train] {'step': 22000, 'val_openloop_nll': 1.2225044965744019, 'elapsed_s': 1048.0, 'grad_norm': 0.9175560474395752, 'train_total': 0.4760347306728363, 'train_nll': 0.4760347306728363}
+[train] early stop at step 22000 (best 1.1347 at 2000)
+[saved] /home/rithin_nagaraj/vitaldb-wm/artifacts/checkpoints/transformer/9691984d49/seed0  best val open-loop NLL 1.1347

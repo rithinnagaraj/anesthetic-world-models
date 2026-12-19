@@ -1,0 +1,35 @@
+{
+  "checksums": {
+    "anchors_e1.parquet": "fee0c527820d5e671b1bb02d7ca7cd948045f4d0385c1de2369298d75acb14dd",
+    "cohort.parquet": "1a30e18aa6103c860a137d3c7d5af4a1a43f2425f1ed2670cf734e6e87542af7",
+    "cohort_flow.csv": "452386a56bfa874539c8cc6f39a89a0b09390afed322369c116b8c903ce8d2cd",
+    "excluded_cases.csv": "3f31be9fac28a677ab9bd79efdad96be0f3b99ed7e029d3644fdf32679631963",
+    "norm_stats.json": "c086b2f568916b66b6443b7ad39082513cc574003a77a2a8fb67e1a8ce1c937a",
+    "probe_states.parquet": "3e6f487dce1954e11425e0c2c83d079fec88f31d64b3ec8954740316caf95994",
+    "pump_ce.parquet": "c83aaa70990a11ed0d8bef2c20f8a80b421654421e3f758da1a6eecb2ff9a892",
+    "qc_report.md": "194e3bd1282ce146b48c78571fed89c36af444bdfcb4a3b32180768de5321fc0",
+    "timeseries.parquet": "4e106030771b5283cc01b86aa0a4235a0d344e081836009c4ad315052542581c"
+  },
+  "config_hash": "b2674d8c9b",
+  "counts": {
+    "anchors": 22383,
+    "cases": 2337,
+    "probes": 1000,
+    "steps": 2594768,
+    "subjects": 2297
+  },
+  "data_version": "v2",
+  "git_commit": "unknown",
+  "limit": null,
+  "seeds": {
+    "eval_sets": 7,
+    "split": 2026
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "pyarrow": "21.0.0",
+    "python": "3.11.17",
+    "vitaldb": "unavailable"
+  }
+}

@@ -1,0 +1,4 @@
+nohup: ignoring input
+[train_all] group=main: 25 missing job(s)
+[train_all] (1/25) python scripts/train_world_model.py --model gru --seed 0 --device auto  -> artifacts/logs/main/train_world_model_model_gru_seed_0.log
+[train_all] (2/25) python scripts/train_world_model.py --model gru --seed 1 --device auto  -> artifacts/logs/main/train_world_model_model_gru_seed_1.log

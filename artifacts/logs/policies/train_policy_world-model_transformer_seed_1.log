@@ -1,0 +1,54 @@
+[policy] {'update': 0, 'eval_return': -68.74402618408203, 'eval_mean_prop': 0.482651025056839, 'eval_mean_remi': 0.5707000494003296, 'eval_mean_bis': 36.35378646850586, 'elapsed_s': 0.0}
+[W1027 09:14:24.162483359 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 18874368 bytes (free: 3866624, total: 23745396736).
+[W1027 09:14:24.162611972 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 18874368 bytes (free: 3866624, total: 23745396736).
+Traceback (most recent call last):
+  File "/home/rithin_nagaraj/vitaldb-wm/scripts/train_policy.py", line 49, in <module>
+    main()
+  File "/home/rithin_nagaraj/vitaldb-wm/scripts/train_policy.py", line 43, in main
+    get_or_train_policy(wm, args.wm_seed, args.seed, args.mopo_beta, quick=args.quick, allow_train=True,
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/policy.py", line 364, in get_or_train_policy
+    actor, metrics = train_policy(world_model, seed=seed, cfg=pcfg, reward_cfg=rcfg, data_version=data_version,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/policy.py", line 308, in train_policy
+    ro = imagine_rollout(world_model, index_state(pool, idx), actor, index_state(pool_buf, idx), H=H,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/policy.py", line 204, in imagine_rollout
+    o, r = world_model.rollout_step(r, a_phys, generator, phases[:, h])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/models.py", line 325, in rollout_step
+    hdn, mu, std = self._forward(feats, rstate["cov_e"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/src/awm/models.py", line 289, in _forward
+    hdn = self.tf(x, mask=causal, is_causal=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py", line 542, in forward
+    output = mod(
+             ^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py", line 950, in forward
+    x = x + self._ff_block(self.norm2(x))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py", line 981, in _ff_block
+    x = self.linear2(self.dropout(self.activation(self.linear1(x))))
+                                                  ^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rithin_nagaraj/vitaldb-wm/.venv/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 18.00 MiB. GPU 0 has a total capacity of 22.11 GiB of which 3.69 MiB is free. Process 1975 has 574.00 MiB memory in use. Process 1990 has 574.00 MiB memory in use. Process 1979 has 3.60 GiB memory in use. Process 2017 has 574.00 MiB memory in use. Process 1991 has 15.60 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 944.43 MiB is allocated by PyTorch, and 57.57 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
